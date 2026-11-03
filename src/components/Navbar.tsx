@@ -1,235 +1,153 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Bookmark, Close, Search, Shapes, User } from 'pixelarticons/react';
 import { useAppStore } from '../store/useAppStore';
-import { 
-  Search, 
-  Bookmark, 
-  Grid, 
-  Compass, 
-  Sun, 
-  Moon, 
-  Settings, 
-  LogOut, 
-  Lock, 
-  ChevronDown
-} from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
+import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const Navbar: React.FC = () => {
+  const { userRole, userProfile, openAuthModal, logoutUser, searchQuery, setSearchQuery } = useAppStore();
+  const [accountOpen, setAccountOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const accountRef = useRef<HTMLDivElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const navigate = useNavigate();
   const location = useLocation();
-  const { 
-    userRole, 
-    userProfile, 
-    logoutUser, 
-    openAuthModal, 
-    searchQuery, 
-    setSearchQuery,
-    theme,
-    setTheme
-  } = useAppStore();
 
-  const [localSearch, setLocalSearch] = useState(searchQuery);
-  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-
-  // Debounced search sync
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setSearchQuery(localSearch);
-    }, 150);
-    return () => clearTimeout(timer);
-  }, [localSearch, setSearchQuery]);
+    const header = headerRef.current;
+    const app = header?.closest<HTMLElement>('.public-app');
+    if (!header || !app) return;
+    const updateHeight = () => app.style.setProperty('--navbar-height', `${header.getBoundingClientRect().height}px`);
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(header);
+    updateHeight();
+    return () => {
+      observer.disconnect();
+      app.style.removeProperty('--navbar-height');
+    };
+  }, []);
 
-  const toggleTheme = () => {
-    if (theme === 'dark') setTheme('light');
-    else setTheme('dark');
-  };
-
-  const handleCollectionsClick = (e: React.MouseEvent) => {
-    if (userRole === 'Guest') {
-      e.preventDefault();
-      openAuthModal('Sign in to access your moodboard collections');
-    }
-  };
+  useEffect(() => {
+    const close = (event: PointerEvent) => {
+      if (!accountRef.current?.contains(event.target as Node)) setAccountOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setAccountOpen(false);
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', escape);
+    };
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-neutral-200/80 dark:border-neutral-800/80 glassmorphism">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        
-        {/* Left: Brand Logo & Navigation */}
-        <div className="flex items-center gap-8">
-          <Link to="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-neutral-900 dark:bg-white flex items-center justify-center text-white dark:text-neutral-900 font-black text-lg tracking-tighter shadow-sm transition group-hover:scale-105">
-              R
-            </div>
-            <span className="font-bold text-lg tracking-tight text-neutral-900 dark:text-neutral-50">
-              referency<span className="text-brand-500 font-extrabold">.</span>
-            </span>
-          </Link>
-
-          {/* Primary Nav Links */}
-          <nav className="hidden md:flex items-center gap-1">
-            <Link
-              to="/discover"
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition ${
-                location.pathname === '/' || location.pathname === '/discover'
-                  ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
-              }`}
+    <header ref={headerRef} className="sticky top-0 z-40 border-b border-neutral-100 bg-white">
+      <div className="site-container flex h-24 items-center justify-between gap-3 max-sm:h-auto max-sm:flex-wrap max-sm:gap-y-4 max-sm:py-5 sm:gap-5">
+        <Link to="/" aria-label="Referency home" className="shrink-0">
+          <BrandLogo colored className="h-auto w-[120px] sm:w-[184px]" />
+        </Link>
+        <form
+          role="search"
+          className="relative mx-auto min-w-0 w-full max-w-[520px] max-sm:order-last max-sm:max-w-none sm:mx-8"
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!['/', '/discover'].includes(location.pathname)) navigate('/discover');
+          }}
+        >
+          <Search width={20} height={20} aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
+          <input
+            ref={searchRef}
+            type="search"
+            aria-label="Search brands and categories"
+            placeholder="Search brands, categories, inspiration..."
+            value={searchQuery}
+            onChange={(event) => {
+              setSearchQuery(event.target.value);
+              if (!['/', '/discover'].includes(location.pathname)) navigate('/discover');
+            }}
+            className="navbar-search hover-fill-muted h-12 w-full rounded-full border-0 bg-neutral-100 pl-12 pr-11 text-[13px] font-semibold placeholder:text-neutral-500"
+          />
+          {searchQuery && (
+            <Button03
+              type="button"
+              aria-label="Clear search"
+              onClick={() => { setSearchQuery(''); searchRef.current?.focus(); }}
+              variant="ghost"
+              size="icon-sm"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-500"
             >
-              <Compass className="w-4 h-4" />
-              <span>Discover</span>
-            </Link>
-
-            <Link
-              to="/preview"
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition ${
-                location.pathname === '/preview'
-                  ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
-              }`}
-            >
-              <Grid className="w-4 h-4" />
-              <span>Feed Preview</span>
-            </Link>
-
-            <Link
-              to="/collections"
-              onClick={handleCollectionsClick}
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition ${
-                location.pathname.startsWith('/collections')
-                  ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-50'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
-              }`}
-            >
-              <Bookmark className="w-4 h-4" />
-              <span>Collections</span>
-              {userRole === 'Guest' && (
-                <Lock className="w-3 h-3 text-neutral-400 ml-0.5" />
-              )}
-            </Link>
-          </nav>
-        </div>
-
-        {/* Center: Search input (Mobbin style) */}
-        <div className="flex-1 max-w-md hidden sm:block">
-          <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
-            <input
-              type="text"
-              value={localSearch}
-              onChange={(e) => setLocalSearch(e.target.value)}
-              placeholder="Search references, creators, or tags..."
-              className="w-full pl-9 pr-4 py-2 bg-neutral-100 dark:bg-neutral-800/80 border border-transparent focus:border-neutral-300 dark:focus:border-neutral-700 rounded-full text-xs sm:text-sm focus:outline-none focus:bg-white dark:focus:bg-neutral-900 text-neutral-900 dark:text-neutral-100 transition shadow-inner placeholder:text-neutral-400"
-            />
-            {localSearch && (
-              <button
-                onClick={() => {
-                  setLocalSearch('');
-                  setSearchQuery('');
-                }}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
-              >
-                Clear
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Right Actions: Theme Toggle, Auth / User Avatar, Admin Link */}
-        <div className="flex items-center gap-3">
-          {/* Theme Toggle */}
-          <button
-            onClick={toggleTheme}
-            className="p-2 text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
-            aria-label="Toggle theme"
+              <Close width={18} height={18} aria-hidden="true" />
+            </Button03>
+          )}
+        </form>
+        <div className="flex shrink-0 items-center gap-2">
+          <Button03
+            to="/preview"
+            aria-label="Tools"
+            title="Tools — Feed Preview"
+            variant="secondary"
+            size="icon"
+            className="sm:h-11 sm:w-11"
           >
-            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-          </button>
-
-          {/* User Auth Section */}
+            <Shapes width={20} height={20} aria-hidden="true" />
+          </Button03>
+          <Button03
+            to="/collections"
+            aria-label="Saved collections"
+            onClick={(event) => {
+              if (userRole === 'Guest') {
+                event.preventDefault();
+                openAuthModal('Log in to save your inspiration');
+              }
+            }}
+            variant="secondary"
+            size="icon"
+            className="sm:h-11 sm:w-11"
+          >
+            <Bookmark width={20} height={20} aria-hidden="true" />
+          </Button03>
           {userRole === 'Guest' ? (
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => openAuthModal('Sign in to access all features')}
-                className="px-3.5 py-1.5 text-xs sm:text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-neutral-100 transition"
-              >
-                Log In
-              </button>
-              <button
-                onClick={() => openAuthModal('Join Referency for free')}
-                className="px-3.5 py-1.5 text-xs sm:text-sm font-medium bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 rounded-lg shadow-sm transition"
-              >
-                Get Started
-              </button>
-            </div>
+            <Button03
+              onClick={() => openAuthModal('Welcome to Referency')}
+              variant="primary"
+              size="md"
+              className="sm:h-11 sm:px-7"
+            >
+              Log in
+            </Button03>
           ) : (
-            <div className="relative">
-              <button
-                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className="flex items-center gap-2 p-1 rounded-full hover:ring-2 hover:ring-brand-500/20 transition"
+            <div ref={accountRef} className="relative">
+              <Button03
+                aria-label="Your account"
+                aria-expanded={accountOpen}
+                aria-controls="account-menu"
+                onClick={() => setAccountOpen(!accountOpen)}
+                variant="secondary"
+                size="icon"
+                className="h-11 w-11"
               >
-                <img
-                  src={userProfile.avatar}
-                  alt={userProfile.name}
-                  className="w-8 h-8 rounded-full object-cover border border-neutral-300 dark:border-neutral-700"
-                />
-                <ChevronDown className="w-3.5 h-3.5 text-neutral-500 hidden sm:block" />
-              </button>
-
-              {/* User Dropdown */}
-              {isDropdownOpen && (
-                <div 
-                  className="absolute right-0 mt-2 w-56 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-xl py-1 z-50 animate-in fade-in zoom-in-95 duration-150"
-                  onClick={() => setIsDropdownOpen(false)}
-                >
-                  <div className="px-4 py-2.5 border-b border-neutral-100 dark:border-neutral-800">
-                    <p className="text-xs font-semibold text-neutral-900 dark:text-neutral-100 truncate">
-                      {userProfile.name}
-                    </p>
-                    <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
-                      @{userProfile.handle}
-                    </p>
-                  </div>
-
-                  <Link
-                    to="/collections"
-                    className="flex items-center gap-2.5 px-4 py-2 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
+                <User width={20} height={20} aria-hidden="true" />
+              </Button03>
+              {accountOpen && (
+                <div id="account-menu" className="absolute right-0 top-14 w-56 rounded-[8px] border border-neutral-200 bg-white p-2 shadow-subtle">
+                  <p className="truncate px-3 py-3 text-xs text-neutral-500">{userProfile.name}</p>
+                  <Link to="/settings" onClick={() => setAccountOpen(false)} className="hover-fill-light block rounded-[8px] px-3 py-2 text-sm">Account settings</Link>
+                  <Button03
+                    onClick={() => { logoutUser(); setAccountOpen(false); }}
+                    variant="secondary"
+                    size="sm"
+                    className="w-full text-left justify-start"
                   >
-                    <Bookmark className="w-4 h-4 text-neutral-400" />
-                    <span>My Collections</span>
-                  </Link>
-
-                  <Link
-                    to="/settings"
-                    className="flex items-center gap-2.5 px-4 py-2 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800"
-                  >
-                    <Settings className="w-4 h-4 text-neutral-400" />
-                    <span>Settings</span>
-                  </Link>
-
-                  <div className="border-t border-neutral-100 dark:border-neutral-800 my-1" />
-
-                  <button
-                    onClick={logoutUser}
-                    className="w-full flex items-center gap-2.5 px-4 py-2 text-xs sm:text-sm text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 text-left"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span>Sign Out</span>
-                  </button>
+                    Log out
+                  </Button03>
                 </div>
               )}
             </div>
           )}
-
-          {/* Quick link to Admin Portal (separated by URL) */}
-          <Link
-            to="/admin"
-            className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-300 border border-neutral-200 dark:border-neutral-800 rounded-md transition"
-            title="Go to Admin Portal (/admin)"
-          >
-            <span>Admin</span>
-          </Link>
         </div>
-
       </div>
     </header>
   );

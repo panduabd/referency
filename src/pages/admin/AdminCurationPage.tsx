@@ -1,12 +1,7 @@
 import React, { useState } from 'react';
 import { useAppStore } from '../../store/useAppStore';
-import { 
-  Check, 
-  X, 
-  Star, 
-  Search, 
-  Plus 
-} from 'lucide-react';
+import { Check, Close as X, Star, Search, Plus } from 'pixelarticons/react';
+import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const AdminCurationPage: React.FC = () => {
   const { 
@@ -28,7 +23,8 @@ export const AdminCurationPage: React.FC = () => {
       const q = adminSearch.toLowerCase().trim();
       return (
         ref.title.toLowerCase().includes(q) ||
-        ref.creator.name.toLowerCase().includes(q) ||
+        (ref.brand?.name || '').toLowerCase().includes(q) ||
+        (ref.creator?.name || '').toLowerCase().includes(q) ||
         ref.industry.toLowerCase().includes(q)
       );
     }
@@ -80,20 +76,19 @@ export const AdminCurationPage: React.FC = () => {
         </div>
 
         {/* Status Filter Tabs */}
-        <div className="flex items-center gap-1 bg-neutral-900 p-1 rounded-xl border border-neutral-800 self-start sm:self-auto text-xs font-medium">
-          <button
+        <div className="flex items-center gap-1 bg-neutral-900 p-1 border border-neutral-800 self-start sm:self-auto text-xs font-medium">
+          <Button03
             onClick={() => setStatusFilter('all')}
-            className={`px-3 py-1.5 rounded-lg transition ${
-              statusFilter === 'all' ? 'bg-neutral-800 text-white shadow-sm' : 'text-neutral-400 hover:text-white'
-            }`}
+            variant={statusFilter === 'all' ? 'selected' : 'ghost'}
+            size="sm"
           >
             All ({references.length})
-          </button>
-          <button
+          </Button03>
+          <Button03
             onClick={() => setStatusFilter('pending')}
-            className={`px-3 py-1.5 rounded-lg transition flex items-center gap-1 ${
-              statusFilter === 'pending' ? 'bg-amber-950 text-amber-300 shadow-sm' : 'text-neutral-400 hover:text-white'
-            }`}
+            variant={statusFilter === 'pending' ? 'selected' : 'ghost'}
+            size="sm"
+            className="flex items-center gap-1"
           >
             <span>Pending</span>
             {pendingCount > 0 && (
@@ -101,23 +96,21 @@ export const AdminCurationPage: React.FC = () => {
                 {pendingCount}
               </span>
             )}
-          </button>
-          <button
+          </Button03>
+          <Button03
             onClick={() => setStatusFilter('approved')}
-            className={`px-3 py-1.5 rounded-lg transition ${
-              statusFilter === 'approved' ? 'bg-emerald-950 text-emerald-300 shadow-sm' : 'text-neutral-400 hover:text-white'
-            }`}
+            variant={statusFilter === 'approved' ? 'selected' : 'ghost'}
+            size="sm"
           >
             Approved ({approvedCount})
-          </button>
-          <button
+          </Button03>
+          <Button03
             onClick={() => setStatusFilter('rejected')}
-            className={`px-3 py-1.5 rounded-lg transition ${
-              statusFilter === 'rejected' ? 'bg-rose-950 text-rose-300 shadow-sm' : 'text-neutral-400 hover:text-white'
-            }`}
+            variant={statusFilter === 'rejected' ? 'selected' : 'ghost'}
+            size="sm"
           >
             Rejected ({rejectedCount})
-          </button>
+          </Button03>
         </div>
       </div>
 
@@ -212,12 +205,13 @@ export const AdminCurationPage: React.FC = () => {
                             className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-neutral-800 text-[10px] text-neutral-300"
                           >
                             <span>#{tag}</span>
-                            <button
+                            <Button03
+                              variant="unstyled"
                               onClick={() => handleRemoveTag(ref.id, tag)}
                               className="text-neutral-500 hover:text-rose-400"
                             >
                               <X className="w-2.5 h-2.5" />
-                            </button>
+                            </Button03>
                           </span>
                         ))}
 
@@ -235,15 +229,18 @@ export const AdminCurationPage: React.FC = () => {
                                 if (e.key === 'Escape') setEditingTagsRefId(null);
                               }}
                             />
-                            <button
+                            <Button03
+                              variant="unstyled"
                               onClick={() => handleAddTag(ref.id)}
                               className="text-emerald-400 hover:text-emerald-300"
                             >
                               <Check className="w-3 h-3" />
-                            </button>
+                            </Button03>
                           </div>
                         ) : (
-                          <button
+                          <Button03
+                            variant="ghost"
+                            size="icon-sm"
                             onClick={() => {
                               setEditingTagsRefId(ref.id);
                               setNewTagInput('');
@@ -252,7 +249,7 @@ export const AdminCurationPage: React.FC = () => {
                             title="Add tag"
                           >
                             <Plus className="w-3 h-3" />
-                          </button>
+                          </Button03>
                         )}
                       </div>
                     </td>
@@ -273,45 +270,37 @@ export const AdminCurationPage: React.FC = () => {
                       <div className="inline-flex items-center gap-1.5">
                         
                         {/* Toggle Featured */}
-                        <button
+                        <Button03
+                          variant={ref.isFeatured ? 'selected' : 'secondary'}
+                          size="icon-sm"
                           onClick={() => toggleFeatured(ref.id)}
-                          className={`p-1.5 rounded-lg border transition ${
-                            ref.isFeatured
-                              ? 'border-amber-500/50 bg-amber-500/10 text-amber-400'
-                              : 'border-neutral-800 text-neutral-500 hover:text-neutral-300'
-                          }`}
                           title={ref.isFeatured ? 'Remove featured' : 'Mark as featured'}
                         >
-                          <Star className={`w-3.5 h-3.5 ${ref.isFeatured ? 'fill-current' : ''}`} />
-                        </button>
+                          <Star className={`w-3.5 h-3.5 ${ref.isFeatured ? 'fill-current text-amber-400' : ''}`} />
+                        </Button03>
 
                         {/* Approve */}
-                        <button
+                        <Button03
+                          variant="secondary"
+                          size="icon-sm"
                           onClick={() => updateReferenceStatus(ref.id, 'approved')}
                           disabled={ref.status === 'approved'}
-                          className={`p-1.5 rounded-lg border transition ${
-                            ref.status === 'approved'
-                              ? 'opacity-30 border-transparent cursor-not-allowed text-neutral-600'
-                              : 'border-emerald-800/60 bg-emerald-950/40 text-emerald-400 hover:bg-emerald-900/60'
-                          }`}
+                          className="text-emerald-400"
                           title="Approve Reference"
                         >
                           <Check className="w-3.5 h-3.5" />
-                        </button>
+                        </Button03>
 
                         {/* Reject */}
-                        <button
+                        <Button03
+                          variant="destructive"
+                          size="icon-sm"
                           onClick={() => updateReferenceStatus(ref.id, 'rejected')}
                           disabled={ref.status === 'rejected'}
-                          className={`p-1.5 rounded-lg border transition ${
-                            ref.status === 'rejected'
-                              ? 'opacity-30 border-transparent cursor-not-allowed text-neutral-600'
-                              : 'border-rose-800/60 bg-rose-950/40 text-rose-400 hover:bg-rose-900/60'
-                          }`}
                           title="Reject Reference"
                         >
                           <X className="w-3.5 h-3.5" />
-                        </button>
+                        </Button03>
                       </div>
                     </td>
 

@@ -10,29 +10,58 @@ export interface Creator {
 
 export type ReferenceFormat = 'Carousel' | 'Single Post' | 'Story' | 'Reel / Motion';
 
-export type ReferenceIndustry = 
-  | 'SaaS' 
-  | 'E-Commerce' 
-  | 'Fashion' 
-  | 'F&B' 
-  | 'Healthcare' 
-  | 'Agency' 
-  | 'Creator' 
-  | 'Fintech';
+export type ReferenceCategory = 
+  | 'Skincare & Beauty'
+  | 'Finance'
+  | 'F&B'
+  | 'Tech'
+  | 'Fashion & Lifestyle'
+  | 'Home & Living'
+  | 'Education'
+  | 'Esport'
+  | 'Services'
+  | 'Creative Agency'
+  | 'Organisation'
+  | 'Sport'
+  | 'Transportation'
+  | 'Artificial Intelligence'
+  | 'Health & Fitness'
+  | 'Travel & Transportation'
+  | 'AI'
+  | 'Business';
+
+export type ReferenceIndustry = ReferenceCategory;
+
+export interface Brand {
+  name: string;
+  category: ReferenceCategory;
+  logoText?: string;
+  logoBg?: string;
+  logoTextColor?: string;
+  logoUrl?: string;
+  website?: string;
+}
 
 export interface ReferenceItem {
   id: string;
   title: string;
+  screenName?: string; // Mobbin caption action/screen name, e.g. "Feature Info", "Acknowledgement & Success", "Onboarding"
+  platform?: 'iOS' | 'Web';
+  screenCategory?: string; // 'Categories' | 'Screens' | 'UI Elements' | 'Flows'
+  brand: Brand;
   creator: Creator;
   coverImage: string;
   images: string[]; // multi-slide carousel images
   format: ReferenceFormat;
-  industry: ReferenceIndustry;
+  industry: ReferenceCategory;
+  category: ReferenceCategory;
   style: string[]; // e.g. ['Minimalist', 'Clean Typography', 'Dark Mode']
   colors: string[]; // e.g. ['#0F172A', '#38BDF8', '#F8FAFC']
   fonts?: string[]; // e.g. ['Inter', 'Neue Haas Grotesk']
   status: 'approved' | 'pending' | 'rejected';
   isFeatured?: boolean;
+  isNew?: boolean;
+  slideCount?: number;
   viewsCount?: number;
   likesCount?: number;
   createdAt: string;

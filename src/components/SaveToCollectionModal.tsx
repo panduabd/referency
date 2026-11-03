@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { X, Check, Lock, Plus } from 'lucide-react';
+import { Close as X, Check, Lock, Plus } from 'pixelarticons/react';
+import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const SaveToCollectionModal: React.FC = () => {
   const {
@@ -66,12 +67,15 @@ export const SaveToCollectionModal: React.FC = () => {
             </div>
           </div>
 
-          <button
+          <Button03
             onClick={closeSaveToCollectionModal}
-            className="p-1.5 rounded-full text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
+            variant="ghost"
+            size="icon-sm"
+            className="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
+            aria-label="Close modal"
           >
             <X className="w-4 h-4" />
-          </button>
+          </Button03>
         </div>
 
         {/* Collections Checklist */}
@@ -80,8 +84,9 @@ export const SaveToCollectionModal: React.FC = () => {
             const isChecked = col.referenceIds.includes(saveToCollectionRefId);
 
             return (
-              <button
+              <Button03
                 key={col.id}
+                variant="ghost"
                 onClick={() => toggleReferenceInCollection(col.id, saveToCollectionRefId)}
                 className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-neutral-50 dark:hover:bg-neutral-800/60 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 transition text-left"
               >
@@ -106,7 +111,7 @@ export const SaveToCollectionModal: React.FC = () => {
                 <span className="text-xs text-neutral-400 shrink-0 ml-2">
                   {col.referenceIds.length} items
                 </span>
-              </button>
+              </Button03>
             );
           })}
         </div>
@@ -130,34 +135,39 @@ export const SaveToCollectionModal: React.FC = () => {
             </div>
 
             <div className="flex items-center justify-end gap-2">
-              <button
+              <Button03
                 type="button"
                 onClick={() => {
                   setIsCreatingNew(false);
                   setNewTitle('');
                   setNewError('');
                 }}
-                className="px-3 py-1.5 text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900"
+                variant="link"
+                size="sm"
+                className="text-neutral-600 dark:text-neutral-400"
               >
                 Cancel
-              </button>
-              <button
+              </Button03>
+              <Button03
                 type="submit"
-                className="px-4 py-1.5 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-semibold rounded-lg shadow-sm"
+                variant="primary"
+                size="sm"
               >
                 Create & Add
-              </button>
+              </Button03>
             </div>
           </form>
         ) : (
           <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800">
-            <button
+            <Button03
               onClick={() => setIsCreatingNew(true)}
-              className="w-full flex items-center justify-center gap-2 py-2 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/40 rounded-xl transition"
+              variant="secondary"
+              size="md"
+              className="w-full text-brand-600 dark:text-brand-400"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4 mr-1.5" />
               <span>Create New Collection</span>
-            </button>
+            </Button03>
           </div>
         )}
 

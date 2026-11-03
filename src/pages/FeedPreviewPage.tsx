@@ -1,14 +1,8 @@
 import React, { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { saveMediaBlob, deleteMediaBlob } from '../lib/storage';
-import { 
-  Upload, 
-  Trash2, 
-  RefreshCw, 
-  Maximize2, 
-  Download, 
-  X
-} from 'lucide-react';
+import { Upload, Trash as Trash2, Refresh as RefreshCw, Expand as Maximize2, Download, Close as X } from 'pixelarticons/react';
+import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const FeedPreviewPage: React.FC = () => {
   const {
@@ -219,37 +213,32 @@ export const FeedPreviewPage: React.FC = () => {
 
           <div className="flex items-center gap-2 self-start sm:self-auto">
             {/* Aspect Ratio Toggle */}
-            <div className="flex items-center bg-neutral-100 dark:bg-neutral-800 p-1 rounded-xl text-xs font-semibold">
-              <button
+            <div className="flex items-center bg-neutral-100 dark:bg-neutral-800 p-1 text-xs font-semibold">
+              <Button03
                 onClick={() => setPreviewAspectRatio('1:1')}
-                className={`px-3 py-1.5 rounded-lg transition ${
-                  previewAspectRatio === '1:1'
-                    ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50 shadow-sm'
-                    : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100'
-                }`}
+                variant={previewAspectRatio === '1:1' ? 'selected' : 'ghost'}
+                size="sm"
               >
                 1:1 Square
-              </button>
-              <button
+              </Button03>
+              <Button03
                 onClick={() => setPreviewAspectRatio('4:5')}
-                className={`px-3 py-1.5 rounded-lg transition ${
-                  previewAspectRatio === '4:5'
-                    ? 'bg-white dark:bg-neutral-900 text-neutral-900 dark:text-neutral-50 shadow-sm'
-                    : 'text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100'
-                }`}
+                variant={previewAspectRatio === '4:5' ? 'selected' : 'ghost'}
+                size="sm"
               >
                 4:5 Portrait
-              </button>
+              </Button03>
             </div>
 
             {/* Export Button */}
-            <button
+            <Button03
               onClick={handleExportPNG}
-              className="flex items-center gap-2 px-3.5 py-2 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition"
+              variant="primary"
+              size="md"
             >
-              <Download className="w-4 h-4" />
+              <Download className="w-4 h-4 mr-1.5" />
               <span>Export PNG</span>
-            </button>
+            </Button03>
           </div>
         </div>
 
@@ -286,13 +275,15 @@ export const FeedPreviewPage: React.FC = () => {
                       <div className="absolute inset-0 bg-neutral-950/60 opacity-0 group-hover:opacity-100 backdrop-blur-[2px] transition-opacity flex flex-col items-center justify-between p-2.5">
                         <div className="w-full flex items-center justify-between text-white text-[11px] font-bold">
                           <span>#{slot.index + 1}</span>
-                          <button
+                          <Button03
                             onClick={() => setInspectSlotIndex(slot.index)}
-                            className="p-1 rounded bg-white/20 hover:bg-white/40 text-white"
+                            variant="ghost"
+                            size="icon-sm"
+                            className="text-white"
                             title="Inspect aspect ratio"
                           >
                             <Maximize2 className="w-3.5 h-3.5" />
-                          </button>
+                          </Button03>
                         </div>
 
                         <div className="text-center text-white text-xs font-semibold">
@@ -310,13 +301,14 @@ export const FeedPreviewPage: React.FC = () => {
                             />
                           </label>
 
-                          <button
+                          <Button03
                             onClick={() => handleDeleteSlot(slot.index)}
-                            className="p-1.5 rounded-lg bg-rose-500/80 hover:bg-rose-500 text-white transition"
+                            variant="destructive"
+                            size="icon-sm"
                             title="Delete post"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
-                          </button>
+                          </Button03>
                         </div>
                       </div>
                     </>
@@ -346,12 +338,14 @@ export const FeedPreviewPage: React.FC = () => {
         {/* Footer Actions */}
         <div className="mt-4 flex items-center justify-between text-xs text-neutral-400">
           <span>Drag occupied tiles onto any slot to swap positions cleanly.</span>
-          <button
+          <Button03
             onClick={clearAllSlots}
+            variant="link"
+            size="sm"
             className="text-rose-500 hover:text-rose-600 font-medium"
           >
             Clear all 12 slots
-          </button>
+          </Button03>
         </div>
 
       </main>
@@ -369,12 +363,14 @@ export const FeedPreviewPage: React.FC = () => {
               <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
                 Slot #{inspectedSlot.index + 1} Framing Inspector
               </h3>
-              <button
+              <Button03
                 onClick={() => setInspectSlotIndex(null)}
-                className="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Close inspector"
               >
                 <X className="w-4 h-4" />
-              </button>
+              </Button03>
             </div>
 
             <div className="my-4">
@@ -400,12 +396,14 @@ export const FeedPreviewPage: React.FC = () => {
               </div>
             </div>
 
-            <button
+            <Button03
               onClick={() => setInspectSlotIndex(null)}
-              className="mt-5 w-full py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-semibold rounded-xl"
+              variant="primary"
+              size="md"
+              className="mt-5 w-full"
             >
               Close Inspector
-            </button>
+            </Button03>
           </div>
         </div>
       )}

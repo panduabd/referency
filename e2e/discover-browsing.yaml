@@ -1,0 +1,44 @@
+url: http://localhost:3000
+name: Discover browsing and login
+clearState: true
+---
+- launchApp
+- assertVisible: "Log in"
+- takeScreenshot: discover-dashboard
+- tapOn:
+    css: 'button[aria-label="Sort references: Popular"]'
+- assertVisible: "Latest"
+- takeScreenshot: discover-sort-dropdown
+- tapOn:
+    css: 'button[role="option"][aria-selected="false"]'
+- assertVisible:
+    css: 'button[aria-label="Sort references: Latest"]'
+- tapOn:
+    css: 'button[aria-label="Sort references: Latest"]'
+- tapOn:
+    css: 'button[role="option"][aria-selected="false"]'
+- assertVisible:
+    css: 'button[aria-label="Sort references: Popular"]'
+- tapOn:
+    css: 'button[aria-label="Browse Finance brands"]'
+- assertVisible: "Monzo"
+- scrollUntilVisible:
+    element: "Bank Jago"
+    direction: DOWN
+- takeScreenshot: discover-finance
+- tapOn:
+    css: 'input[aria-label="Search brands and categories"]'
+- inputText: "no-matching-brand-123"
+- assertVisible: "No references found"
+- tapOn: "Reset filters"
+- tapOn:
+    css: 'input[aria-label="Search brands and categories"]'
+- inputText: "Torriden"
+- assertVisible: "Torriden"
+- tapOn:
+    css: 'a[aria-label="Saved collections"]'
+- assertVisible: "Log in to save your inspiration"
+- takeScreenshot: discover-login
+- tapOn:
+    css: 'button[aria-label="Close login"]'
+- assertVisible: "Torriden"

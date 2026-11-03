@@ -1,6 +1,7 @@
 import React from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { Sparkles, ShieldCheck, ArrowRight, Layers, Palette, FolderHeart } from 'lucide-react';
+import { Sparkles, Shield as ShieldCheck, ArrowRight, Grid2x22 as Layers, ColorsSwatch as Palette, Folder as FolderHeart } from 'pixelarticons/react';
+import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const GuestGatedOverlay: React.FC = () => {
   const { openAuthModal } = useAppStore();
@@ -44,20 +45,24 @@ export const GuestGatedOverlay: React.FC = () => {
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-          <button
+          <Button03
             onClick={() => openAuthModal('Unlock all references with a free account')}
-            className="w-full sm:w-auto px-6 py-3 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-sm font-semibold rounded-xl shadow-md transition flex items-center justify-center gap-2"
+            variant="primary"
+            size="lg"
+            className="w-full sm:w-auto"
           >
             <span>Create Free Account</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+            <ArrowRight className="w-4 h-4 ml-2" />
+          </Button03>
 
-          <button
+          <Button03
             onClick={() => openAuthModal('Log in to continue')}
-            className="w-full sm:w-auto px-5 py-3 text-sm font-semibold text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 rounded-xl transition"
+            variant="secondary"
+            size="lg"
+            className="w-full sm:w-auto"
           >
             Log In
-          </button>
+          </Button03>
         </div>
 
         <div className="mt-4 flex items-center justify-center gap-2 text-[11px] text-neutral-400">

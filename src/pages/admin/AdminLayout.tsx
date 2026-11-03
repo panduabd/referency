@@ -1,12 +1,8 @@
 import React, { useEffect } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAppStore } from '../../store/useAppStore';
-import { 
-  CheckSquare, 
-  Users, 
-  LogOut, 
-  ArrowLeft
-} from 'lucide-react';
+import { CheckboxOn as CheckSquare, Users, Logout as LogOut, ArrowLeft } from 'pixelarticons/react';
+import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const AdminLayout: React.FC = () => {
   const location = useLocation();
@@ -92,16 +88,18 @@ export const AdminLayout: React.FC = () => {
             <span className="hidden sm:inline">User App</span>
           </Link>
 
-          <button
+          <Button03
+            variant="ghost"
+            size="icon-sm"
             onClick={() => {
               logoutAdmin();
               navigate('/admin/login');
             }}
-            className="p-1.5 text-neutral-400 hover:text-rose-400 rounded-lg hover:bg-neutral-800 transition"
+            className="text-neutral-400 hover:text-rose-400"
             title="Sign out of admin"
           >
             <LogOut className="w-4 h-4" />
-          </button>
+          </Button03>
         </div>
       </header>
 

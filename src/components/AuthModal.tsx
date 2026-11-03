@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { X, Sparkles, Mail, ArrowRight, ShieldCheck, Check } from 'lucide-react';
+import { Google, Close as X, Sparkles, Mail, ArrowRight, Shield as ShieldCheck, Check } from 'pixelarticons/react';
+import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const AuthModal: React.FC = () => {
   const { isAuthModalOpen, authModalReason, closeAuthModal, loginAsUser } = useAppStore();
@@ -55,54 +56,42 @@ export const AuthModal: React.FC = () => {
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-md bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-2xl overflow-hidden p-6 sm:p-8 animate-in fade-in zoom-in-95 duration-200">
-        <button
+      <div role="dialog" aria-modal="true" aria-labelledby="auth-title" className="relative w-full max-w-md bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-[2px] shadow-2xl overflow-hidden p-6 sm:p-8 animate-in fade-in zoom-in-95 duration-200">
+        <Button03
           onClick={handleClose}
-          className="absolute top-4 right-4 p-2 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
+          aria-label="Close login"
+          variant="ghost"
+          size="icon-sm"
+          className="absolute top-4 right-4"
         >
           <X className="w-5 h-5" />
-        </button>
+        </Button03>
 
-        <div className="flex items-center gap-2 text-brand-600 dark:text-brand-400 font-semibold text-xs tracking-wider uppercase mb-2">
+        <div className="flex items-center gap-2 text-neutral-600 dark:text-neutral-400 font-semibold text-xs tracking-wider uppercase mb-2">
           <Sparkles className="w-4 h-4" />
           <span>Referency Access</span>
         </div>
 
-        <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral-50 tracking-tight">
+        <h3 id="auth-title" className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral-50 tracking-tight">
           {authModalReason || 'Join Referency'}
         </h3>
         <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1 mb-6">
-          100% passwordless. Access thousands of design references, manage moodboards, and preview feeds.
+          Discover more brand references and keep your inspiration together in collections.
         </p>
 
         {step === 'options' ? (
           <div className="space-y-4">
             {/* Google OAuth Simulation Button */}
-            <button
+            <Button03
               onClick={handleGoogleLogin}
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-3 px-4 py-3 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 font-medium rounded-xl transition shadow-sm"
+              variant="primary"
+              size="lg"
+              className="w-full"
             >
-              <svg className="w-5 h-5" viewBox="0 0 24 24">
-                <path
-                  fill="currentColor"
-                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"
-                />
-                <path
-                  fill="currentColor"
-                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"
-                />
-              </svg>
+              <Google className="w-5 h-5 mr-2" aria-hidden="true" />
               <span>Continue with Google</span>
-            </button>
+            </Button03>
 
             <div className="relative flex items-center justify-center my-4">
               <div className="border-t border-neutral-200 dark:border-neutral-800 w-full" />
@@ -125,23 +114,25 @@ export const AuthModal: React.FC = () => {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
                     required
-                    className="w-full pl-10 pr-4 py-2.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition text-neutral-900 dark:text-neutral-100"
+                    className="w-full pl-10 pr-4 py-2.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-[2px] text-sm focus:outline-none focus:ring-2 focus:ring-neutral-950 transition text-neutral-900 dark:text-neutral-100"
                   />
                 </div>
               </div>
 
-              <button
+              <Button03
                 type="submit"
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-900 dark:text-neutral-100 font-medium rounded-xl text-sm transition"
+                variant="secondary"
+                size="md"
+                className="w-full"
               >
                 <span>Send One-Time Code</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Button03>
             </form>
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="p-3 bg-neutral-100 dark:bg-neutral-800 rounded-xl text-xs text-neutral-600 dark:text-neutral-300">
+            <div className="p-3 bg-neutral-100 dark:bg-neutral-800 rounded-[2px] text-xs text-neutral-600 dark:text-neutral-300">
               We simulated sending a 6-digit security code to <strong className="text-neutral-900 dark:text-neutral-100">{email}</strong>.
             </div>
 
@@ -168,38 +159,42 @@ export const AuthModal: React.FC = () => {
                         handleOtpSubmit(next.join(''));
                       }
                     }}
-                    className="w-11 h-12 text-center text-lg font-bold bg-neutral-50 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-xl focus:ring-2 focus:ring-brand-500 focus:outline-none"
+                    className="w-11 h-12 text-center text-lg font-bold bg-neutral-50 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-[2px] focus:ring-2 focus:ring-neutral-950 focus:outline-none"
                   />
                 ))}
               </div>
             </div>
 
             <div className="pt-2">
-              <button
+              <Button03
                 type="button"
                 onClick={() => {
                   setOtp(['1', '2', '3', '4', '5', '6']);
                   handleOtpSubmit('123456');
                 }}
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-brand-600 hover:bg-brand-500 text-white font-medium rounded-xl text-sm transition shadow-sm"
+                variant="primary"
+                size="md"
+                className="w-full"
               >
-                <Check className="w-4 h-4" />
+                <Check className="w-4 h-4 mr-2" />
                 <span>Fill Demo Code & Confirm (123456)</span>
-              </button>
+              </Button03>
             </div>
 
-            <button
+            <Button03
               onClick={() => setStep('options')}
+              variant="link"
+              size="sm"
               className="text-xs text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 block text-center w-full mt-2"
             >
               Use a different email or sign in with Google
-            </button>
+            </Button03>
           </div>
         )}
 
         <div className="mt-6 pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-center gap-2 text-xs text-neutral-400">
-          <ShieldCheck className="w-4 h-4 text-emerald-500" />
-          <span>No passwords stored. 100% encrypted & free for MVP.</span>
+          <ShieldCheck className="w-4 h-4 text-neutral-500" />
+          <span>Sign in with Google or an email code. No password needed.</span>
         </div>
       </div>
     </div>

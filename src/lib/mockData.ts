@@ -1,458 +1,781 @@
 import { ReferenceItem, Collection, UserProfile, AdminUser } from '../types';
+import { createLightGrayAsset } from './assetGenerator';
 
-export const initialReferences: ReferenceItem[] = [
+const seedReferences: ReferenceItem[] = [
+  // ================= 1. Skincare & Beauty =================
   {
-    id: 'ref-1',
-    title: 'Linear Mobile App 2.0 Feature Breakdown Carousel',
-    creator: {
-      name: 'Linear Team',
-      handle: 'linear_app',
-      avatar: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=100&auto=format&fit=crop&q=80',
-      link: 'https://linear.app'
+    id: 'ref-aestura',
+    title: 'Atobarrier 365 Cream Brand Campaign & Skin Barrier Guide',
+    brand: {
+      name: 'Aestura',
+      category: 'Skincare & Beauty',
+      logoText: 'AE',
+      logoBg: '#0284C7',
+      logoTextColor: '#FFFFFF',
+      website: 'https://aestura.com'
     },
-    coverImage: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800&auto=format&fit=crop&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=1200&auto=format&fit=crop&q=80'
-    ],
-    format: 'Carousel',
-    industry: 'SaaS',
-    style: ['Dark Mode', 'Clean Typography', 'Minimalist'],
-    colors: ['#0C0D0E', '#5E6AD2', '#DDE1E5'],
-    fonts: ['Inter', 'Neue Haas Grotesk'],
-    status: 'approved',
-    isFeatured: true,
-    viewsCount: 3420,
-    likesCount: 284,
-    createdAt: '2026-10-24T10:00:00Z'
-  },
-  {
-    id: 'ref-2',
-    title: 'Raycast Pro Extensions Launch Social Graphics',
     creator: {
-      name: 'Raycast',
-      handle: 'raycastapp',
-      avatar: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=100&auto=format&fit=crop&q=80',
-      link: 'https://raycast.com'
-    },
-    coverImage: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=800&auto=format&fit=crop&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200&auto=format&fit=crop&q=80'
-    ],
-    format: 'Carousel',
-    industry: 'SaaS',
-    style: ['Dark Mode', 'Bold & Vibrant', 'Brutalist'],
-    colors: ['#FF6363', '#111111', '#FFFFFF'],
-    fonts: ['Geist Sans', 'JetBrains Mono'],
-    status: 'approved',
-    isFeatured: true,
-    viewsCount: 2190,
-    likesCount: 198,
-    createdAt: '2026-10-22T08:30:00Z'
-  },
-  {
-    id: 'ref-3',
-    title: 'Monzo Travel Banking Visual Identity & Story Flow',
-    creator: {
-      name: 'Monzo Studio',
-      handle: 'monzobank',
+      name: 'Aestura Studio',
+      handle: 'aestura_official',
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80'
     },
-    coverImage: 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=800&auto=format&fit=crop&q=80',
+    coverImage: createLightGrayAsset('Aestura', 'Atobarrier 365 Cream', 1, 4),
     images: [
-      'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?w=1200&auto=format&fit=crop&q=80'
-    ],
-    format: 'Story',
-    industry: 'Fintech',
-    style: ['Bold & Vibrant', 'Pastel', 'Clean Typography'],
-    colors: ['#FF365D', '#14233C', '#F4F6F8'],
-    fonts: ['Aeonik Pro', 'Inter'],
-    status: 'approved',
-    isFeatured: false,
-    viewsCount: 1540,
-    likesCount: 112,
-    createdAt: '2026-10-20T14:15:00Z'
-  },
-  {
-    id: 'ref-4',
-    title: 'Acne Studios Autumn/Winter Editorial Layout',
-    creator: {
-      name: 'Studio M',
-      handle: 'studiom_design',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80'
-    },
-    coverImage: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&auto=format&fit=crop&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200&auto=format&fit=crop&q=80'
+      createLightGrayAsset('Aestura', 'Slide 1 - Cover', 1, 4),
+      createLightGrayAsset('Aestura', 'Slide 2 - Ceramides', 2, 4),
+      createLightGrayAsset('Aestura', 'Slide 3 - Routine', 3, 4),
+      createLightGrayAsset('Aestura', 'Slide 4 - Outro', 4, 4)
     ],
     format: 'Carousel',
-    industry: 'Fashion',
-    style: ['Minimalist', 'Brutalist', 'Monochrome'],
-    colors: ['#1C1917', '#E7E5E4', '#78716C'],
-    fonts: ['Didot', 'Helvetica Neue'],
+    category: 'Skincare & Beauty',
+    industry: 'Skincare & Beauty',
+    style: ['Minimalist', 'Editorial Typography', 'Clean Layout'],
+    colors: ['#0284C7', '#F0F9FF', '#0F172A'],
+    fonts: ['Neue Haas Grotesk', 'Inter'],
     status: 'approved',
     isFeatured: true,
-    viewsCount: 4210,
-    likesCount: 389,
-    createdAt: '2026-10-18T16:00:00Z'
+    isNew: true,
+    slideCount: 4,
+    viewsCount: 14200,
+    likesCount: 1240,
+    createdAt: '2026-11-01T12:00:00Z'
   },
   {
-    id: 'ref-5',
-    title: 'Oat Milk Sustainable Packaging & Instagram Grid',
+    id: 'ref-torriden',
+    title: 'Dive In Low Molecular Hyaluronic Acid Serum Carousel',
+    brand: {
+      name: 'Torriden',
+      category: 'Skincare & Beauty',
+      logoText: 'TR',
+      logoBg: '#38BDF8',
+      logoTextColor: '#0F172A',
+      website: 'https://torriden.com'
+    },
     creator: {
-      name: 'Minor Figures',
-      handle: 'minorfigures',
+      name: 'Torriden Lab',
+      handle: 'torriden_official',
+      avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80'
+    },
+    coverImage: createLightGrayAsset('Torriden', 'Dive In Serum', 1, 4),
+    images: [
+      createLightGrayAsset('Torriden', 'Slide 1 - Hero', 1, 4),
+      createLightGrayAsset('Torriden', 'Slide 2 - Ingredients', 2, 4),
+      createLightGrayAsset('Torriden', 'Slide 3 - Texture', 3, 4),
+      createLightGrayAsset('Torriden', 'Slide 4 - CTA', 4, 4)
+    ],
+    format: 'Carousel',
+    category: 'Skincare & Beauty',
+    industry: 'Skincare & Beauty',
+    style: ['Pastel', 'Clean Typography', 'Minimalist'],
+    colors: ['#38BDF8', '#E0F2FE', '#0369A1'],
+    fonts: ['Inter', 'SF Pro Display'],
+    status: 'approved',
+    isFeatured: true,
+    isNew: true,
+    slideCount: 4,
+    viewsCount: 12500,
+    likesCount: 980,
+    createdAt: '2026-10-31T09:30:00Z'
+  },
+  {
+    id: 'ref-scarlett',
+    title: 'Brightly Ever After Serum Product Launch & Benefits',
+    brand: {
+      name: 'SCARLETT',
+      category: 'Skincare & Beauty',
+      logoText: 'SC',
+      logoBg: '#EC4899',
+      logoTextColor: '#FFFFFF',
+      website: 'https://scarlettwhitening.com'
+    },
+    creator: {
+      name: 'Scarlett Creative',
+      handle: 'scarlett_whitening',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80'
+    },
+    coverImage: createLightGrayAsset('SCARLETT', 'Brightly Ever After', 1, 1),
+    images: [
+      createLightGrayAsset('SCARLETT', 'Brightly Ever After', 1, 1)
+    ],
+    format: 'Single Post',
+    category: 'Skincare & Beauty',
+    industry: 'Skincare & Beauty',
+    style: ['Bold & Vibrant', 'Pastel'],
+    colors: ['#EC4899', '#FDF2F8', '#831843'],
+    fonts: ['Plus Jakarta Sans', 'Inter'],
+    status: 'approved',
+    isFeatured: false,
+    isNew: false,
+    slideCount: 1,
+    viewsCount: 8900,
+    likesCount: 650,
+    createdAt: '2026-10-28T14:15:00Z'
+  },
+
+  // ================= 2. Finance =================
+  {
+    id: 'ref-monzo',
+    title: 'Save More Together: Shared Tabs & Savings Pots Campaign',
+    brand: {
+      name: 'Monzo',
+      category: 'Finance',
+      logoText: 'MZ',
+      logoBg: '#FF4F40',
+      logoTextColor: '#FFFFFF',
+      website: 'https://monzo.com'
+    },
+    creator: {
+      name: 'Monzo Design',
+      handle: 'monzo_uk',
+      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80'
+    },
+    coverImage: createLightGrayAsset('Monzo', 'Savings Pots', 1, 4),
+    images: [
+      createLightGrayAsset('Monzo', 'Slide 1 - Save Together', 1, 4),
+      createLightGrayAsset('Monzo', 'Slide 2 - Auto Roundups', 2, 4),
+      createLightGrayAsset('Monzo', 'Slide 3 - Group Pots', 3, 4),
+      createLightGrayAsset('Monzo', 'Slide 4 - Download App', 4, 4)
+    ],
+    format: 'Carousel',
+    category: 'Finance',
+    industry: 'Finance',
+    style: ['Bold & Vibrant', 'Clean Typography'],
+    colors: ['#FF4F40', '#14233C', '#FFFFFF'],
+    fonts: ['Graphik', 'Inter'],
+    status: 'approved',
+    isFeatured: true,
+    isNew: false,
+    slideCount: 4,
+    viewsCount: 18400,
+    likesCount: 1540,
+    createdAt: '2026-10-25T11:00:00Z'
+  },
+  {
+    id: 'ref-bankjago',
+    title: 'Kantong Finansial Kolaboratif & Budgeting Carousel',
+    brand: {
+      name: 'Bank Jago',
+      category: 'Finance',
+      logoText: 'JG',
+      logoBg: '#F59E0B',
+      logoTextColor: '#1E293B',
+      website: 'https://jago.com'
+    },
+    creator: {
+      name: 'Jago Creative',
+      handle: 'bankjago',
       avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80'
     },
-    coverImage: 'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=800&auto=format&fit=crop&q=80',
+    coverImage: createLightGrayAsset('Bank Jago', 'Kantong Finansial', 1, 3),
     images: [
-      'https://images.unsplash.com/photo-1517256064527-09c73fc73e38?w=1200&auto=format&fit=crop&q=80'
-    ],
-    format: 'Single Post',
-    industry: 'F&B',
-    style: ['Pastel', 'Clean Typography', 'Minimalist'],
-    colors: ['#F5EBE0', '#D5BDAF', '#2B2D42'],
-    fonts: ['Cooper Black', 'Founders Grotesk'],
-    status: 'approved',
-    isFeatured: false,
-    viewsCount: 980,
-    likesCount: 87,
-    createdAt: '2026-10-16T11:20:00Z'
-  },
-  {
-    id: 'ref-6',
-    title: 'Vercel Ship 2026 Event Keynote Visual Identity',
-    creator: {
-      name: 'Vercel Design',
-      handle: 'vercel',
-      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80'
-    },
-    coverImage: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&auto=format&fit=crop&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1200&auto=format&fit=crop&q=80'
+      createLightGrayAsset('Bank Jago', 'Slide 1 - Kantong Jago', 1, 3),
+      createLightGrayAsset('Bank Jago', 'Slide 2 - Atur Budget', 2, 3),
+      createLightGrayAsset('Bank Jago', 'Slide 3 - Kolaborasi', 3, 3)
     ],
     format: 'Carousel',
-    industry: 'SaaS',
-    style: ['Dark Mode', 'Brutalist', 'Monochrome'],
-    colors: ['#000000', '#FFFFFF', '#737373'],
-    fonts: ['Geist Sans', 'Geist Mono'],
-    status: 'approved',
-    isFeatured: true,
-    viewsCount: 5120,
-    likesCount: 472,
-    createdAt: '2026-10-14T09:00:00Z'
-  },
-  {
-    id: 'ref-7',
-    title: 'Headspace Daily Mindfulness Kinetic Reel Series',
-    creator: {
-      name: 'Headspace Studios',
-      handle: 'headspace',
-      avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&auto=format&fit=crop&q=80'
-    },
-    coverImage: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800&auto=format&fit=crop&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=1200&auto=format&fit=crop&q=80'
-    ],
-    format: 'Reel / Motion',
-    industry: 'Healthcare',
-    style: ['Pastel', 'Minimalist', 'Clean Typography'],
-    colors: ['#FF9A3C', '#283747', '#EAECEE'],
-    fonts: ['Apercu Pro'],
+    category: 'Finance',
+    industry: 'Finance',
+    style: ['Minimalist', 'Clean Typography'],
+    colors: ['#F59E0B', '#FFFBEB', '#1E293B'],
+    fonts: ['Inter', 'Poppins'],
     status: 'approved',
     isFeatured: false,
-    viewsCount: 2310,
-    likesCount: 165,
-    createdAt: '2026-10-12T13:40:00Z'
+    isNew: false,
+    slideCount: 3,
+    viewsCount: 7600,
+    likesCount: 520,
+    createdAt: '2026-10-24T08:30:00Z'
   },
+
+  // ================= 3. F&B =================
   {
-    id: 'ref-8',
-    title: 'Arc Browser Space Switching Interactive Guide',
-    creator: {
-      name: 'The Browser Company',
-      handle: 'arcinternet',
-      avatar: 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100&auto=format&fit=crop&q=80'
+    id: 'ref-bluebottle',
+    title: 'Single Origin Pour Over Brewing Guide & Coffee Aesthetics',
+    brand: {
+      name: 'Blue Bottle',
+      category: 'F&B',
+      logoText: 'BB',
+      logoBg: '#0284C7',
+      logoTextColor: '#FFFFFF',
+      website: 'https://bluebottlecoffee.com'
     },
-    coverImage: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&auto=format&fit=crop&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=1200&auto=format&fit=crop&q=80'
-    ],
-    format: 'Carousel',
-    industry: 'SaaS',
-    style: ['Bold & Vibrant', 'Clean Typography'],
-    colors: ['#FE5F55', '#4F6D7A', '#F7F7F7'],
-    fonts: ['Neue Haas Unica', 'Inter'],
-    status: 'approved',
-    isFeatured: true,
-    viewsCount: 3880,
-    likesCount: 310,
-    createdAt: '2026-10-10T15:20:00Z'
-  },
-  {
-    id: 'ref-9',
-    title: 'Nike Running App "Dawn to Dusk" Social Campaign',
-    creator: {
-      name: 'Wieden+Kennedy',
-      handle: 'wk_creative',
-      avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&auto=format&fit=crop&q=80'
-    },
-    coverImage: 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=800&auto=format&fit=crop&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=1200&auto=format&fit=crop&q=80'
-    ],
-    format: 'Single Post',
-    industry: 'E-Commerce',
-    style: ['Brutalist', 'Bold & Vibrant'],
-    colors: ['#E63946', '#1D3557', '#F1FAEE'],
-    fonts: ['Futura Condensed', 'Helvetica'],
-    status: 'approved',
-    isFeatured: false,
-    viewsCount: 4620,
-    likesCount: 512,
-    createdAt: '2026-10-08T18:00:00Z'
-  },
-  {
-    id: 'ref-10',
-    title: 'Notion AI Workspace Infographic Slide Deck',
-    creator: {
-      name: 'Notion Labs',
-      handle: 'notionhq',
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80'
-    },
-    coverImage: 'https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&auto=format&fit=crop&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1517842645767-c639042777db?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=1200&auto=format&fit=crop&q=80'
-    ],
-    format: 'Carousel',
-    industry: 'SaaS',
-    style: ['Minimalist', 'Monochrome', 'Clean Typography'],
-    colors: ['#000000', '#F7F6F3', '#37352F'],
-    fonts: ['Lyon Display', 'Inter'],
-    status: 'approved',
-    isFeatured: false,
-    viewsCount: 2980,
-    likesCount: 230,
-    createdAt: '2026-10-06T12:00:00Z'
-  },
-  {
-    id: 'ref-11',
-    title: 'Aesop Botanicals Architectural Product Story',
-    creator: {
-      name: 'Aesop Design',
-      handle: 'aesopskincare',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80'
-    },
-    coverImage: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&auto=format&fit=crop&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=1200&auto=format&fit=crop&q=80'
-    ],
-    format: 'Story',
-    industry: 'E-Commerce',
-    style: ['Minimalist', 'Pastel', 'Clean Typography'],
-    colors: ['#3E2723', '#D7CCC8', '#F5F5F5'],
-    fonts: ['Suisse Int’l', 'Garamond'],
-    status: 'approved',
-    isFeatured: false,
-    viewsCount: 1870,
-    likesCount: 142,
-    createdAt: '2026-10-04T09:30:00Z'
-  },
-  {
-    id: 'ref-12',
-    title: 'Pitch 2.0 Collaborative Slide Decks Announcement',
-    creator: {
-      name: 'Pitch Studio',
-      handle: 'pitch',
-      avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80'
-    },
-    coverImage: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&auto=format&fit=crop&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1200&auto=format&fit=crop&q=80',
-      'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&auto=format&fit=crop&q=80'
-    ],
-    format: 'Carousel',
-    industry: 'SaaS',
-    style: ['Bold & Vibrant', 'Clean Typography'],
-    colors: ['#5634FF', '#FFDF00', '#18181B'],
-    fonts: ['Circular Std', 'Inter'],
-    status: 'approved',
-    isFeatured: false,
-    viewsCount: 2650,
-    likesCount: 219,
-    createdAt: '2026-10-02T16:45:00Z'
-  },
-  {
-    id: 'ref-13',
-    title: 'Blue Bottle Coffee Ceramic Series Visual Diary',
     creator: {
       name: 'Blue Bottle Studio',
       handle: 'bluebottle',
-      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80'
+      avatar: 'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=100&auto=format&fit=crop&q=80'
     },
-    coverImage: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&auto=format&fit=crop&q=80',
+    coverImage: createLightGrayAsset('Blue Bottle', 'Pour Over Guide', 1, 4),
     images: [
-      'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&auto=format&fit=crop&q=80'
+      createLightGrayAsset('Blue Bottle', 'Slide 1 - Grind Ratio', 1, 4),
+      createLightGrayAsset('Blue Bottle', 'Slide 2 - Water Temp', 2, 4),
+      createLightGrayAsset('Blue Bottle', 'Slide 3 - Blooming', 3, 4),
+      createLightGrayAsset('Blue Bottle', 'Slide 4 - Enjoy Cup', 4, 4)
+    ],
+    format: 'Carousel',
+    category: 'F&B',
+    industry: 'F&B',
+    style: ['Minimalist', 'Editorial Typography'],
+    colors: ['#0284C7', '#FFFFFF', '#334155'],
+    fonts: ['Century Gothic', 'Inter'],
+    status: 'approved',
+    isFeatured: true,
+    isNew: false,
+    slideCount: 4,
+    viewsCount: 16100,
+    likesCount: 1390,
+    createdAt: '2026-10-23T16:00:00Z'
+  },
+  {
+    id: 'ref-kopikenangan',
+    title: 'Kenangan Mantan Rebranding & Visual Identity Feed',
+    brand: {
+      name: 'Kopi Kenangan',
+      category: 'F&B',
+      logoText: 'KK',
+      logoBg: '#78350F',
+      logoTextColor: '#FEF3C7',
+      website: 'https://kopikenangan.com'
+    },
+    creator: {
+      name: 'Kenangan Design',
+      handle: 'kopikenangan.id',
+      avatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100&auto=format&fit=crop&q=80'
+    },
+    coverImage: createLightGrayAsset('Kopi Kenangan', 'Kenangan Mantan Rebrand', 1, 1),
+    images: [
+      createLightGrayAsset('Kopi Kenangan', 'Kenangan Mantan Rebrand', 1, 1)
     ],
     format: 'Single Post',
+    category: 'F&B',
     industry: 'F&B',
-    style: ['Minimalist', 'Monochrome'],
-    colors: ['#0071CE', '#E8EEF5', '#2C2C2C'],
-    fonts: ['Apercu Mono', 'Century Gothic'],
+    style: ['Warm', 'Bold & Vibrant'],
+    colors: ['#78350F', '#FEF3C7', '#D97706'],
+    fonts: ['Plus Jakarta Sans', 'Inter'],
     status: 'approved',
     isFeatured: false,
-    viewsCount: 1320,
-    likesCount: 94,
-    createdAt: '2026-09-30T10:10:00Z'
+    isNew: false,
+    slideCount: 1,
+    viewsCount: 11200,
+    likesCount: 880,
+    createdAt: '2026-10-22T10:00:00Z'
   },
+
+  // ================= 4. Tech =================
   {
-    id: 'ref-14',
-    title: 'Ramp Corporate Cards Financial Automation Stories',
-    creator: {
-      name: 'Ramp',
-      handle: 'tryramp',
-      avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&auto=format&fit=crop&q=80'
+    id: 'ref-linear',
+    title: 'Release 2026 Changelog & Minimalist Product Showcase',
+    brand: {
+      name: 'Linear',
+      category: 'Tech',
+      logoText: 'LN',
+      logoBg: '#5E6AD2',
+      logoTextColor: '#FFFFFF',
+      website: 'https://linear.app'
     },
-    coverImage: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&auto=format&fit=crop&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&auto=format&fit=crop&q=80'
-    ],
-    format: 'Story',
-    industry: 'Fintech',
-    style: ['Dark Mode', 'Clean Typography'],
-    colors: ['#2ECC71', '#1A1A1A', '#FAFAFA'],
-    fonts: ['Inter', 'Aeonik'],
-    status: 'approved',
-    isFeatured: false,
-    viewsCount: 1750,
-    likesCount: 138,
-    createdAt: '2026-09-28T14:30:00Z'
-  },
-  {
-    id: 'ref-15',
-    title: 'Kith Summer Lookbook Minimalist Typographic Reel',
     creator: {
-      name: 'Ronnie Fieg',
-      handle: 'kith',
-      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80'
-    },
-    coverImage: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&auto=format&fit=crop&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&auto=format&fit=crop&q=80'
-    ],
-    format: 'Reel / Motion',
-    industry: 'Fashion',
-    style: ['Brutalist', 'Monochrome', 'Minimalist'],
-    colors: ['#111111', '#ECEBE9', '#666666'],
-    fonts: ['Helvetica Neue Bold'],
-    status: 'approved',
-    isFeatured: false,
-    viewsCount: 3100,
-    likesCount: 280,
-    createdAt: '2026-09-25T17:15:00Z'
-  },
-  // Pending submissions for Admin Curation testing
-  {
-    id: 'ref-pending-1',
-    title: 'Modern Coffee Roasters Visual Identity Proposal',
-    creator: {
-      name: 'Budi Santoso',
-      handle: 'budidesigns',
+      name: 'Linear Design Team',
+      handle: 'linear',
       avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80'
     },
-    coverImage: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=800&auto=format&fit=crop&q=80',
+    coverImage: createLightGrayAsset('Linear', 'Release 2026', 1, 4),
     images: [
-      'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&auto=format&fit=crop&q=80'
+      createLightGrayAsset('Linear', 'Slide 1 - Release 2026', 1, 4),
+      createLightGrayAsset('Linear', 'Slide 2 - Speed & Sync', 2, 4),
+      createLightGrayAsset('Linear', 'Slide 3 - Insights', 3, 4),
+      createLightGrayAsset('Linear', 'Slide 4 - Keyboard First', 4, 4)
+    ],
+    format: 'Carousel',
+    category: 'Tech',
+    industry: 'Tech',
+    style: ['Dark Mode', 'Minimalist', 'Clean Typography'],
+    colors: ['#0B0C0E', '#5E6AD2', '#F3F4F6'],
+    fonts: ['Inter Display', 'Inter'],
+    status: 'approved',
+    isFeatured: true,
+    isNew: true,
+    slideCount: 4,
+    viewsCount: 24500,
+    likesCount: 2890,
+    createdAt: '2026-11-01T08:00:00Z'
+  },
+  {
+    id: 'ref-apple',
+    title: 'Shot on iPhone Social Campaign & Creative Photography Carousel',
+    brand: {
+      name: 'Apple',
+      category: 'Tech',
+      logoText: 'AP',
+      logoBg: '#111827',
+      logoTextColor: '#FFFFFF',
+      website: 'https://apple.com'
+    },
+    creator: {
+      name: 'Apple Creative',
+      handle: 'apple',
+      avatar: 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=100&auto=format&fit=crop&q=80'
+    },
+    coverImage: createLightGrayAsset('Apple', 'Shot on iPhone', 1, 4),
+    images: [
+      createLightGrayAsset('Apple', 'Slide 1 - Night Mode', 1, 4),
+      createLightGrayAsset('Apple', 'Slide 2 - Portrait Depth', 2, 4),
+      createLightGrayAsset('Apple', 'Slide 3 - Macro Details', 3, 4),
+      createLightGrayAsset('Apple', 'Slide 4 - Shot by Creators', 4, 4)
+    ],
+    format: 'Carousel',
+    category: 'Tech',
+    industry: 'Tech',
+    style: ['Minimalist', 'Editorial Typography'],
+    colors: ['#000000', '#FFFFFF', '#6B7280'],
+    fonts: ['SF Pro Display', 'SF Pro Text'],
+    status: 'approved',
+    isFeatured: true,
+    isNew: false,
+    slideCount: 4,
+    viewsCount: 31200,
+    likesCount: 3820,
+    createdAt: '2026-10-20T14:00:00Z'
+  },
+
+  // ================= 5. Fashion & Lifestyle =================
+  {
+    id: 'ref-gentlemonster',
+    title: 'BOLD Collection 2026 Avant-Garde Eyewear Lookbook',
+    brand: {
+      name: 'Gentle Monster',
+      category: 'Fashion & Lifestyle',
+      logoText: 'GM',
+      logoBg: '#18181B',
+      logoTextColor: '#FFFFFF',
+      website: 'https://gentlemonster.com'
+    },
+    creator: {
+      name: 'GM Visual Lab',
+      handle: 'gentlemonster',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80'
+    },
+    coverImage: createLightGrayAsset('Gentle Monster', 'BOLD Collection', 1, 4),
+    images: [
+      createLightGrayAsset('Gentle Monster', 'Slide 1 - Silhouette', 1, 4),
+      createLightGrayAsset('Gentle Monster', 'Slide 2 - Titanium Frame', 2, 4),
+      createLightGrayAsset('Gentle Monster', 'Slide 3 - Campaign Model', 3, 4),
+      createLightGrayAsset('Gentle Monster', 'Slide 4 - Lookbook Catalog', 4, 4)
+    ],
+    format: 'Carousel',
+    category: 'Fashion & Lifestyle',
+    industry: 'Fashion & Lifestyle',
+    style: ['Brutalist', 'Editorial Typography', 'Dark Mode'],
+    colors: ['#18181B', '#F4F4F5', '#71717A'],
+    fonts: ['Neue Montreal', 'Cinzel'],
+    status: 'approved',
+    isFeatured: true,
+    isNew: false,
+    slideCount: 4,
+    viewsCount: 19800,
+    likesCount: 2150,
+    createdAt: '2026-10-19T13:00:00Z'
+  },
+  {
+    id: 'ref-uniqlo',
+    title: 'LifeWear Essentials Seasonal Moodboard & Outfit Styling',
+    brand: {
+      name: 'Uniqlo',
+      category: 'Fashion & Lifestyle',
+      logoText: 'UQ',
+      logoBg: '#EF4444',
+      logoTextColor: '#FFFFFF',
+      website: 'https://uniqlo.com'
+    },
+    creator: {
+      name: 'LifeWear Studio',
+      handle: 'uniqlo_official',
+      avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100&auto=format&fit=crop&q=80'
+    },
+    coverImage: createLightGrayAsset('Uniqlo', 'LifeWear Essentials', 1, 3),
+    images: [
+      createLightGrayAsset('Uniqlo', 'Slide 1 - Daily Linen', 1, 3),
+      createLightGrayAsset('Uniqlo', 'Slide 2 - Color Palette', 2, 3),
+      createLightGrayAsset('Uniqlo', 'Slide 3 - Style Formula', 3, 3)
+    ],
+    format: 'Carousel',
+    category: 'Fashion & Lifestyle',
+    industry: 'Fashion & Lifestyle',
+    style: ['Minimalist', 'Clean Typography'],
+    colors: ['#EF4444', '#FFFFFF', '#D1D5DB'],
+    fonts: ['Futura', 'Inter'],
+    status: 'approved',
+    isFeatured: false,
+    isNew: false,
+    slideCount: 3,
+    viewsCount: 13400,
+    likesCount: 1100,
+    createdAt: '2026-10-18T10:00:00Z'
+  },
+
+  // ================= 6. Home & Living =================
+  {
+    id: 'ref-ikea',
+    title: 'Small Space Living Ideas & Nordic Home Inspiration',
+    brand: {
+      name: 'IKEA',
+      category: 'Home & Living',
+      logoText: 'IK',
+      logoBg: '#0058A3',
+      logoTextColor: '#FFCC00',
+      website: 'https://ikea.com'
+    },
+    creator: {
+      name: 'IKEA Living Lab',
+      handle: 'ikea_design',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80'
+    },
+    coverImage: createLightGrayAsset('IKEA', 'Small Space Living', 1, 4),
+    images: [
+      createLightGrayAsset('IKEA', 'Slide 1 - Studio Layout', 1, 4),
+      createLightGrayAsset('IKEA', 'Slide 2 - Modular Storage', 2, 4),
+      createLightGrayAsset('IKEA', 'Slide 3 - Lighting Guide', 3, 4),
+      createLightGrayAsset('IKEA', 'Slide 4 - Budget Friendly', 4, 4)
+    ],
+    format: 'Carousel',
+    category: 'Home & Living',
+    industry: 'Home & Living',
+    style: ['Clean Typography', 'Minimalist'],
+    colors: ['#0058A3', '#FFCC00', '#F3F4F6'],
+    fonts: ['Noto Sans', 'Inter'],
+    status: 'approved',
+    isFeatured: true,
+    isNew: false,
+    slideCount: 4,
+    viewsCount: 17300,
+    likesCount: 1420,
+    createdAt: '2026-10-17T15:00:00Z'
+  },
+  {
+    id: 'ref-muji',
+    title: 'Minimalist Living Storage Solutions & Clean Spaces',
+    brand: {
+      name: 'Muji',
+      category: 'Home & Living',
+      logoText: 'MJ',
+      logoBg: '#7F1D1D',
+      logoTextColor: '#FFFFFF',
+      website: 'https://muji.com'
+    },
+    creator: {
+      name: 'Muji Global',
+      handle: 'muji_japan',
+      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80'
+    },
+    coverImage: createLightGrayAsset('Muji', 'Minimalist Storage', 1, 1),
+    images: [
+      createLightGrayAsset('Muji', 'Minimalist Storage', 1, 1)
     ],
     format: 'Single Post',
-    industry: 'F&B',
-    style: ['Minimalist', 'Pastel'],
-    colors: ['#6F4E37', '#F5F5DC', '#333333'],
+    category: 'Home & Living',
+    industry: 'Home & Living',
+    style: ['Minimalist', 'Editorial Typography'],
+    colors: ['#7F1D1D', '#F9FAFB', '#6B7280'],
+    fonts: ['Helvetica Neue', 'Inter'],
+    status: 'approved',
+    isFeatured: false,
+    isNew: false,
+    slideCount: 1,
+    viewsCount: 9800,
+    likesCount: 840,
+    createdAt: '2026-10-16T11:00:00Z'
+  },
+
+  // ================= 7. Education =================
+  {
+    id: 'ref-duolingo',
+    title: '100-Day Streak Milestone Celebration & Gamified Learning Post',
+    brand: {
+      name: 'Duolingo',
+      category: 'Education',
+      logoText: 'DL',
+      logoBg: '#58CC02',
+      logoTextColor: '#FFFFFF',
+      website: 'https://duolingo.com'
+    },
+    creator: {
+      name: 'Duolingo Social',
+      handle: 'duolingo',
+      avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80'
+    },
+    coverImage: createLightGrayAsset('Duolingo', '100-Day Streak', 1, 1),
+    images: [
+      createLightGrayAsset('Duolingo', '100-Day Streak', 1, 1)
+    ],
+    format: 'Single Post',
+    category: 'Education',
+    industry: 'Education',
+    style: ['Bold & Vibrant', 'Playful'],
+    colors: ['#58CC02', '#FFC800', '#1F2937'],
+    fonts: ['DIN Round', 'Inter'],
+    status: 'approved',
+    isFeatured: true,
+    isNew: true,
+    slideCount: 1,
+    viewsCount: 22100,
+    likesCount: 3100,
+    createdAt: '2026-10-30T17:00:00Z'
+  },
+  {
+    id: 'ref-ruangguru',
+    title: 'Strategi Belajar Efektif & Mind Mapping Infographic Carousel',
+    brand: {
+      name: 'Ruangguru',
+      category: 'Education',
+      logoText: 'RG',
+      logoBg: '#0284C7',
+      logoTextColor: '#FFFFFF',
+      website: 'https://ruangguru.com'
+    },
+    creator: {
+      name: 'Ruangguru Media',
+      handle: 'ruangguru',
+      avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80'
+    },
+    coverImage: createLightGrayAsset('Ruangguru', 'Mind Mapping Guide', 1, 4),
+    images: [
+      createLightGrayAsset('Ruangguru', 'Slide 1 - Metode Feynman', 1, 4),
+      createLightGrayAsset('Ruangguru', 'Slide 2 - Pomodoro 25/5', 2, 4),
+      createLightGrayAsset('Ruangguru', 'Slide 3 - Spaced Repetition', 3, 4),
+      createLightGrayAsset('Ruangguru', 'Slide 4 - Praktik Mandiri', 4, 4)
+    ],
+    format: 'Carousel',
+    category: 'Education',
+    industry: 'Education',
+    style: ['Clean Typography', 'Bold & Vibrant'],
+    colors: ['#0284C7', '#E0F2FE', '#0F172A'],
+    fonts: ['Poppins', 'Inter'],
+    status: 'approved',
+    isFeatured: false,
+    isNew: false,
+    slideCount: 4,
+    viewsCount: 14700,
+    likesCount: 1250,
+    createdAt: '2026-10-15T09:00:00Z'
+  },
+
+  // ================= 8. Esport =================
+  {
+    id: 'ref-t1',
+    title: 'Worlds Championship Victory & Esports Team Merchandise Lineup',
+    brand: {
+      name: 'T1',
+      category: 'Esport',
+      logoText: 'T1',
+      logoBg: '#E11D48',
+      logoTextColor: '#FFFFFF',
+      website: 'https://t1.gg'
+    },
+    creator: {
+      name: 'T1 Media',
+      handle: 't1lol',
+      avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80'
+    },
+    coverImage: createLightGrayAsset('T1', 'Championship Victory', 1, 4),
+    images: [
+      createLightGrayAsset('T1', 'Slide 1 - Trophy Lift', 1, 4),
+      createLightGrayAsset('T1', 'Slide 2 - Roster Lineup', 2, 4),
+      createLightGrayAsset('T1', 'Slide 3 - Jersey Edition', 3, 4),
+      createLightGrayAsset('T1', 'Slide 4 - Thank You Fans', 4, 4)
+    ],
+    format: 'Carousel',
+    category: 'Esport',
+    industry: 'Esport',
+    style: ['Dark Mode', 'Bold & Vibrant'],
+    colors: ['#E11D48', '#000000', '#F43F5E'],
+    fonts: ['Druk Wide', 'Inter'],
+    status: 'approved',
+    isFeatured: true,
+    isNew: false,
+    slideCount: 4,
+    viewsCount: 28900,
+    likesCount: 4120,
+    createdAt: '2026-10-29T18:00:00Z'
+  },
+  {
+    id: 'ref-fnatic',
+    title: 'Pro Gaming Gear Launch & Black-and-Orange Aesthetic Post',
+    brand: {
+      name: 'Fnatic',
+      category: 'Esport',
+      logoText: 'FN',
+      logoBg: '#EA580C',
+      logoTextColor: '#FFFFFF',
+      website: 'https://fnatic.com'
+    },
+    creator: {
+      name: 'Fnatic Gear',
+      handle: 'fnatic',
+      avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80'
+    },
+    coverImage: createLightGrayAsset('Fnatic', 'Pro Gaming Gear', 1, 1),
+    images: [
+      createLightGrayAsset('Fnatic', 'Pro Gaming Gear', 1, 1)
+    ],
+    format: 'Single Post',
+    category: 'Esport',
+    industry: 'Esport',
+    style: ['Dark Mode', 'Brutalist'],
+    colors: ['#EA580C', '#0A0A0A', '#FFFFFF'],
+    fonts: ['Tungsten', 'Inter'],
+    status: 'approved',
+    isFeatured: false,
+    isNew: false,
+    slideCount: 1,
+    viewsCount: 16800,
+    likesCount: 1950,
+    createdAt: '2026-10-27T12:00:00Z'
+  },
+
+  // ================= 9. Pending / Curation Queue for Admin =================
+  {
+    id: 'ref-pending-laneige',
+    title: 'Water Bank Blue Hyaluronic Cream Campaign Proposal',
+    brand: {
+      name: 'Laneige',
+      category: 'Skincare & Beauty',
+      logoText: 'LN',
+      logoBg: '#3B82F6',
+      logoTextColor: '#FFFFFF',
+      website: 'https://laneige.com'
+    },
+    creator: {
+      name: 'Community Submitter',
+      handle: 'beautycurator',
+      avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80'
+    },
+    coverImage: createLightGrayAsset('Laneige', 'Water Bank Campaign', 1, 4),
+    images: [
+      createLightGrayAsset('Laneige', 'Slide 1 - Water Bank', 1, 4),
+      createLightGrayAsset('Laneige', 'Slide 2 - Deep Hydration', 2, 4),
+      createLightGrayAsset('Laneige', 'Slide 3 - Micro Hyaluronic', 3, 4),
+      createLightGrayAsset('Laneige', 'Slide 4 - Routine Step', 4, 4)
+    ],
+    format: 'Carousel',
+    category: 'Skincare & Beauty',
+    industry: 'Skincare & Beauty',
+    style: ['Clean Typography', 'Pastel'],
+    colors: ['#3B82F6', '#EFF6FF', '#1E40AF'],
     fonts: ['Inter'],
     status: 'pending',
     isFeatured: false,
-    createdAt: '2026-10-31T09:00:00Z'
+    isNew: true,
+    slideCount: 4,
+    createdAt: '2026-11-01T15:00:00Z'
   },
   {
-    id: 'ref-pending-2',
-    title: 'AI Prompt Engineering Cheat Sheet Carousel',
-    creator: {
-      name: 'Maya Putri',
-      handle: 'mayacreates',
-      avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&auto=format&fit=crop&q=80'
+    id: 'ref-rejected-spam',
+    title: 'Low Quality Random Image Upload Test',
+    brand: {
+      name: 'Unknown Brand',
+      category: 'Tech',
+      logoText: 'UB',
+      logoBg: '#64748B',
+      logoTextColor: '#FFFFFF'
     },
-    coverImage: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&auto=format&fit=crop&q=80',
-    images: [
-      'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=1200&auto=format&fit=crop&q=80'
-    ],
-    format: 'Carousel',
-    industry: 'Creator',
-    style: ['Dark Mode', 'Bold & Vibrant'],
-    colors: ['#0F172A', '#818CF8', '#38BDF8'],
-    fonts: ['JetBrains Mono', 'Inter'],
-    status: 'pending',
-    isFeatured: false,
-    createdAt: '2026-10-31T11:30:00Z'
-  },
-  // Rejected submissions for Admin testing
-  {
-    id: 'ref-rejected-1',
-    title: 'Low Resolution Brand Guideline Template',
     creator: {
       name: 'Spam Submitter',
       handle: 'spamtest',
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80'
     },
-    coverImage: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&auto=format&fit=crop&q=80',
+    coverImage: createLightGrayAsset('Unknown Brand', 'Low Quality Test', 1, 1),
     images: [
-      'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1200&auto=format&fit=crop&q=80'
+      createLightGrayAsset('Unknown Brand', 'Low Quality Test', 1, 1)
     ],
     format: 'Single Post',
-    industry: 'Agency',
+    category: 'Tech',
+    industry: 'Tech',
     style: ['Brutalist'],
     colors: ['#FF0000', '#000000'],
     fonts: ['Arial'],
     status: 'rejected',
     isFeatured: false,
+    isNew: false,
+    slideCount: 1,
     createdAt: '2026-10-29T10:00:00Z'
   }
+];
+
+// Reuse local gray assets while giving every mock post its own stable ID.
+// Keep original IDs for saved collections and the admin curation queue.
+const approvedSeeds = seedReferences.filter((reference) => reference.status === 'approved');
+const additionalBrands: Array<{ name: string; category: ReferenceItem['category']; logoText: string }> = [
+  { name: 'Gojek', category: 'Services', logoText: 'GJ' },
+  { name: 'Grab', category: 'Services', logoText: 'GR' },
+  { name: 'Pentagram', category: 'Creative Agency', logoText: 'PG' },
+  { name: 'Studio Dumbar', category: 'Creative Agency', logoText: 'SD' },
+  { name: 'WWF', category: 'Organisation', logoText: 'WW' },
+  { name: 'UNICEF', category: 'Organisation', logoText: 'UN' },
+  { name: 'Nike', category: 'Sport', logoText: 'NK' },
+  { name: 'Adidas', category: 'Sport', logoText: 'AD' },
+  { name: 'Garuda Indonesia', category: 'Transportation', logoText: 'GA' },
+  { name: 'Traveloka', category: 'Transportation', logoText: 'TV' },
+  { name: 'Perplexity', category: 'Artificial Intelligence', logoText: 'PX' },
+  { name: 'Claude', category: 'Artificial Intelligence', logoText: 'CL' },
+];
+const mockTemplates: ReferenceItem[] = [
+  ...approvedSeeds,
+  ...additionalBrands.map((brand) => ({
+    ...approvedSeeds[0],
+    brand,
+    category: brand.category,
+    industry: brand.category,
+    title: `${brand.name} visual identity`,
+    creator: { name: `${brand.name} Studio`, handle: brand.name.toLowerCase().replace(/\s/g, ''), avatar: '' },
+  })),
+];
+
+export const initialReferences: ReferenceItem[] = [
+  ...seedReferences,
+  ...Array.from({ length: 640 - approvedSeeds.length }, (_, index): ReferenceItem => {
+    const template = mockTemplates[index % mockTemplates.length];
+    const edition = Math.floor(index / mockTemplates.length) + 1;
+    return {
+      ...template,
+      id: `ref-mock-${index + 1}`,
+      title: `${template.title} — collection ${edition}`,
+      likesCount: Math.max(0, (template.likesCount || 0) - edition * 13),
+      viewsCount: (template.viewsCount || 0) + index * 17,
+      isNew: false,
+      isFeatured: false,
+      createdAt: new Date(Date.UTC(2026, 9, 31) - index * 3_600_000).toISOString(),
+    };
+  }),
 ];
 
 export const initialCollections: Collection[] = [
   {
     id: 'col-default',
     title: 'All Saved References',
-    description: 'Default collection containing all your bookmarked design inspirations.',
+    description: 'Default collection containing all your bookmarked brand inspirations.',
     isDefault: true,
     isPrivate: true,
-    referenceIds: ['ref-1', 'ref-2', 'ref-4'],
+    referenceIds: ['ref-aestura', 'ref-torriden', 'ref-scarlett', 'ref-linear'],
     createdAt: '2026-10-01T00:00:00Z',
-    updatedAt: '2026-10-24T10:00:00Z'
+    updatedAt: '2026-10-30T10:00:00Z'
   },
   {
-    id: 'col-saas',
-    title: 'SaaS Carousel Inspo',
-    description: 'Best typography and slide breakdown styles for tech startups.',
+    id: 'col-skincare',
+    title: 'Skincare & Derma Aesthetics',
+    description: 'Curated Korean & Indonesian skincare brand carousel designs.',
     isDefault: false,
     isPrivate: false,
-    referenceIds: ['ref-1', 'ref-2', 'ref-6', 'ref-8'],
+    referenceIds: ['ref-aestura', 'ref-torriden', 'ref-scarlett'],
     createdAt: '2026-10-15T08:00:00Z',
-    updatedAt: '2026-10-22T08:30:00Z'
+    updatedAt: '2026-10-30T10:00:00Z'
   },
   {
-    id: 'col-darkmode',
-    title: 'Minimalist & Dark Aesthetic',
-    description: 'Clean dark mode reference for mobile app launch graphics.',
+    id: 'col-tech',
+    title: 'Tech & Modern Product Visuals',
+    description: 'Best typography and slide breakdown styles for tech brand marketing.',
     isDefault: false,
     isPrivate: true,
-    referenceIds: ['ref-1', 'ref-6', 'ref-10'],
+    referenceIds: ['ref-linear', 'ref-apple'],
     createdAt: '2026-10-18T12:00:00Z',
-    updatedAt: '2026-10-20T15:00:00Z'
+    updatedAt: '2026-10-27T08:00:00Z'
   }
 ];
 

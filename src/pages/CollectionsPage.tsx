@@ -2,16 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
 import { Collection } from '../types';
-import { 
-  Plus, 
-  FolderLock, 
-  Folder, 
-  Lock, 
-  Globe, 
-  Trash2, 
-  Edit3, 
-  ArrowRight
-} from 'lucide-react';
+import { Plus, Folder as FolderLock, Folder, Lock, Earth as Globe, Trash as Trash2, Pencil as Edit3, ArrowRight } from 'pixelarticons/react';
+import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const CollectionsPage: React.FC = () => {
   const navigate = useNavigate();
@@ -108,13 +100,15 @@ export const CollectionsPage: React.FC = () => {
             </p>
           </div>
 
-          <button
+          <Button03
             onClick={handleOpenCreate}
-            className="flex items-center gap-2 px-4 py-2.5 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition self-start sm:self-auto"
+            variant="primary"
+            size="md"
+            className="self-start sm:self-auto"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 mr-1.5" />
             <span>Create New Board</span>
-          </button>
+          </Button03>
         </div>
 
         {/* Collections Cards Grid */}
@@ -192,20 +186,22 @@ export const CollectionsPage: React.FC = () => {
                   {/* Actions Menu (Edit / Delete) for non-default */}
                   {!col.isDefault && (
                     <div className="absolute top-3 right-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
-                      <button
+                      <Button03
                         onClick={(e) => handleOpenEdit(col, e)}
-                        className="p-1.5 rounded-lg bg-white/90 dark:bg-neutral-900/90 text-neutral-700 dark:text-neutral-200 hover:bg-white dark:hover:bg-neutral-800 shadow-md backdrop-blur-md"
+                        variant="secondary"
+                        size="icon-sm"
                         title="Edit collection"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
-                      </button>
-                      <button
+                      </Button03>
+                      <Button03
                         onClick={(e) => handleDelete(col, e)}
-                        className="p-1.5 rounded-lg bg-white/90 dark:bg-neutral-900/90 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950 shadow-md backdrop-blur-md"
+                        variant="destructive"
+                        size="icon-sm"
                         title="Delete collection"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                      </Button03>
                     </div>
                   )}
                 </div>
@@ -313,22 +309,25 @@ export const CollectionsPage: React.FC = () => {
               )}
 
               <div className="flex items-center justify-end gap-2 pt-2">
-                <button
+                <Button03
                   type="button"
                   onClick={() => {
                     setIsCreateModalOpen(false);
                     setEditingCollection(null);
                   }}
-                  className="px-4 py-2 text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900"
+                  variant="link"
+                  size="sm"
+                  className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900"
                 >
                   Cancel
-                </button>
-                <button
+                </Button03>
+                <Button03
                   type="submit"
-                  className="px-5 py-2 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition"
+                  variant="primary"
+                  size="md"
                 >
                   {editingCollection ? 'Save Changes' : 'Create Board'}
-                </button>
+                </Button03>
               </div>
             </form>
           </div>

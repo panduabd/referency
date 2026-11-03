@@ -2,15 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
 import { ReferenceCard } from '../components/ReferenceCard';
-import { 
-  ArrowLeft, 
-  Lock, 
-  Globe, 
-  Trash2, 
-  FolderX, 
-  Layers, 
-  AlertCircle 
-} from 'lucide-react';
+import { ArrowLeft, Lock, Earth as Globe, Trash as Trash2, Folder as FolderX, Grid2x22 as Layers, WarningDiamond as AlertCircle } from 'pixelarticons/react';
+import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const CollectionDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -156,13 +149,15 @@ export const CollectionDetailPage: React.FC = () => {
                 <ReferenceCard reference={ref} isGated={false} />
 
                 {/* Remove from Collection Action button */}
-                <button
+                <Button03
                   onClick={() => handleRemove(ref.id)}
-                  className="absolute top-3 left-3 z-20 p-2 rounded-full bg-white/90 dark:bg-neutral-900/90 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/80 shadow-md backdrop-blur-md opacity-0 group-hover:opacity-100 transition"
+                  variant="destructive"
+                  size="icon-sm"
+                  className="absolute top-3 left-3 z-20 opacity-0 group-hover:opacity-100 transition"
                   title="Remove from this collection"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
-                </button>
+                </Button03>
               </div>
             ))}
           </div>
@@ -191,26 +186,32 @@ export const CollectionDetailPage: React.FC = () => {
             </p>
 
             <div className="space-y-2.5">
-              <button
+              <Button03
                 onClick={() => handleDefaultRemoveConfirm(true)}
-                className="w-full py-2.5 px-4 bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold rounded-xl transition text-center shadow-sm"
+                variant="destructive"
+                size="md"
+                className="w-full"
               >
                 Remove from All Collections
-              </button>
+              </Button03>
 
-              <button
+              <Button03
                 onClick={() => handleDefaultRemoveConfirm(false)}
-                className="w-full py-2.5 px-4 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-900 dark:text-neutral-100 text-xs sm:text-sm font-medium rounded-xl transition text-center"
+                variant="secondary"
+                size="md"
+                className="w-full"
               >
                 Unlink from Default View Only
-              </button>
+              </Button03>
 
-              <button
+              <Button03
                 onClick={() => setConfirmDialogRefId(null)}
-                className="w-full py-2 text-xs text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 text-center"
+                variant="link"
+                size="sm"
+                className="w-full text-center"
               >
                 Cancel
-              </button>
+              </Button03>
             </div>
           </div>
         </div>
