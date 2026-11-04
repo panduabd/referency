@@ -7,11 +7,22 @@ import { BrandLogo } from './BrandLogo';
 export const Navbar: React.FC = () => {
   const { userRole, userProfile, openAuthModal, logoutUser, searchQuery, setSearchQuery } = useAppStore();
   const [accountOpen, setAccountOpen] = useState(false);
+  const [avatarError, setAvatarError] = useState(false);
+  const [menuAvatarError, setMenuAvatarError] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const accountRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
+
+  const userInitials = userProfile.name
+    ? userProfile.name.trim().split(/\s+/).map((n) => n[0]).slice(0, 2).join('').toUpperCase()
+    : '';
+
+  useEffect(() => {
+    setAvatarError(false);
+    setMenuAvatarError(false);
+  }, [userProfile.avatar]);
 
   useEffect(() => {
     const header = headerRef.current;
@@ -102,12 +113,15 @@ export const Navbar: React.FC = () => {
                 onClick={() => setAccountOpen(!accountOpen)}
                 className="hover-fill-light flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center overflow-hidden rounded-full border border-neutral-200"
               >
-                {userProfile.avatar ? (
+                {userProfile.avatar && !avatarError ? (
                   <img
                     src={userProfile.avatar}
                     alt={userProfile.name}
-                    className="h-full w-full object-cover"
+                    onError={() => setAvatarError(true)}
+                    className="h-full w-full rounded-full object-cover"
                   />
+                ) : userInitials ? (
+                  <span className="text-xs font-semibold text-neutral-800">{userInitials}</span>
                 ) : (
                   <User width={21} height={21} aria-hidden="true" />
                 )}
@@ -118,15 +132,16 @@ export const Navbar: React.FC = () => {
                   className="absolute right-0 top-14 w-60 rounded-[8px] border border-neutral-200 bg-white p-2 shadow-subtle z-50"
                 >
                   <div className="flex items-center gap-3 border-b border-neutral-100 p-2.5 mb-1">
-                    {userProfile.avatar ? (
+                    {userProfile.avatar && !menuAvatarError ? (
                       <img
                         src={userProfile.avatar}
                         alt=""
+                        onError={() => setMenuAvatarError(true)}
                         className="h-9 w-9 rounded-full object-cover border border-neutral-200"
                       />
                     ) : (
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-100 text-neutral-600">
-                        <User width={18} height={18} aria-hidden="true" />
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-100 text-neutral-700 font-semibold text-xs border border-neutral-200">
+                        {userInitials || <User width={18} height={18} aria-hidden="true" />}
                       </div>
                     )}
                     <div className="min-w-0 flex-1">
@@ -147,7 +162,7 @@ export const Navbar: React.FC = () => {
                       logoutUser();
                       setAccountOpen(false);
                     }}
-                    className="mt-1 w-full rounded-full border border-red-500 px-3 py-2 text-center text-xs font-semibold text-red-600 transition-colors duration-200 hover:bg-red-600 hover:text-white"
+                    className="mt-1 w-full rounded-full border border-red-600 bg-transparent px-3 py-2 text-center text-xs font-semibold text-red-600 transition-colors duration-200 hover:bg-red-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2"
                   >
                     Log out
                   </button>
