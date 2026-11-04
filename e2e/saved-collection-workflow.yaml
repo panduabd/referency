@@ -1,0 +1,112 @@
+url: ${BASE_URL}/collections
+name: Saved and Collections Workflow
+clearState: true
+---
+- launchApp
+- assertVisible: "Gather your inspiration"
+- assertVisible: "Start saving anything you find interesting and neatly organize it into collections."
+- assertVisible:
+    css: '[data-testid="guest-login-btn"]'
+- assertVisible:
+    css: '[data-testid="guest-create-collection-btn"]'
+
+# Guest trying to create collection should open auth modal
+- tapOn:
+    css: '[data-testid="guest-create-collection-btn"]'
+- assertVisible: "Sign in required to create collections"
+- tapOn:
+    css: 'button[aria-label="Close login"]'
+- assertNotVisible: "Sign in required to create collections"
+
+# Guest signs in via simulated Google OAuth
+- tapOn:
+    css: '[data-testid="guest-login-btn"]'
+- assertVisible: "Log in to save your inspiration"
+- tapOn: "Continue with Google"
+
+# Content renders immediately without reload
+- assertVisible:
+    css: '[data-testid="tab-collections"]'
+- assertVisible:
+    css: '[data-testid="tab-all-saved"]'
+- assertVisible: "All Saved References"
+- assertVisible: "Skincare & Derma Aesthetics"
+- assertVisible: "Tech & Modern Product Visuals"
+
+# Default collection protection check (no delete button for default collection)
+- assertVisible:
+    css: '[data-testid="collection-card-col-default"]'
+- assertNotVisible:
+    css: 'button[aria-label="Delete All Saved References"]'
+
+# Switch to All saved tab
+- tapOn:
+    css: '[data-testid="tab-all-saved"]'
+- assertVisible: "Torriden"
+
+# Switch back to Collections tab
+- tapOn:
+    css: '[data-testid="tab-collections"]'
+- assertVisible: "All Saved References"
+
+# Test duplicate collection title validation error
+- tapOn:
+    css: '[data-testid="header-create-collection-btn"]'
+- assertVisible:
+    css: 'div[role="dialog"]'
+- tapOn:
+    css: '[data-testid="collection-title-input"]'
+- inputText: "Skincare & Derma Aesthetics"
+- tapOn:
+    css: '[data-testid="submit-collection-btn"]'
+- assertVisible:
+    css: '[data-testid="collection-form-error"]'
+- assertVisible: "A collection with this name already exists"
+- tapOn:
+    css: '[data-testid="cancel-collection-btn"]'
+- assertNotVisible:
+    css: 'div[role="dialog"]'
+
+# Create a unique new collection
+- tapOn:
+    css: '[data-testid="header-create-collection-btn"]'
+- tapOn:
+    css: '[data-testid="collection-title-input"]'
+- inputText: "Minimalist Brand Visuals"
+- tapOn:
+    css: '[data-testid="collection-desc-input"]'
+- inputText: "Modern minimal typography and layouts"
+- tapOn:
+    css: '[data-testid="submit-collection-btn"]'
+- assertVisible:
+    css: 'a[aria-label="Open Minimalist Brand Visuals"]'
+
+# Open the created collection detail page
+- tapOn:
+    css: 'a[aria-label="Open Minimalist Brand Visuals"]'
+- assertVisible:
+    css: '[data-testid="collection-detail-title"]'
+- assertVisible: "No references in this collection yet"
+- assertVisible:
+    css: '[data-testid="back-to-saved-link"]'
+
+# Navigate back to Saved
+- tapOn:
+    css: '[data-testid="back-to-saved-link"]'
+- assertVisible:
+    css: 'a[aria-label="Open Minimalist Brand Visuals"]'
+
+# Delete the created custom collection with the 10px dialog
+- tapOn:
+    css: 'button[aria-label="Delete Minimalist Brand Visuals"]'
+- assertVisible: "Delete collection"
+- tapOn:
+    css: '[data-testid="confirm-delete-btn"]'
+- assertNotVisible:
+    css: 'a[aria-label="Open Minimalist Brand Visuals"]'
+
+# Log out to leave workspace in clean guest state
+- tapOn:
+    css: 'button[aria-label="Your account"]'
+- tapOn: "Log out"
+- assertVisible: "Gather your inspiration"
