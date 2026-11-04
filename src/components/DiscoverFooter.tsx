@@ -23,7 +23,7 @@ export const DiscoverFooter = ({ onBrowse }: DiscoverFooterProps) => {
               <button onClick={() => onBrowse('popular')} className={linkClass}>For You</button>
               <button onClick={() => onBrowse('popular')} className={linkClass}>Popular</button>
               <button onClick={() => onBrowse('latest')} className={linkClass}>Latest</button>
-              <Link to="/preview" className={linkClass}>Tools</Link>
+              <Link to="/tools" className={linkClass}>Tools</Link>
             </div>
             {[
               { title: 'Legal', items: ['Terms & Services', 'Privacy Policy', 'Cookie Policy'] },

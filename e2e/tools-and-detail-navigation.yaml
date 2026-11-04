@@ -1,0 +1,44 @@
+url: ${BASE_URL}
+name: Tools directory and reference detail navigation
+clearState: true
+---
+- launchApp
+- assertVisible: "Log in"
+- assertVisible: "T1"
+- tapOn:
+    css: 'a[aria-label="Tools"]'
+- assertVisible: "Tools"
+- assertVisible: "Feed Preview"
+- tapOn:
+    css: 'a[aria-label="Feed Preview tool"]'
+- assertVisible: "Instagram Feed Content Preview"
+- tapOn:
+    css: 'a[aria-label="Referency home"]'
+- assertVisible: "T1"
+- tapOn:
+    css: 'button[aria-label="View T1 reference"]'
+- assertVisible:
+    css: 'section[aria-label="T1 profile"]'
+- assertVisible: "T1"
+- assertVisible: "Posts"
+- assertVisible: "Save"
+- tapOn: "Save"
+- assertVisible: "Log in to save your inspiration"
+- tapOn:
+    css: 'button[aria-label="Close login"]'
+- scrollUntilVisible:
+    element:
+      css: 'button[aria-label="View enlarged slide 1 of 4"]'
+    direction: DOWN
+- tapOn:
+    css: 'button[aria-label="View enlarged slide 1 of 4"]'
+- assertVisible: "Slide 1 of 4"
+- tapOn:
+    css: 'button[aria-label="Close enlarged view"]'
+- scrollUntilVisible:
+    element: "Back to Discover"
+    direction: UP
+- assertVisible: "Back to Discover"
+- tapOn: "Back to Discover"
+- assertVisible: "T1"
+- takeScreenshot: tools-detail-complete
