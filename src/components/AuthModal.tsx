@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { Google, Close as X, Sparkles, Mail, ArrowRight, Shield as ShieldCheck, Check } from 'pixelarticons/react';
-import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const AuthModal: React.FC = () => {
   const { isAuthModalOpen, authModalReason, closeAuthModal, loginAsUser } = useAppStore();
@@ -57,15 +56,13 @@ export const AuthModal: React.FC = () => {
 
       {/* Modal Dialog */}
       <div role="dialog" aria-modal="true" aria-labelledby="auth-title" className="relative w-full max-w-md bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-[2px] shadow-2xl overflow-hidden p-6 sm:p-8 animate-in fade-in zoom-in-95 duration-200">
-        <Button03
+        <button
           onClick={handleClose}
           aria-label="Close login"
-          variant="ghost"
-          size="icon-sm"
-          className="absolute top-4 right-4"
+          className="absolute top-4 right-4 p-2 text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 rounded-full hover:bg-neutral-100 dark:hover:bg-neutral-800 transition"
         >
           <X className="w-5 h-5" />
-        </Button03>
+        </button>
 
         <div className="flex items-center gap-2 text-neutral-600 dark:text-neutral-400 font-semibold text-xs tracking-wider uppercase mb-2">
           <Sparkles className="w-4 h-4" />
@@ -82,16 +79,14 @@ export const AuthModal: React.FC = () => {
         {step === 'options' ? (
           <div className="space-y-4">
             {/* Google OAuth Simulation Button */}
-            <Button03
+            <button
               onClick={handleGoogleLogin}
               disabled={isSubmitting}
-              variant="primary"
-              size="lg"
-              className="w-full"
+              className="w-full flex items-center justify-center gap-3 px-4 py-3 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 font-medium rounded-full transition shadow-sm"
             >
-              <Google className="w-5 h-5 mr-2" aria-hidden="true" />
+              <Google className="w-5 h-5" aria-hidden="true" />
               <span>Continue with Google</span>
-            </Button03>
+            </button>
 
             <div className="relative flex items-center justify-center my-4">
               <div className="border-t border-neutral-200 dark:border-neutral-800 w-full" />
@@ -119,15 +114,13 @@ export const AuthModal: React.FC = () => {
                 </div>
               </div>
 
-              <Button03
+              <button
                 type="submit"
-                variant="secondary"
-                size="md"
-                className="w-full"
+                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-900 dark:text-neutral-100 font-medium rounded-full text-sm transition"
               >
                 <span>Send One-Time Code</span>
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Button03>
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </form>
           </div>
         ) : (
@@ -166,29 +159,25 @@ export const AuthModal: React.FC = () => {
             </div>
 
             <div className="pt-2">
-              <Button03
+              <button
                 type="button"
                 onClick={() => {
                   setOtp(['1', '2', '3', '4', '5', '6']);
                   handleOtpSubmit('123456');
                 }}
-                variant="primary"
-                size="md"
-                className="w-full"
+                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-neutral-950 hover:bg-neutral-700 text-white font-medium rounded-full text-sm transition shadow-sm"
               >
-                <Check className="w-4 h-4 mr-2" />
+                <Check className="w-4 h-4" />
                 <span>Fill Demo Code & Confirm (123456)</span>
-              </Button03>
+              </button>
             </div>
 
-            <Button03
+            <button
               onClick={() => setStep('options')}
-              variant="link"
-              size="sm"
               className="text-xs text-neutral-500 hover:text-neutral-700 dark:hover:text-neutral-300 block text-center w-full mt-2"
             >
               Use a different email or sign in with Google
-            </Button03>
+            </button>
           </div>
         )}
 

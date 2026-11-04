@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Star, ChevronLeft, ChevronRight } from 'pixelarticons/react';
-import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const REFERENCY_CATEGORIES = [
   { id: 'all', name: 'For You' },
@@ -44,7 +43,7 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ selectedCategory, onSe
     <nav aria-label="Business categories" className="relative min-w-0 flex-1">
       <div ref={scrollRef} className="no-scrollbar flex items-center gap-1 overflow-x-auto py-1">
         {REFERENCY_CATEGORIES.map((category) => (
-          <Button03
+          <button
             key={category.id}
             aria-label={`Browse ${category.name} brands`}
             aria-pressed={selectedCategory === category.id}
@@ -54,39 +53,21 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ selectedCategory, onSe
               const container = scrollRef.current;
               if (container) container.scrollTo({ left: button.offsetLeft - (container.clientWidth - button.offsetWidth) / 2, behavior: 'smooth' });
             }}
-            variant={selectedCategory === category.id ? 'primary' : 'ghost'}
-            size="md"
-            className="shrink-0 whitespace-nowrap"
+            className={`inline-flex h-10 items-center gap-2 shrink-0 whitespace-nowrap rounded-full px-4 text-xs font-semibold ${selectedCategory === category.id ? 'hover-fill-light bg-white text-black' : 'category-transparent-action text-white'}`}
           >
             {category.id === 'all' && <Star width={18} height={18} aria-hidden="true" />}
             {category.name}
-          </Button03>
+          </button>
         ))}
       </div>
       {edges.left && (
-        <div className="category-scroll-edge category-scroll-edge-left absolute inset-y-0 left-0 flex items-center pr-5">
-          <Button03
-            aria-label="Previous categories"
-            onClick={() => scrollRef.current?.scrollBy({ left: -280, behavior: 'smooth' })}
-            variant="secondary"
-            size="icon-sm"
-            className="relative h-9 w-9"
-          >
-            <ChevronLeft width={18} height={18} aria-hidden="true" />
-          </Button03>
+        <div className="absolute inset-y-0 left-0 flex items-center pr-5">
+          <button aria-label="Previous categories" onClick={() => scrollRef.current?.scrollBy({ left: -280, behavior: 'smooth' })} className="hover-fill-light relative flex h-9 w-9 items-center justify-center rounded-full bg-white text-black"><ChevronLeft width={20} height={20} aria-hidden="true" /></button>
         </div>
       )}
       {edges.right && (
-        <div className="category-scroll-edge category-scroll-edge-right absolute inset-y-0 right-0 flex items-center pl-5">
-          <Button03
-            aria-label="More categories"
-            onClick={() => scrollRef.current?.scrollBy({ left: 280, behavior: 'smooth' })}
-            variant="secondary"
-            size="icon-sm"
-            className="relative h-9 w-9"
-          >
-            <ChevronRight width={18} height={18} aria-hidden="true" />
-          </Button03>
+        <div className="absolute inset-y-0 right-0 flex items-center pl-5">
+          <button aria-label="More categories" onClick={() => scrollRef.current?.scrollBy({ left: 280, behavior: 'smooth' })} className="hover-fill-light relative flex h-9 w-9 items-center justify-center rounded-full bg-white text-black"><ChevronRight width={20} height={20} aria-hidden="true" /></button>
         </div>
       )}
     </nav>

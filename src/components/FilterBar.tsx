@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { SlidersHorizontal, Check, Close as X } from 'pixelarticons/react';
 import { ReferenceFormat } from '../types';
-import { Button03 } from '@/components/ui/pixel-broke-button';
 
 interface FilterBarProps {
   activeTab: string;
@@ -54,11 +53,10 @@ export const FilterBar: React.FC<FilterBarProps> = ({
           {FILTER_TABS.map((tab) => {
             const isActive = activeTab === tab;
             return (
-              <Button03
+              <button
                 key={tab}
-                variant="unstyled"
                 onClick={() => onSelectTab(tab)}
-                className={`text-xs sm:text-sm relative py-2 shrink-0 ${
+                className={`text-xs sm:text-sm transition-all relative py-2 shrink-0 ${
                   isActive
                     ? 'font-bold text-neutral-900 dark:text-neutral-50'
                     : 'font-medium text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200'
@@ -66,9 +64,9 @@ export const FilterBar: React.FC<FilterBarProps> = ({
               >
                 <span>{tab}</span>
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-neutral-900 dark:bg-neutral-50" />
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-neutral-900 dark:bg-neutral-50 rounded-full" />
                 )}
-              </Button03>
+              </button>
             );
           })}
         </div>
@@ -81,19 +79,22 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             </span>
           )}
 
-          <Button03
+          <button
             onClick={() => setIsFilterPanelOpen(!isFilterPanelOpen)}
-            variant={isFilterPanelOpen || activeFiltersCount > 0 ? 'primary' : 'secondary'}
-            size="sm"
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+              isFilterPanelOpen || activeFiltersCount > 0
+                ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 border-neutral-900 dark:border-white shadow-xs'
+                : 'bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800/80'
+            }`}
           >
-            <SlidersHorizontal className="w-3.5 h-3.5 mr-1" />
+            <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>Filter</span>
             {activeFiltersCount > 0 && (
-              <span className="ml-1.5 px-1 py-0.5 bg-blue-600 text-white text-[10px] font-bold">
+              <span className="ml-1 w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] flex items-center justify-center font-bold">
                 {activeFiltersCount}
               </span>
             )}
-          </Button03>
+          </button>
         </div>
 
       </div>
@@ -110,14 +111,17 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 {FORMATS.map((f) => {
                   const isSel = selectedFormats.includes(f);
                   return (
-                    <Button03
+                    <button
                       key={f}
                       onClick={() => toggleFormatFilter(f)}
-                      variant={isSel ? 'primary' : 'secondary'}
-                      size="sm"
+                      className={`px-3 py-1 rounded-full text-xs font-medium transition ${
+                        isSel
+                          ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900'
+                          : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200'
+                      }`}
                     >
                       {f}
-                    </Button03>
+                    </button>
                   );
                 })}
               </div>
@@ -130,14 +134,17 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 {STYLES.map((s) => {
                   const isSel = selectedStyles.includes(s);
                   return (
-                    <Button03
+                    <button
                       key={s}
                       onClick={() => toggleStyleFilter(s)}
-                      variant={isSel ? 'primary' : 'secondary'}
-                      size="sm"
+                      className={`px-3 py-1 rounded-full text-xs font-medium transition ${
+                        isSel
+                          ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900'
+                          : 'border border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800'
+                      }`}
                     >
                       {s}
-                    </Button03>
+                    </button>
                   );
                 })}
               </div>
@@ -150,9 +157,8 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                 {COLOR_PALETTES.map((c) => {
                   const isSel = selectedColors.includes(c.hex);
                   return (
-                    <Button03
+                    <button
                       key={c.hex}
-                      variant="unstyled"
                       onClick={() => toggleColorFilter(c.hex)}
                       style={{ backgroundColor: c.hex }}
                       aria-label={`Color ${c.name}`}
@@ -161,7 +167,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                       }`}
                     >
                       {isSel && <Check className={`w-3.5 h-3.5 ${c.hex === '#FFFFFF' ? 'text-black' : 'text-white'}`} />}
-                    </Button03>
+                    </button>
                   );
                 })}
               </div>
@@ -169,15 +175,13 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
             {/* Reset */}
             {activeFiltersCount > 0 && (
-              <Button03
+              <button
                 onClick={resetFilters}
-                variant="link"
-                size="sm"
                 className="flex items-center gap-1 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>Reset all</span>
-              </Button03>
+              </button>
             )}
 
           </div>

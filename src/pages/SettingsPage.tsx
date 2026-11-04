@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
 import { User, ColorsSwatch as Palette, Shield as ShieldCheck, Sun, Moon, Laptop, Download, Logout as LogOut, Mail } from 'pixelarticons/react';
-import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const SettingsPage: React.FC = () => {
   const navigate = useNavigate();
@@ -59,8 +58,7 @@ export const SettingsPage: React.FC = () => {
 
         {/* Tab Navigation */}
         <div className="flex items-center gap-2 mt-6 border-b border-neutral-200 dark:border-neutral-800 pb-px">
-          <Button03
-            variant="unstyled"
+          <button
             onClick={() => setActiveTab('profile')}
             className={`flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold border-b-2 transition ${
               activeTab === 'profile'
@@ -68,12 +66,11 @@ export const SettingsPage: React.FC = () => {
                 : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200'
             }`}
           >
-            <User className="w-4 h-4 mr-1.5" />
+            <User className="w-4 h-4" />
             <span>Profile</span>
-          </Button03>
+          </button>
 
-          <Button03
-            variant="unstyled"
+          <button
             onClick={() => setActiveTab('preferences')}
             className={`flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold border-b-2 transition ${
               activeTab === 'preferences'
@@ -81,12 +78,11 @@ export const SettingsPage: React.FC = () => {
                 : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200'
             }`}
           >
-            <Palette className="w-4 h-4 mr-1.5" />
+            <Palette className="w-4 h-4" />
             <span>Preferences & Theme</span>
-          </Button03>
+          </button>
 
-          <Button03
-            variant="unstyled"
+          <button
             onClick={() => setActiveTab('account')}
             className={`flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold border-b-2 transition ${
               activeTab === 'account'
@@ -94,9 +90,9 @@ export const SettingsPage: React.FC = () => {
                 : 'border-transparent text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-200'
             }`}
           >
-            <ShieldCheck className="w-4 h-4 mr-1.5" />
+            <ShieldCheck className="w-4 h-4" />
             <span>Passwordless Security</span>
-          </Button03>
+          </button>
         </div>
 
         {/* Tab 1: Profile */}
@@ -163,13 +159,12 @@ export const SettingsPage: React.FC = () => {
             </div>
 
             <div className="pt-2">
-              <Button03
+              <button
                 type="submit"
-                variant="primary"
-                size="md"
+                className="px-6 py-2.5 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition"
               >
                 Save Changes
-              </Button03>
+              </button>
             </div>
           </form>
         )}
@@ -186,50 +181,44 @@ export const SettingsPage: React.FC = () => {
               </p>
 
               <div className="grid grid-cols-3 gap-3 max-w-md">
-                <Button03
+                <button
                   type="button"
                   onClick={() => setTheme('light')}
-                  variant={theme === 'light' ? 'selected' : 'secondary'}
-                  size="unstyled"
-                  className={`flex flex-col items-center gap-2 p-4 text-center transition ${
+                  className={`flex flex-col items-center gap-2 p-4 rounded-xl border text-center transition ${
                     theme === 'light'
-                      ? 'font-semibold'
-                      : ''
+                      ? 'border-brand-600 bg-brand-50/50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400 font-semibold ring-2 ring-brand-500/20'
+                      : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-850 text-neutral-700 dark:text-neutral-300 hover:border-neutral-400'
                   }`}
                 >
                   <Sun className="w-5 h-5" />
                   <span className="text-xs">Light</span>
-                </Button03>
+                </button>
 
-                <Button03
+                <button
                   type="button"
                   onClick={() => setTheme('dark')}
-                  variant={theme === 'dark' ? 'selected' : 'secondary'}
-                  size="unstyled"
-                  className={`flex flex-col items-center gap-2 p-4 text-center transition ${
+                  className={`flex flex-col items-center gap-2 p-4 rounded-xl border text-center transition ${
                     theme === 'dark'
-                      ? 'font-semibold'
-                      : ''
+                      ? 'border-brand-600 bg-brand-50/50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400 font-semibold ring-2 ring-brand-500/20'
+                      : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-850 text-neutral-700 dark:text-neutral-300 hover:border-neutral-400'
                   }`}
                 >
                   <Moon className="w-5 h-5" />
                   <span className="text-xs">Dark</span>
-                </Button03>
+                </button>
 
-                <Button03
+                <button
                   type="button"
                   onClick={() => setTheme('system')}
-                  variant={theme === 'system' ? 'selected' : 'secondary'}
-                  size="unstyled"
-                  className={`flex flex-col items-center gap-2 p-4 text-center transition ${
+                  className={`flex flex-col items-center gap-2 p-4 rounded-xl border text-center transition ${
                     theme === 'system'
-                      ? 'font-semibold'
-                      : ''
+                      ? 'border-brand-600 bg-brand-50/50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400 font-semibold ring-2 ring-brand-500/20'
+                      : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-850 text-neutral-700 dark:text-neutral-300 hover:border-neutral-400'
                   }`}
                 >
                   <Laptop className="w-5 h-5" />
                   <span className="text-xs">System</span>
-                </Button03>
+                </button>
               </div>
             </div>
           </div>
@@ -272,7 +261,7 @@ export const SettingsPage: React.FC = () => {
             </div>
 
             <div className="pt-4 border-t border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
-              <Button03
+              <button
                 onClick={() => {
                   addToast({
                     title: 'Data export prepared',
@@ -280,26 +269,22 @@ export const SettingsPage: React.FC = () => {
                     type: 'info'
                   });
                 }}
-                variant="link"
-                size="sm"
                 className="flex items-center gap-2 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 py-2"
               >
                 <Download className="w-4 h-4" />
                 <span>Export My References JSON</span>
-              </Button03>
+              </button>
 
-              <Button03
+              <button
                 onClick={() => {
                   logoutUser();
                   navigate('/discover');
                 }}
-                variant="link"
-                size="sm"
                 className="flex items-center gap-2 text-xs font-semibold text-rose-600 hover:text-rose-700 py-2"
               >
                 <LogOut className="w-4 h-4" />
                 <span>Sign Out Everywhere</span>
-              </Button03>
+              </button>
             </div>
           </div>
         )}

@@ -1,7 +1,6 @@
 import React from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { CheckboxOn as CheckCircle2, CircleInfo as Info, WarningDiamond as AlertTriangle, Close as XCircle, Close as X } from 'pixelarticons/react';
-import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const ToastContainer: React.FC = () => {
   const { toasts, removeToast } = useAppStore();
@@ -34,9 +33,7 @@ export const ToastContainer: React.FC = () => {
                 </p>
               )}
               {toast.actionLabel && toast.onAction && (
-                <Button03
-                  variant="link"
-                  size="sm"
+                <button
                   onClick={() => {
                     toast.onAction?.();
                     removeToast(toast.id);
@@ -44,18 +41,16 @@ export const ToastContainer: React.FC = () => {
                   className="mt-2 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline inline-flex items-center"
                 >
                   {toast.actionLabel}
-                </Button03>
+                </button>
               )}
             </div>
-            <Button03
-              variant="ghost"
-              size="icon-sm"
+            <button
               onClick={() => removeToast(toast.id)}
-              className="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
+              className="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 p-1"
               aria-label="Close"
             >
               <X className="w-4 h-4" />
-            </Button03>
+            </button>
           </div>
         );
       })}

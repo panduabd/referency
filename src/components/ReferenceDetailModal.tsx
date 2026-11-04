@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { Close as X, ChevronLeft, ChevronRight, Bookmark, FolderPlus, Share as Share2, ExternalLink } from 'pixelarticons/react';
-import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const ReferenceDetailModal: React.FC = () => {
   const {
@@ -117,38 +116,32 @@ export const ReferenceDetailModal: React.FC = () => {
         aria-modal="true"
       >
         {/* Close Button */}
-        <Button03
+        <button
           onClick={closeDetailModal}
-          variant="ghost"
-          size="icon-sm"
-          className="absolute top-4 right-4 z-20 text-neutral-700 dark:text-neutral-200"
+          className="absolute top-4 right-4 z-20 p-2 rounded-full bg-white/80 dark:bg-neutral-800/80 text-neutral-700 dark:text-neutral-200 hover:bg-white dark:hover:bg-neutral-700 backdrop-blur-md shadow-md transition"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
-        </Button03>
+        </button>
 
         {/* Previous / Next Reference Floating Arrows */}
         {hasPrev && (
-          <Button03
+          <button
             onClick={() => useAppStore.getState().openDetailModal(approvedRefs[currentIndex - 1].id)}
-            variant="secondary"
-            size="icon"
-            className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-20"
+            className="hidden md:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-white/90 dark:bg-neutral-800/90 text-neutral-800 dark:text-neutral-200 hover:scale-110 shadow-lg backdrop-blur-md transition"
             title="Previous reference (Arrow Left)"
           >
             <ChevronLeft className="w-5 h-5" />
-          </Button03>
+          </button>
         )}
         {hasNext && (
-          <Button03
+          <button
             onClick={() => useAppStore.getState().openDetailModal(approvedRefs[currentIndex + 1].id)}
-            variant="secondary"
-            size="icon"
-            className="hidden md:flex absolute right-[23rem] top-1/2 -translate-y-1/2 z-20"
+            className="hidden md:flex absolute right-[23rem] top-1/2 -translate-y-1/2 z-20 p-2.5 rounded-full bg-white/90 dark:bg-neutral-800/90 text-neutral-800 dark:text-neutral-200 hover:scale-110 shadow-lg backdrop-blur-md transition"
             title="Next reference (Arrow Right)"
           >
             <ChevronRight className="w-5 h-5" />
-          </Button03>
+          </button>
         )}
 
         {/* Left: Asset Canvas & Slide Carousel */}
@@ -166,21 +159,18 @@ export const ReferenceDetailModal: React.FC = () => {
           {/* Slide Navigation Dots / Thumbnails (if carousel) */}
           {slides.length > 1 && (
             <div className="mt-4 flex items-center gap-2 z-10">
-              <Button03
+              <button
                 disabled={currentSlideIndex === 0}
                 onClick={() => setCurrentSlideIndex(prev => Math.max(0, prev - 1))}
-                variant="ghost"
-                size="icon-sm"
-                className="text-white"
+                className="p-1.5 rounded-full bg-white/20 text-white disabled:opacity-30 hover:bg-white/30 transition"
               >
                 <ChevronLeft className="w-4 h-4" />
-              </Button03>
+              </button>
 
               <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md">
                 {slides.map((_, idx) => (
-                  <Button03
+                  <button
                     key={idx}
-                    variant="unstyled"
                     onClick={() => setCurrentSlideIndex(idx)}
                     className={`h-2 rounded-full transition-all ${
                       currentSlideIndex === idx ? 'w-6 bg-white' : 'w-2 bg-white/40 hover:bg-white/60'
@@ -189,15 +179,13 @@ export const ReferenceDetailModal: React.FC = () => {
                 ))}
               </div>
 
-              <Button03
+              <button
                 disabled={currentSlideIndex === slides.length - 1}
                 onClick={() => setCurrentSlideIndex(prev => Math.min(slides.length - 1, prev + 1))}
-                variant="ghost"
-                size="icon-sm"
-                className="text-white"
+                className="p-1.5 rounded-full bg-white/20 text-white disabled:opacity-30 hover:bg-white/30 transition"
               >
                 <ChevronRight className="w-4 h-4" />
-              </Button03>
+              </button>
             </div>
           )}
         </div>
@@ -274,9 +262,8 @@ export const ReferenceDetailModal: React.FC = () => {
                   {activeReference.colors.map((hex) => {
                     const isCopied = copiedHex === hex;
                     return (
-                      <Button03
+                      <button
                         key={hex}
-                        variant="unstyled"
                         onClick={() => copyToClipboard(hex, 'Color code')}
                         className="group flex items-center gap-2 p-2 rounded-lg border border-neutral-200 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 transition text-left"
                       >
@@ -287,7 +274,7 @@ export const ReferenceDetailModal: React.FC = () => {
                         <span className="text-xs font-mono text-neutral-700 dark:text-neutral-300 truncate">
                           {isCopied ? 'Copied!' : hex}
                         </span>
-                      </Button03>
+                      </button>
                     );
                   })}
                 </div>
@@ -337,36 +324,34 @@ export const ReferenceDetailModal: React.FC = () => {
           {/* Action CTAs Bottom */}
           <div className="pt-6 border-t border-neutral-200 dark:border-neutral-800 space-y-2 mt-6">
             <div className="grid grid-cols-2 gap-2">
-              <Button03
+              <button
                 onClick={handleSaveToCollection}
-                variant="primary"
-                size="md"
-                className="w-full"
+                className="flex items-center justify-center gap-2 py-2.5 px-3 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition"
               >
-                <FolderPlus className="w-4 h-4 mr-1 text-brand-400" />
+                <FolderPlus className="w-4 h-4 text-brand-400" />
                 <span>Save to Board</span>
-              </Button03>
+              </button>
 
-              <Button03
+              <button
                 onClick={handleBookmarkToggle}
-                variant={bookmarked ? 'selected' : 'secondary'}
-                size="md"
-                className="w-full"
+                className={`flex items-center justify-center gap-2 py-2.5 px-3 border text-xs sm:text-sm font-semibold rounded-xl transition ${
+                  bookmarked
+                    ? 'border-brand-500 bg-brand-50 dark:bg-brand-950/40 text-brand-600 dark:text-brand-400'
+                    : 'border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800'
+                }`}
               >
-                <Bookmark className={`w-4 h-4 mr-1 ${bookmarked ? 'fill-current' : ''}`} />
+                <Bookmark className={`w-4 h-4 ${bookmarked ? 'fill-current' : ''}`} />
                 <span>{bookmarked ? 'Saved' : 'Quick Save'}</span>
-              </Button03>
+              </button>
             </div>
 
-            <Button03
+            <button
               onClick={() => copyToClipboard(window.location.href, 'Link')}
-              variant="link"
-              size="sm"
               className="w-full flex items-center justify-center gap-2 py-2 text-xs text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200 transition"
             >
               <Share2 className="w-3.5 h-3.5" />
               <span>Copy reference link</span>
-            </Button03>
+            </button>
           </div>
 
         </div>

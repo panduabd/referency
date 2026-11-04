@@ -5,7 +5,6 @@ import { CategoryNav } from '../components/CategoryNav';
 import { ReferenceCard } from '../components/ReferenceCard';
 import { DiscoverFooter } from '../components/DiscoverFooter';
 import { Dropdown } from '../components/Dropdown';
-import { Button03 } from '@/components/ui/pixel-broke-button';
 
 const ROWS_PER_LOAD = 10;
 const AUTO_LOADS_PER_CYCLE = 3;
@@ -25,7 +24,46 @@ export const DiscoverPage: React.FC = () => {
   const [sort, setSort] = useState<'popular' | 'latest'>('popular');
   const [columns, setColumns] = useState(getColumnCount);
   const [page, setPage] = useState({ key: '', batches: 1, autoLoads: 0, loading: false });
+  const [categoriesHidden, setCategoriesHidden] = useState(false);
+  const categoriesRef = useRef<HTMLElement>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let previousY = window.scrollY;
+    let distance = 0;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      // Ignore elastic overscroll at either end of the page.
+      const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const currentY = Math.min(maxY, Math.max(0, window.scrollY));
+      const delta = currentY - previousY;
+      previousY = currentY;
+
+      if (currentY <= 24) {
+        distance = 0;
+        setCategoriesHidden(false);
+        return;
+      }
+      if (!delta) return;
+
+      distance = Math.sign(delta) === Math.sign(distance) ? distance + delta : delta;
+      if (Math.abs(distance) < 8) return;
+
+      setCategoriesHidden(distance > 0 && currentY > (categoriesRef.current?.offsetHeight ?? 112));
+      distance = 0;
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     const queries = [480, 1024, 1280].map((width) => window.matchMedia(`(min-width: ${width}px)`));
@@ -84,14 +122,14 @@ export const DiscoverPage: React.FC = () => {
 
   return (
     <div className="flex min-h-[calc(100vh-96px)] flex-col bg-white text-neutral-950">
-      <section aria-label="Browse references" className="discover-categories sticky top-[var(--navbar-height,96px)] z-30">
+      <section ref={categoriesRef} aria-label="Browse references" aria-hidden={categoriesHidden || undefined} data-hidden={categoriesHidden} className="discover-categories sticky top-[var(--navbar-height,96px)] z-30">
         <div className="site-container flex items-center gap-4 py-7 sm:gap-7 sm:py-8">
           <Dropdown label="Sort references" value={sort} options={SORT_OPTIONS} onChange={setSort} />
           <span aria-hidden="true" className="h-6 w-px shrink-0 bg-neutral-200" />
           <CategoryNav selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} />
         </div>
       </section>
-      <main className="site-container w-full flex-1 pb-16 sm:pb-24">
+      <main className="site-container w-full flex-1 pt-6 pb-16 sm:pt-8 sm:pb-24">
         <h1 className="sr-only">Discover curated brand design references</h1>
 
         {filteredReferences.length ? (
@@ -104,13 +142,7 @@ export const DiscoverPage: React.FC = () => {
             {hasMore && (
               <div ref={sentinelRef} className="flex h-32 items-center justify-center" aria-label="Load more references">
                 {isPaused ? (
-                  <Button03
-                    onClick={() => setPage({ key: resultsKey, batches: activePage.batches, autoLoads: 0, loading: true })}
-                    variant="primary"
-                    size="lg"
-                  >
-                    Show more
-                  </Button03>
+                  <button onClick={() => setPage({ key: resultsKey, batches: activePage.batches, autoLoads: 0, loading: true })} className="hover-fill-dark rounded-full bg-neutral-950 px-8 py-3.5 text-sm font-semibold text-white">Show more</button>
                 ) : isLoading ? (
                   <span role="status" aria-live="polite" className="text-xs text-neutral-500">Loading more…</span>
                 ) : null}
@@ -123,14 +155,7 @@ export const DiscoverPage: React.FC = () => {
             <Search width={28} height={28} className="mb-5 text-neutral-400" aria-hidden="true" />
             <h2 className="text-lg font-semibold">No references found</h2>
             <p className="mt-2 text-sm text-neutral-500">Try another brand or business category.</p>
-            <Button03
-              onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}
-              variant="primary"
-              size="md"
-              className="mt-6"
-            >
-              Reset filters
-            </Button03>
+            <button onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }} className="hover-fill-dark mt-6 rounded-full bg-neutral-950 px-6 py-3 text-xs font-semibold text-white">Reset filters</button>
           </div>
         )}
       </main>

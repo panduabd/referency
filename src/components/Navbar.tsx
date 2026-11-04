@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Bookmark, Close, Search, Shapes, User } from 'pixelarticons/react';
 import { useAppStore } from '../store/useAppStore';
 import { BrandLogo } from './BrandLogo';
-import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const Navbar: React.FC = () => {
   const { userRole, userProfile, openAuthModal, logoutUser, searchQuery, setSearchQuery } = useAppStore();
@@ -71,30 +70,21 @@ export const Navbar: React.FC = () => {
             className="navbar-search hover-fill-muted h-12 w-full rounded-full border-0 bg-neutral-100 pl-12 pr-11 text-[13px] font-semibold placeholder:text-neutral-500"
           />
           {searchQuery && (
-            <Button03
-              type="button"
-              aria-label="Clear search"
-              onClick={() => { setSearchQuery(''); searchRef.current?.focus(); }}
-              variant="ghost"
-              size="icon-sm"
-              className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-500"
-            >
+            <button type="button" aria-label="Clear search" onClick={() => { setSearchQuery(''); searchRef.current?.focus(); }} className="hover-fill-muted absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-neutral-500">
               <Close width={18} height={18} aria-hidden="true" />
-            </Button03>
+            </button>
           )}
         </form>
         <div className="flex shrink-0 items-center gap-2">
-          <Button03
+          <Link
             to="/preview"
             aria-label="Tools"
             title="Tools — Feed Preview"
-            variant="secondary"
-            size="icon"
-            className="sm:h-11 sm:w-11"
+            className="hover-fill-light flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11"
           >
-            <Shapes width={20} height={20} aria-hidden="true" />
-          </Button03>
-          <Button03
+            <Shapes width={23} height={23} aria-hidden="true" />
+          </Link>
+          <Link
             to="/collections"
             aria-label="Saved collections"
             onClick={(event) => {
@@ -103,46 +93,22 @@ export const Navbar: React.FC = () => {
                 openAuthModal('Log in to save your inspiration');
               }
             }}
-            variant="secondary"
-            size="icon"
-            className="sm:h-11 sm:w-11"
+            className="hover-fill-light flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11"
           >
-            <Bookmark width={20} height={20} aria-hidden="true" />
-          </Button03>
+            <Bookmark width={23} height={23} aria-hidden="true" />
+          </Link>
           {userRole === 'Guest' ? (
-            <Button03
-              onClick={() => openAuthModal('Welcome to Referency')}
-              variant="primary"
-              size="md"
-              className="sm:h-11 sm:px-7"
-            >
-              Log in
-            </Button03>
+            <button onClick={() => openAuthModal('Welcome to Referency')} className="hover-fill-dark h-10 rounded-full bg-neutral-950 px-5 text-[13px] font-semibold text-white sm:h-11 sm:px-7">Log in</button>
           ) : (
             <div ref={accountRef} className="relative">
-              <Button03
-                aria-label="Your account"
-                aria-expanded={accountOpen}
-                aria-controls="account-menu"
-                onClick={() => setAccountOpen(!accountOpen)}
-                variant="secondary"
-                size="icon"
-                className="h-11 w-11"
-              >
-                <User width={20} height={20} aria-hidden="true" />
-              </Button03>
+              <button aria-label="Your account" aria-expanded={accountOpen} aria-controls="account-menu" onClick={() => setAccountOpen(!accountOpen)} className="hover-fill-light flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200">
+                <User width={21} height={21} aria-hidden="true" />
+              </button>
               {accountOpen && (
                 <div id="account-menu" className="absolute right-0 top-14 w-56 rounded-[8px] border border-neutral-200 bg-white p-2 shadow-subtle">
                   <p className="truncate px-3 py-3 text-xs text-neutral-500">{userProfile.name}</p>
                   <Link to="/settings" onClick={() => setAccountOpen(false)} className="hover-fill-light block rounded-[8px] px-3 py-2 text-sm">Account settings</Link>
-                  <Button03
-                    onClick={() => { logoutUser(); setAccountOpen(false); }}
-                    variant="secondary"
-                    size="sm"
-                    className="w-full text-left justify-start"
-                  >
-                    Log out
-                  </Button03>
+                  <button onClick={() => { logoutUser(); setAccountOpen(false); }} className="hover-fill-light w-full rounded-full px-3 py-2 text-left text-sm">Log out</button>
                 </div>
               )}
             </div>

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, Grid2x22 as Layers } from 'pixelarticons/react';
-import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export interface TaxonomyGroup {
   title: string;
@@ -65,9 +64,7 @@ export const MobbinTaxonomy: React.FC<MobbinTaxonomyProps> = ({ selectedItem, on
     <div className="w-full border-b border-neutral-200/70 dark:border-neutral-800/70 py-3">
       {/* Header toggle for Directory */}
       <div className="flex items-center justify-between">
-        <Button03
-          variant="ghost"
-          size="sm"
+        <button
           onClick={() => setIsOpen(!isOpen)}
           className="flex items-center gap-2 text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition py-1"
         >
@@ -78,18 +75,16 @@ export const MobbinTaxonomy: React.FC<MobbinTaxonomyProps> = ({ selectedItem, on
               Active: {selectedItem}
             </span>
           )}
-          {isOpen ? <ChevronUp className="w-3.5 h-3.5 ml-1" /> : <ChevronDown className="w-3.5 h-3.5 ml-1" />}
-        </Button03>
+          {isOpen ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+        </button>
 
         {selectedItem && (
-          <Button03
-            variant="link"
-            size="sm"
+          <button
             onClick={() => onSelectItem(selectedItem)}
             className="text-[11px] font-medium text-rose-600 dark:text-rose-400 hover:underline"
           >
             Clear taxonomy filter
-          </Button03>
+          </button>
         )}
       </div>
 
@@ -106,8 +101,7 @@ export const MobbinTaxonomy: React.FC<MobbinTaxonomyProps> = ({ selectedItem, on
                   const isActive = selectedItem === item;
                   return (
                     <li key={item}>
-                      <Button03
-                        variant="unstyled"
+                      <button
                         onClick={() => onSelectItem(item)}
                         className={`text-left text-xs sm:text-sm transition-colors block leading-tight ${
                           isActive
@@ -116,7 +110,7 @@ export const MobbinTaxonomy: React.FC<MobbinTaxonomyProps> = ({ selectedItem, on
                         }`}
                       >
                         {item}
-                      </Button03>
+                      </button>
                     </li>
                   );
                 })}

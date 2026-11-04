@@ -1,6 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { ChevronDown, Check } from 'pixelarticons/react';
-import { Button03 } from '@/components/ui/pixel-broke-button';
 
 interface DropdownProps<Value extends string> {
   label: string;
@@ -56,7 +55,7 @@ export function Dropdown<Value extends string>({ label, value, options, onChange
     <div ref={rootRef} className="relative shrink-0" onKeyDown={handleKeyDown} onBlur={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOpen(false);
     }}>
-      <Button03
+      <button
         ref={triggerRef}
         id={`${id}-trigger`}
         type="button"
@@ -65,32 +64,28 @@ export function Dropdown<Value extends string>({ label, value, options, onChange
         aria-expanded={open}
         aria-controls={open ? `${id}-options` : undefined}
         onClick={() => { setActiveIndex(selectedIndex); setOpen(!open); }}
-        variant="secondary"
-        size="md"
-        className="min-w-[120px] justify-between"
+        className={`hover-fill-light flex h-10 min-w-[120px] items-center justify-between gap-4 rounded-[8px] border border-neutral-200 px-5 text-xs font-semibold ${open ? 'bg-neutral-100' : 'bg-white'}`}
       >
-        <span>{options[selectedIndex].label}</span>
-        <ChevronDown width={17} height={17} aria-hidden="true" className={`ml-2 transition-transform ${open ? 'rotate-180' : ''}`} />
-      </Button03>
+        {options[selectedIndex].label}
+        <ChevronDown width={17} height={17} aria-hidden="true" className={`transition-transform ${open ? 'rotate-180' : ''}`} />
+      </button>
       {open && (
         <div id={`${id}-options`} role="listbox" aria-label={label} className="absolute left-0 top-full z-30 mt-2 min-w-[176px] rounded-[8px] border border-neutral-200 bg-white p-1.5 shadow-lg">
           {options.map((option, index) => (
-            <Button03
+            <button
               key={option.value}
-              ref={(element: any) => { optionRefs.current[index] = element; }}
+              ref={(element) => { optionRefs.current[index] = element; }}
               type="button"
               role="option"
               aria-selected={value === option.value}
               tabIndex={activeIndex === index ? 0 : -1}
               onFocus={() => setActiveIndex(index)}
               onClick={() => { onChange(option.value); close(); }}
-              variant="ghost"
-              size="sm"
-              className={`flex w-full items-center justify-between gap-6 px-3.5 py-2.5 text-left text-xs font-semibold ${value === option.value ? 'bg-neutral-100' : ''}`}
+              className={`flex w-full items-center justify-between gap-6 rounded-[8px] px-3.5 py-2.5 text-left text-xs font-semibold focus-visible:bg-neutral-200 focus-visible:outline-none ${value === option.value ? 'hover-fill-muted bg-neutral-100' : 'hover-fill-light'}`}
             >
-              <span>{option.label}</span>
+              {option.label}
               {value === option.value && <Check width={16} height={16} aria-hidden="true" />}
-            </Button03>
+            </button>
           ))}
         </div>
       )}

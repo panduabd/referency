@@ -2,7 +2,6 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppStore } from '../../store/useAppStore';
 import { Shield, Shield as ShieldAlert, ArrowRight, ArrowLeft } from 'pixelarticons/react';
-import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const AdminLoginPage: React.FC = () => {
   const navigate = useNavigate();
@@ -16,15 +15,13 @@ export const AdminLoginPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-neutral-900 text-neutral-100 flex flex-col justify-between p-6">
       <div className="max-w-md w-full mx-auto pt-8">
-        <Button03
-          variant="link"
-          size="sm"
+        <button
           onClick={() => navigate('/discover')}
           className="inline-flex items-center gap-2 text-xs text-neutral-400 hover:text-white transition"
         >
-          <ArrowLeft className="w-4 h-4 mr-1" />
+          <ArrowLeft className="w-4 h-4" />
           <span>Back to Referency User App</span>
-        </Button03>
+        </button>
       </div>
 
       <div className="max-w-md w-full mx-auto my-auto p-8 bg-neutral-950 border border-neutral-800 rounded-3xl shadow-2xl">
@@ -41,11 +38,9 @@ export const AdminLoginPage: React.FC = () => {
 
         <div className="space-y-3">
           {/* Super Admin Choice */}
-          <Button03
-            variant="secondary"
-            size="lg"
+          <button
             onClick={() => handleSelectRole('Super Admin')}
-            className="w-full flex items-center justify-between p-4 group text-left"
+            className="w-full flex items-center justify-between p-4 rounded-2xl bg-neutral-900 hover:bg-neutral-850 border border-neutral-800 hover:border-neutral-700 transition group text-left"
           >
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold text-xs">
@@ -60,15 +55,13 @@ export const AdminLoginPage: React.FC = () => {
                 </p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-neutral-500 group-hover:translate-x-1 transition-transform ml-2" />
-          </Button03>
+            <ArrowRight className="w-4 h-4 text-neutral-500 group-hover:translate-x-1 transition-transform" />
+          </button>
 
           {/* Admin Choice */}
-          <Button03
-            variant="secondary"
-            size="lg"
+          <button
             onClick={() => handleSelectRole('Admin')}
-            className="w-full flex items-center justify-between p-4 group text-left"
+            className="w-full flex items-center justify-between p-4 rounded-2xl bg-neutral-900 hover:bg-neutral-850 border border-neutral-800 hover:border-neutral-700 transition group text-left"
           >
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold text-xs">
@@ -83,8 +76,8 @@ export const AdminLoginPage: React.FC = () => {
                 </p>
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-neutral-500 group-hover:translate-x-1 transition-transform ml-2" />
-          </Button03>
+            <ArrowRight className="w-4 h-4 text-neutral-500 group-hover:translate-x-1 transition-transform" />
+          </button>
         </div>
 
         <div className="mt-8 pt-4 border-t border-neutral-850 text-[11px] text-neutral-500 flex items-center gap-2">

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { Close as X, Check, Lock, Plus } from 'pixelarticons/react';
-import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const SaveToCollectionModal: React.FC = () => {
   const {
@@ -67,15 +66,12 @@ export const SaveToCollectionModal: React.FC = () => {
             </div>
           </div>
 
-          <Button03
+          <button
             onClick={closeSaveToCollectionModal}
-            variant="ghost"
-            size="icon-sm"
-            className="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
-            aria-label="Close modal"
+            className="p-1.5 rounded-full text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
           >
             <X className="w-4 h-4" />
-          </Button03>
+          </button>
         </div>
 
         {/* Collections Checklist */}
@@ -84,9 +80,8 @@ export const SaveToCollectionModal: React.FC = () => {
             const isChecked = col.referenceIds.includes(saveToCollectionRefId);
 
             return (
-              <Button03
+              <button
                 key={col.id}
-                variant="ghost"
                 onClick={() => toggleReferenceInCollection(col.id, saveToCollectionRefId)}
                 className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-neutral-50 dark:hover:bg-neutral-800/60 border border-transparent hover:border-neutral-200 dark:hover:border-neutral-700 transition text-left"
               >
@@ -111,7 +106,7 @@ export const SaveToCollectionModal: React.FC = () => {
                 <span className="text-xs text-neutral-400 shrink-0 ml-2">
                   {col.referenceIds.length} items
                 </span>
-              </Button03>
+              </button>
             );
           })}
         </div>
@@ -135,39 +130,34 @@ export const SaveToCollectionModal: React.FC = () => {
             </div>
 
             <div className="flex items-center justify-end gap-2">
-              <Button03
+              <button
                 type="button"
                 onClick={() => {
                   setIsCreatingNew(false);
                   setNewTitle('');
                   setNewError('');
                 }}
-                variant="link"
-                size="sm"
-                className="text-neutral-600 dark:text-neutral-400"
+                className="px-3 py-1.5 text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900"
               >
                 Cancel
-              </Button03>
-              <Button03
+              </button>
+              <button
                 type="submit"
-                variant="primary"
-                size="sm"
+                className="px-4 py-1.5 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-semibold rounded-lg shadow-sm"
               >
                 Create & Add
-              </Button03>
+              </button>
             </div>
           </form>
         ) : (
           <div className="pt-3 border-t border-neutral-100 dark:border-neutral-800">
-            <Button03
+            <button
               onClick={() => setIsCreatingNew(true)}
-              variant="secondary"
-              size="md"
-              className="w-full text-brand-600 dark:text-brand-400"
+              className="w-full flex items-center justify-center gap-2 py-2 text-xs font-semibold text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-950/40 rounded-xl transition"
             >
-              <Plus className="w-4 h-4 mr-1.5" />
+              <Plus className="w-4 h-4" />
               <span>Create New Collection</span>
-            </Button03>
+            </button>
           </div>
         )}
 

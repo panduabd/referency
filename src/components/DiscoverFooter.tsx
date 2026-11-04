@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
-import { Button03 } from '@/components/ui/pixel-broke-button';
 import whiteLogo from '../../image/LOGO_3_FULL_WHITE.png';
 
 interface DiscoverFooterProps {
@@ -21,9 +20,9 @@ export const DiscoverFooter = ({ onBrowse }: DiscoverFooterProps) => {
           <nav aria-label="Footer navigation" className="grid w-full grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-x-8 md:max-w-[660px] lg:gap-x-12">
             <div className="flex flex-col items-start gap-1">
               <h2 className="mb-3 px-2 text-sm">Explore</h2>
-              <Button03 variant="link" onClick={() => onBrowse('popular')} className={linkClass}>For You</Button03>
-              <Button03 variant="link" onClick={() => onBrowse('popular')} className={linkClass}>Popular</Button03>
-              <Button03 variant="link" onClick={() => onBrowse('latest')} className={linkClass}>Latest</Button03>
+              <button onClick={() => onBrowse('popular')} className={linkClass}>For You</button>
+              <button onClick={() => onBrowse('popular')} className={linkClass}>Popular</button>
+              <button onClick={() => onBrowse('latest')} className={linkClass}>Latest</button>
               <Link to="/preview" className={linkClass}>Tools</Link>
             </div>
             {[
@@ -33,19 +32,11 @@ export const DiscoverFooter = ({ onBrowse }: DiscoverFooterProps) => {
               <div key={title} className="flex flex-col items-start gap-1">
                 <h2 className="mb-3 px-2 text-sm">{title}</h2>
                 {items.map((item) => (
-                  <Button03
-                    key={item}
-                    type="button"
-                    variant="link"
-                    onClick={() => addToast({
-                      title: item,
-                      description: 'This page is coming soon.',
-                      type: 'info',
-                    })}
-                    className={linkClass}
-                  >
-                    {item}
-                  </Button03>
+                  <button key={item} type="button" onClick={() => addToast({
+                    title: item,
+                    description: 'This page is coming soon.',
+                    type: 'info',
+                  })} className={linkClass}>{item}</button>
                 ))}
               </div>
             ))}

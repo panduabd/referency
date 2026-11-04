@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
 import { Collection } from '../types';
 import { Plus, Folder as FolderLock, Folder, Lock, Earth as Globe, Trash as Trash2, Pencil as Edit3, ArrowRight } from 'pixelarticons/react';
-import { Button03 } from '@/components/ui/pixel-broke-button';
 
 export const CollectionsPage: React.FC = () => {
   const navigate = useNavigate();
@@ -100,15 +99,13 @@ export const CollectionsPage: React.FC = () => {
             </p>
           </div>
 
-          <Button03
+          <button
             onClick={handleOpenCreate}
-            variant="primary"
-            size="md"
-            className="self-start sm:self-auto"
+            className="flex items-center gap-2 px-4 py-2.5 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition self-start sm:self-auto"
           >
-            <Plus className="w-4 h-4 mr-1.5" />
+            <Plus className="w-4 h-4" />
             <span>Create New Board</span>
-          </Button03>
+          </button>
         </div>
 
         {/* Collections Cards Grid */}
@@ -186,22 +183,20 @@ export const CollectionsPage: React.FC = () => {
                   {/* Actions Menu (Edit / Delete) for non-default */}
                   {!col.isDefault && (
                     <div className="absolute top-3 right-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
-                      <Button03
+                      <button
                         onClick={(e) => handleOpenEdit(col, e)}
-                        variant="secondary"
-                        size="icon-sm"
+                        className="p-1.5 rounded-lg bg-white/90 dark:bg-neutral-900/90 text-neutral-700 dark:text-neutral-200 hover:bg-white dark:hover:bg-neutral-800 shadow-md backdrop-blur-md"
                         title="Edit collection"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
-                      </Button03>
-                      <Button03
+                      </button>
+                      <button
                         onClick={(e) => handleDelete(col, e)}
-                        variant="destructive"
-                        size="icon-sm"
+                        className="p-1.5 rounded-lg bg-white/90 dark:bg-neutral-900/90 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950 shadow-md backdrop-blur-md"
                         title="Delete collection"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
-                      </Button03>
+                      </button>
                     </div>
                   )}
                 </div>
@@ -309,25 +304,22 @@ export const CollectionsPage: React.FC = () => {
               )}
 
               <div className="flex items-center justify-end gap-2 pt-2">
-                <Button03
+                <button
                   type="button"
                   onClick={() => {
                     setIsCreateModalOpen(false);
                     setEditingCollection(null);
                   }}
-                  variant="link"
-                  size="sm"
-                  className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900"
+                  className="px-4 py-2 text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900"
                 >
                   Cancel
-                </Button03>
-                <Button03
+                </button>
+                <button
                   type="submit"
-                  variant="primary"
-                  size="md"
+                  className="px-5 py-2 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition"
                 >
                   {editingCollection ? 'Save Changes' : 'Create Board'}
-                </Button03>
+                </button>
               </div>
             </form>
           </div>
