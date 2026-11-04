@@ -20,7 +20,7 @@ export const App: React.FC = () => {
   const isAdminRoute = location.pathname.startsWith('/admin');
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] dark:bg-[#0B0C0E] text-neutral-900 dark:text-neutral-50 flex flex-col font-sans">
+    <div className={`min-h-screen bg-white text-neutral-950 flex flex-col font-sans ${isAdminRoute ? '' : 'public-app'}`}>
       
       {/* Show Main Public Navbar only on non-admin routes */}
       {!isAdminRoute && <Navbar />}

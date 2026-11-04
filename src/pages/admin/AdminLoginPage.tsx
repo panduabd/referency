@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppStore } from '../../store/useAppStore';
-import { Shield, ShieldAlert, ArrowRight, ArrowLeft } from 'lucide-react';
+import { Shield, Shield as ShieldAlert, ArrowRight, ArrowLeft } from 'pixelarticons/react';
 
 export const AdminLoginPage: React.FC = () => {
   const navigate = useNavigate();

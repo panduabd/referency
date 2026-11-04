@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { CheckCircle2, Info, AlertTriangle, XCircle, X } from 'lucide-react';
+import { CheckboxOn as CheckCircle2, CircleInfo as Info, WarningDiamond as AlertTriangle, Close as XCircle, Close as X } from 'pixelarticons/react';
 
 export const ToastContainer: React.FC = () => {
   const { toasts, removeToast } = useAppStore();

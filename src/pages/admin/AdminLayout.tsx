@@ -1,12 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAppStore } from '../../store/useAppStore';
-import { 
-  CheckSquare, 
-  Users, 
-  LogOut, 
-  ArrowLeft
-} from 'lucide-react';
+import { CheckboxOn as CheckSquare, Users, Logout as LogOut, ArrowLeft } from 'pixelarticons/react';
 
 export const AdminLayout: React.FC = () => {
   const location = useLocation();

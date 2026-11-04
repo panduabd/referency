@@ -1,14 +1,7 @@
 import React, { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { saveMediaBlob, deleteMediaBlob } from '../lib/storage';
-import { 
-  Upload, 
-  Trash2, 
-  RefreshCw, 
-  Maximize2, 
-  Download, 
-  X
-} from 'lucide-react';
+import { Upload, Trash as Trash2, Refresh as RefreshCw, Expand as Maximize2, Download, Close as X } from 'pixelarticons/react';
 
 export const FeedPreviewPage: React.FC = () => {
   const {

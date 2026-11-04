@@ -2,15 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
 import { ReferenceCard } from '../components/ReferenceCard';
-import { 
-  ArrowLeft, 
-  Lock, 
-  Globe, 
-  Trash2, 
-  FolderX, 
-  Layers, 
-  AlertCircle 
-} from 'lucide-react';
+import { ArrowLeft, Lock, Earth as Globe, Trash as Trash2, Folder as FolderX, Grid2x22 as Layers, WarningDiamond as AlertCircle } from 'pixelarticons/react';
 
 export const CollectionDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();

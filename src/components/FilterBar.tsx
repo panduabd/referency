@@ -1,27 +1,34 @@
 import React, { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { ReferenceFormat, ReferenceIndustry } from '../types';
-import { X, Check, ChevronDown } from 'lucide-react';
+import { SlidersHorizontal, Check, Close as X } from 'pixelarticons/react';
+import { ReferenceFormat } from '../types';
 
+interface FilterBarProps {
+  activeTab: string;
+  onSelectTab: (tab: string) => void;
+  totalCount?: number;
+}
+
+export const FILTER_TABS = ['All', 'Carousels', 'Single Posts', 'Latest', 'Trending'];
 const FORMATS: ReferenceFormat[] = ['Carousel', 'Single Post', 'Story', 'Reel / Motion'];
-const INDUSTRIES: ReferenceIndustry[] = ['SaaS', 'Fintech', 'E-Commerce', 'Fashion', 'F&B', 'Healthcare', 'Agency', 'Creator'];
-const STYLES = ['Minimalist', 'Dark Mode', 'Clean Typography', 'Bold & Vibrant', 'Brutalist', 'Pastel', 'Monochrome'];
+const STYLES = ['Minimalist', 'Dark Mode', 'Clean Typography', 'Bold & Vibrant', 'Brutalist', 'Pastel'];
 const COLOR_PALETTES = [
   { name: 'Dark', hex: '#0C0D0E' },
   { name: 'Light', hex: '#FFFFFF' },
-  { name: 'Indigo', hex: '#5E6AD2' },
-  { name: 'Coral', hex: '#FF6363' },
-  { name: 'Teal', hex: '#2ECC71' },
-  { name: 'Gold', hex: '#FFD700' },
-  { name: 'Pink', hex: '#FF365D' }
+  { name: 'Purple', hex: '#AB9FF2' },
+  { name: 'Blue', hex: '#3B82F6' },
+  { name: 'Green', hex: '#22C55E' },
+  { name: 'Orange', hex: '#F97316' }
 ];
 
-export const FilterBar: React.FC = () => {
+export const FilterBar: React.FC<FilterBarProps> = ({
+  activeTab,
+  onSelectTab,
+  totalCount
+}) => {
   const {
     selectedFormats,
     toggleFormatFilter,
-    selectedIndustries,
-    toggleIndustryFilter,
     selectedStyles,
     toggleStyleFilter,
     selectedColors,
@@ -29,162 +36,158 @@ export const FilterBar: React.FC = () => {
     resetFilters
   } = useAppStore();
 
-  const [isIndustryDropdownOpen, setIsIndustryDropdownOpen] = useState(false);
+  const [isFilterPanelOpen, setIsFilterPanelOpen] = useState(false);
 
   const activeFiltersCount = 
     selectedFormats.length + 
-    selectedIndustries.length + 
     selectedStyles.length + 
     selectedColors.length;
 
   return (
-    <div className="w-full bg-white dark:bg-neutral-900/90 border-b border-neutral-200/80 dark:border-neutral-800/80 py-3 sticky top-16 z-30 transition-all">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3">
+    <div className="w-full pt-3 pb-2">
+      {/* Controls Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-2 border-b border-neutral-200/60 dark:border-neutral-800/60">
         
-        {/* Scrollable Filter Chips */}
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-1 flex-1">
-          
-          {/* Format Chips */}
-          <div className="flex items-center gap-1.5 shrink-0 pr-2 border-r border-neutral-200 dark:border-neutral-800">
-            <button
-              onClick={() => {
-                if (selectedFormats.length > 0) {
-                  // clear format filters
-                  selectedFormats.forEach(f => toggleFormatFilter(f));
-                }
-              }}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium transition ${
-                selectedFormats.length === 0
-                  ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-sm'
-                  : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700'
-              }`}
-            >
-              All Formats
-            </button>
-
-            {FORMATS.map((format) => {
-              const isSelected = selectedFormats.includes(format);
-              return (
-                <button
-                  key={format}
-                  onClick={() => toggleFormatFilter(format)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition shrink-0 flex items-center gap-1 ${
-                    isSelected
-                      ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 shadow-sm'
-                      : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700'
-                  }`}
-                >
-                  {isSelected && <Check className="w-3 h-3" />}
-                  <span>{format}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Industry Dropdown Chip */}
-          <div className="relative shrink-0">
-            <button
-              onClick={() => setIsIndustryDropdownOpen(!isIndustryDropdownOpen)}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium transition flex items-center gap-1.5 border ${
-                selectedIndustries.length > 0
-                  ? 'border-brand-500 bg-brand-50 dark:bg-brand-950/40 text-brand-700 dark:text-brand-300'
-                  : 'border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-750'
-              }`}
-            >
-              <span>Industry</span>
-              {selectedIndustries.length > 0 && (
-                <span className="w-4 h-4 rounded-full bg-brand-500 text-white flex items-center justify-center text-[10px]">
-                  {selectedIndustries.length}
-                </span>
-              )}
-              <ChevronDown className="w-3.5 h-3.5 opacity-60" />
-            </button>
-
-            {isIndustryDropdownOpen && (
-              <div 
-                className="absolute left-0 mt-2 w-48 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl shadow-xl py-1.5 z-40 animate-in fade-in zoom-in-95"
-                onMouseLeave={() => setIsIndustryDropdownOpen(false)}
+        {/* Left: View & Sort Tabs with Solid Underline for Active Tab */}
+        <div className="flex items-center gap-6 overflow-x-auto no-scrollbar">
+          {FILTER_TABS.map((tab) => {
+            const isActive = activeTab === tab;
+            return (
+              <button
+                key={tab}
+                onClick={() => onSelectTab(tab)}
+                className={`text-xs sm:text-sm transition-all relative py-2 shrink-0 ${
+                  isActive
+                    ? 'font-bold text-neutral-900 dark:text-neutral-50'
+                    : 'font-medium text-neutral-500 hover:text-neutral-800 dark:text-neutral-400 dark:hover:text-neutral-200'
+                }`}
               >
-                <div className="px-3 py-1 text-[11px] font-semibold text-neutral-400 uppercase tracking-wider">
-                  Filter by Industry
-                </div>
-                {INDUSTRIES.map((ind) => {
-                  const isChecked = selectedIndustries.includes(ind);
+                <span>{tab}</span>
+                {isActive && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-neutral-900 dark:bg-neutral-50 rounded-full" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Right: Item Count + Filter Button */}
+        <div className="flex items-center gap-3 shrink-0">
+          {totalCount !== undefined && (
+            <span className="text-xs text-neutral-500 dark:text-neutral-400 font-medium hidden md:inline">
+              {totalCount} {totalCount === 1 ? 'reference' : 'references'}
+            </span>
+          )}
+
+          <button
+            onClick={() => setIsFilterPanelOpen(!isFilterPanelOpen)}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
+              isFilterPanelOpen || activeFiltersCount > 0
+                ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 border-neutral-900 dark:border-white shadow-xs'
+                : 'bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800/80'
+            }`}
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5" />
+            <span>Filter</span>
+            {activeFiltersCount > 0 && (
+              <span className="ml-1 w-4 h-4 rounded-full bg-blue-600 text-white text-[10px] flex items-center justify-center font-bold">
+                {activeFiltersCount}
+              </span>
+            )}
+          </button>
+        </div>
+
+      </div>
+
+      {/* Expandable Advanced Filter Panel */}
+      {isFilterPanelOpen && (
+        <div className="mt-4 p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-lg animate-in fade-in slide-in-from-top-2 duration-150">
+          <div className="flex flex-wrap items-center justify-between gap-6">
+            
+            {/* Formats */}
+            <div>
+              <span className="text-xs font-semibold text-neutral-400 block mb-2">Format</span>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {FORMATS.map((f) => {
+                  const isSel = selectedFormats.includes(f);
                   return (
                     <button
-                      key={ind}
-                      onClick={() => toggleIndustryFilter(ind)}
-                      className="w-full flex items-center justify-between px-3 py-1.5 text-xs text-left hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300"
+                      key={f}
+                      onClick={() => toggleFormatFilter(f)}
+                      className={`px-3 py-1 rounded-full text-xs font-medium transition ${
+                        isSel
+                          ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900'
+                          : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200'
+                      }`}
                     >
-                      <span>{ind}</span>
-                      {isChecked && <Check className="w-3.5 h-3.5 text-brand-600 dark:text-brand-400" />}
+                      {f}
                     </button>
                   );
                 })}
               </div>
+            </div>
+
+            {/* Styles */}
+            <div>
+              <span className="text-xs font-semibold text-neutral-400 block mb-2">Style</span>
+              <div className="flex items-center gap-1.5 flex-wrap">
+                {STYLES.map((s) => {
+                  const isSel = selectedStyles.includes(s);
+                  return (
+                    <button
+                      key={s}
+                      onClick={() => toggleStyleFilter(s)}
+                      className={`px-3 py-1 rounded-full text-xs font-medium transition ${
+                        isSel
+                          ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900'
+                          : 'border border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-800'
+                      }`}
+                    >
+                      {s}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Colors */}
+            <div>
+              <span className="text-xs font-semibold text-neutral-400 block mb-2">Colors</span>
+              <div className="flex items-center gap-2">
+                {COLOR_PALETTES.map((c) => {
+                  const isSel = selectedColors.includes(c.hex);
+                  return (
+                    <button
+                      key={c.hex}
+                      onClick={() => toggleColorFilter(c.hex)}
+                      style={{ backgroundColor: c.hex }}
+                      aria-label={`Color ${c.name}`}
+                      className={`w-6 h-6 rounded-full border transition flex items-center justify-center ${
+                        isSel ? 'ring-2 ring-blue-500 ring-offset-2' : 'border-neutral-300 dark:border-neutral-700'
+                      }`}
+                    >
+                      {isSel && <Check className={`w-3.5 h-3.5 ${c.hex === '#FFFFFF' ? 'text-black' : 'text-white'}`} />}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Reset */}
+            {activeFiltersCount > 0 && (
+              <button
+                onClick={resetFilters}
+                className="flex items-center gap-1 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline"
+              >
+                <X className="w-3.5 h-3.5" />
+                <span>Reset all</span>
+              </button>
             )}
-          </div>
 
-          {/* Style Tags Chips */}
-          <div className="flex items-center gap-1.5 shrink-0 pl-1">
-            {STYLES.slice(0, 4).map((style) => {
-              const isSelected = selectedStyles.includes(style);
-              return (
-                <button
-                  key={style}
-                  onClick={() => toggleStyleFilter(style)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition shrink-0 ${
-                    isSelected
-                      ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900'
-                      : 'border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:border-neutral-400'
-                  }`}
-                >
-                  {style}
-                </button>
-              );
-            })}
           </div>
-
-          {/* Color Palette Dots */}
-          <div className="flex items-center gap-1.5 shrink-0 pl-2 border-l border-neutral-200 dark:border-neutral-800">
-            {COLOR_PALETTES.map((color) => {
-              const isSelected = selectedColors.includes(color.hex);
-              return (
-                <button
-                  key={color.hex}
-                  onClick={() => toggleColorFilter(color.hex)}
-                  title={color.name}
-                  style={{ backgroundColor: color.hex }}
-                  className={`w-5 h-5 rounded-full border transition transform hover:scale-110 flex items-center justify-center ${
-                    isSelected 
-                      ? 'ring-2 ring-brand-500 ring-offset-2 dark:ring-offset-neutral-900 border-transparent' 
-                      : 'border-neutral-300 dark:border-neutral-600'
-                  }`}
-                >
-                  {isSelected && (
-                    <Check 
-                      className={`w-3 h-3 ${color.hex === '#FFFFFF' ? 'text-neutral-900' : 'text-white'}`} 
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </div>
-
         </div>
+      )}
 
-        {/* Clear/Reset button */}
-        {activeFiltersCount > 0 && (
-          <button
-            onClick={resetFilters}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-full transition shrink-0"
-          >
-            <X className="w-3.5 h-3.5" />
-            <span>Reset filters ({activeFiltersCount})</span>
-          </button>
-        )}
-
-      </div>
     </div>
   );
 };

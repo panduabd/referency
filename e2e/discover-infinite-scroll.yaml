@@ -1,0 +1,39 @@
+url: http://localhost:3000
+name: Discover scroll cycles and footer
+clearState: true
+---
+- launchApp
+- assertVisible:
+    css: '[aria-label="Brand references"][data-loaded-rows="10"]'
+- scrollUntilVisible:
+    element: "Show more"
+    direction: DOWN
+- assertVisible:
+    css: '[aria-label="Brand references"][data-loaded-rows="40"]'
+- takeScreenshot: discover-first-scroll-pause
+- tapOn: "Show more"
+- assertVisible: "Loading more…"
+- scrollUntilVisible:
+    element: "Show more"
+    direction: DOWN
+- assertVisible:
+    css: '[aria-label="Brand references"][data-loaded-rows="70"]'
+- takeScreenshot: discover-second-scroll-pause
+- scrollUntilVisible:
+    element:
+      css: 'footer[aria-label="Referency footer"] p'
+    direction: DOWN
+- assertVisible:
+    css: 'footer[aria-label="Referency footer"]'
+- takeScreenshot: discover-gradient-footer
+- tapOn:
+    css: 'input[aria-label="Search brands and categories"]'
+- inputText: "Bank Jago"
+- scrollUntilVisible:
+    element:
+      css: 'footer[aria-label="Referency footer"] p'
+    direction: DOWN
+- assertNotVisible: "Show more"
+- assertVisible:
+    css: 'footer[aria-label="Referency footer"]'
+- takeScreenshot: discover-results-exhausted

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { X, Check, Lock, Plus } from 'lucide-react';
+import { Close as X, Check, Lock, Plus } from 'pixelarticons/react';
 
 export const SaveToCollectionModal: React.FC = () => {
   const {

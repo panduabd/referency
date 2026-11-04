@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { Sparkles, ShieldCheck, ArrowRight, Layers, Palette, FolderHeart } from 'lucide-react';
+import { Sparkles, Shield as ShieldCheck, ArrowRight, Grid2x22 as Layers, ColorsSwatch as Palette, Folder as FolderHeart } from 'pixelarticons/react';
 
 export const GuestGatedOverlay: React.FC = () => {
   const { openAuthModal } = useAppStore();

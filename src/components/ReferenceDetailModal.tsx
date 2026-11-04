@@ -1,14 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { 
-  X, 
-  ChevronLeft, 
-  ChevronRight, 
-  Bookmark, 
-  FolderPlus, 
-  Share2, 
-  ExternalLink 
-} from 'lucide-react';
+import { Close as X, ChevronLeft, ChevronRight, Bookmark, FolderPlus, Share as Share2, ExternalLink } from 'pixelarticons/react';
 
 export const ReferenceDetailModal: React.FC = () => {
   const {
@@ -205,44 +197,55 @@ export const ReferenceDetailModal: React.FC = () => {
             
             {/* Header: Title & Badges */}
             <div>
-              <div className="flex items-center gap-2 mb-2">
+              <div className="flex items-center gap-2 mb-2 flex-wrap">
                 <span className="px-2.5 py-0.5 text-xs font-semibold bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 rounded-md">
                   {activeReference.format}
                 </span>
                 <span className="px-2.5 py-0.5 text-xs font-medium bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 rounded-md">
-                  {activeReference.industry}
+                  {activeReference.category || activeReference.industry}
                 </span>
+                {activeReference.isNew && (
+                  <span className="px-2 py-0.5 rounded-full border border-blue-600 dark:border-blue-500 text-blue-600 dark:text-blue-400 text-[10px] font-semibold">
+                    NEW
+                  </span>
+                )}
               </div>
               <h2 className="text-lg sm:text-xl font-bold text-neutral-900 dark:text-neutral-50 leading-snug">
                 {activeReference.title}
               </h2>
             </div>
 
-            {/* Creator Profile */}
-            <div className="flex items-center justify-between p-3 rounded-xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-100 dark:border-neutral-800">
-              <div className="flex items-center gap-3">
-                <img
-                  src={activeReference.creator.avatar}
-                  alt={activeReference.creator.name}
-                  className="w-10 h-10 rounded-full object-cover"
-                />
-                <div>
-                  <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-                    {activeReference.creator.name}
+            {/* Brand Profile Card (Per-Brand Curation) */}
+            <div className="flex items-center justify-between p-3.5 rounded-2xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-100 dark:border-neutral-800">
+              <div className="flex items-center gap-3 min-w-0">
+                <div 
+                  className="w-11 h-11 rounded-xl shrink-0 flex items-center justify-center font-bold text-xs shadow-sm overflow-hidden border border-neutral-200/60 dark:border-neutral-700/60"
+                  style={{ 
+                    backgroundColor: activeReference.brand?.logoBg || '#1E293B',
+                    color: activeReference.brand?.logoTextColor || '#FFFFFF' 
+                  }}
+                >
+                  <span className="truncate px-1 tracking-tight text-center font-extrabold">
+                    {activeReference.brand?.logoText || activeReference.brand?.name?.slice(0, 3).toUpperCase() || 'REF'}
+                  </span>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-bold text-neutral-900 dark:text-neutral-100 truncate">
+                    {activeReference.brand?.name || activeReference.creator?.name || 'Brand'}
                   </p>
-                  <p className="text-xs text-neutral-500 dark:text-neutral-400">
-                    @{activeReference.creator.handle}
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400 truncate">
+                    {activeReference.category || activeReference.industry}
                   </p>
                 </div>
               </div>
 
-              {activeReference.creator.link && (
+              {activeReference.brand?.website && (
                 <a
-                  href={activeReference.creator.link}
+                  href={activeReference.brand.website}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100"
-                  title="Visit creator profile"
+                  className="p-2 text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition rounded-lg hover:bg-neutral-100 dark:hover:bg-neutral-700 shrink-0"
+                  title="Visit brand website"
                 >
                   <ExternalLink className="w-4 h-4" />
                 </a>

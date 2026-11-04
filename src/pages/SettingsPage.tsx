@@ -1,17 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
-import { 
-  User, 
-  Palette, 
-  ShieldCheck, 
-  Sun, 
-  Moon, 
-  Laptop, 
-  Download, 
-  LogOut,
-  Mail
-} from 'lucide-react';
+import { User, ColorsSwatch as Palette, Shield as ShieldCheck, Sun, Moon, Laptop, Download, Logout as LogOut, Mail } from 'pixelarticons/react';
 
 export const SettingsPage: React.FC = () => {
   const navigate = useNavigate();

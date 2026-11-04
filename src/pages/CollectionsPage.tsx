@@ -2,16 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
 import { Collection } from '../types';
-import { 
-  Plus, 
-  FolderLock, 
-  Folder, 
-  Lock, 
-  Globe, 
-  Trash2, 
-  Edit3, 
-  ArrowRight
-} from 'lucide-react';
+import { Plus, Folder as FolderLock, Folder, Lock, Earth as Globe, Trash as Trash2, Pencil as Edit3, ArrowRight } from 'pixelarticons/react';
 
 export const CollectionsPage: React.FC = () => {
   const navigate = useNavigate();

@@ -1,12 +1,6 @@
 import React, { useState } from 'react';
 import { useAppStore } from '../../store/useAppStore';
-import { 
-  Check, 
-  X, 
-  Star, 
-  Search, 
-  Plus 
-} from 'lucide-react';
+import { Check, Close as X, Star, Search, Plus } from 'pixelarticons/react';
 
 export const AdminCurationPage: React.FC = () => {
   const { 
@@ -28,7 +22,8 @@ export const AdminCurationPage: React.FC = () => {
       const q = adminSearch.toLowerCase().trim();
       return (
         ref.title.toLowerCase().includes(q) ||
-        ref.creator.name.toLowerCase().includes(q) ||
+        (ref.brand?.name || '').toLowerCase().includes(q) ||
+        (ref.creator?.name || '').toLowerCase().includes(q) ||
         ref.industry.toLowerCase().includes(q)
       );
     }
