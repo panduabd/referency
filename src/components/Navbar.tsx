@@ -95,14 +95,62 @@ export const Navbar: React.FC = () => {
             <button onClick={() => openAuthModal('Welcome to Referency')} className="hover-fill-dark h-10 rounded-full bg-neutral-950 px-5 text-[13px] font-semibold text-white sm:h-11 sm:px-7">Log in</button>
           ) : (
             <div ref={accountRef} className="relative">
-              <button aria-label="Your account" aria-expanded={accountOpen} aria-controls="account-menu" onClick={() => setAccountOpen(!accountOpen)} className="hover-fill-light flex h-11 w-11 items-center justify-center rounded-full border border-neutral-200">
-                <User width={21} height={21} aria-hidden="true" />
+              <button
+                aria-label="Your account"
+                aria-expanded={accountOpen}
+                aria-controls="account-menu"
+                onClick={() => setAccountOpen(!accountOpen)}
+                className="hover-fill-light flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center overflow-hidden rounded-full border border-neutral-200"
+              >
+                {userProfile.avatar ? (
+                  <img
+                    src={userProfile.avatar}
+                    alt={userProfile.name}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <User width={21} height={21} aria-hidden="true" />
+                )}
               </button>
               {accountOpen && (
-                <div id="account-menu" className="absolute right-0 top-14 w-56 rounded-[8px] border border-neutral-200 bg-white p-2 shadow-subtle">
-                  <p className="truncate px-3 py-3 text-xs text-neutral-500">{userProfile.name}</p>
-                  <Link to="/settings" onClick={() => setAccountOpen(false)} className="hover-fill-light block rounded-[8px] px-3 py-2 text-sm">Account settings</Link>
-                  <button onClick={() => { logoutUser(); setAccountOpen(false); }} className="hover-fill-light w-full rounded-full px-3 py-2 text-left text-sm">Log out</button>
+                <div
+                  id="account-menu"
+                  className="absolute right-0 top-14 w-60 rounded-[8px] border border-neutral-200 bg-white p-2 shadow-subtle z-50"
+                >
+                  <div className="flex items-center gap-3 border-b border-neutral-100 p-2.5 mb-1">
+                    {userProfile.avatar ? (
+                      <img
+                        src={userProfile.avatar}
+                        alt=""
+                        className="h-9 w-9 rounded-full object-cover border border-neutral-200"
+                      />
+                    ) : (
+                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-100 text-neutral-600">
+                        <User width={18} height={18} aria-hidden="true" />
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-semibold text-neutral-900">{userProfile.name}</p>
+                      <p className="truncate text-[11px] text-neutral-500">{userProfile.email || `@${userProfile.handle}`}</p>
+                    </div>
+                  </div>
+                  <Link
+                    to="/settings"
+                    onClick={() => setAccountOpen(false)}
+                    className="hover-fill-light block rounded-[6px] px-3 py-2 text-xs font-semibold text-neutral-800"
+                  >
+                    Settings
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      logoutUser();
+                      setAccountOpen(false);
+                    }}
+                    className="mt-1 w-full rounded-full border border-red-500 px-3 py-2 text-center text-xs font-semibold text-red-600 transition-colors duration-200 hover:bg-red-600 hover:text-white"
+                  >
+                    Log out
+                  </button>
                 </div>
               )}
             </div>
