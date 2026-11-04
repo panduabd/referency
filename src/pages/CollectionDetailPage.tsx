@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
 import { ReferenceCard } from '../components/ReferenceCard';
@@ -14,6 +14,126 @@ import {
 import iconColor from '../../image/ICONLOGO_COLOR.png';
 import iconWhite from '../../image/ICONLOGO_WHITE.png';
 
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+interface UseCollectionDialogFocusOptions {
+  isOpen: boolean;
+  dialogRef: React.RefObject<HTMLElement | null>;
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
+  fallbackRef?: React.RefObject<HTMLElement | null>;
+  getFallbackElement?: () => HTMLElement | null;
+  onClose: () => void;
+  triggerElementRef?: React.MutableRefObject<HTMLElement | null>;
+}
+
+function useCollectionDialogFocus({
+  isOpen,
+  dialogRef,
+  initialFocusRef,
+  fallbackRef,
+  getFallbackElement,
+  onClose,
+  triggerElementRef,
+}: UseCollectionDialogFocusOptions) {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  const previousActiveElementRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (!isOpen) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        const timer = setTimeout(() => {
+          const trigger = triggerElementRef?.current || previousActiveElementRef.current;
+          if (trigger && document.body.contains(trigger)) {
+            trigger.focus();
+          } else if (fallbackRef?.current && document.body.contains(fallbackRef.current)) {
+            fallbackRef.current.focus();
+          } else if (getFallbackElement) {
+            const fallbackEl = getFallbackElement();
+            if (fallbackEl && document.body.contains(fallbackEl)) {
+              fallbackEl.focus();
+            }
+          }
+        }, 16);
+        return () => clearTimeout(timer);
+      }
+      return;
+    }
+
+    if (!wasOpenRef.current) {
+      wasOpenRef.current = true;
+      if (!triggerElementRef?.current) {
+        previousActiveElementRef.current = document.activeElement as HTMLElement | null;
+      }
+
+      const focusTimer = setTimeout(() => {
+        if (!dialogRef.current) return;
+        if (initialFocusRef?.current && document.body.contains(initialFocusRef.current)) {
+          initialFocusRef.current.focus();
+          return;
+        }
+        const rawElements = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+        const focusable = rawElements.filter(
+          (el) => !el.hasAttribute('disabled') && (el.offsetParent !== null || el.getClientRects().length > 0)
+        );
+        if (focusable.length > 0) {
+          focusable[0].focus();
+        } else {
+          dialogRef.current.setAttribute('tabindex', '-1');
+          dialogRef.current.focus();
+        }
+      }, 20);
+
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (!dialogRef.current) return;
+
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          onCloseRef.current();
+          return;
+        }
+
+        if (e.key === 'Tab') {
+          const rawElements = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+          const focusable = rawElements.filter(
+            (el) => !el.hasAttribute('disabled') && (el.offsetParent !== null || el.getClientRects().length > 0)
+          );
+          if (focusable.length === 0) {
+            e.preventDefault();
+            return;
+          }
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (e.shiftKey) {
+            if (document.activeElement === first || !dialogRef.current.contains(document.activeElement)) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else {
+            if (document.activeElement === last || !dialogRef.current.contains(document.activeElement)) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        }
+      };
+
+      window.addEventListener('keydown', handleKeyDown, true);
+
+      return () => {
+        clearTimeout(focusTimer);
+        window.removeEventListener('keydown', handleKeyDown, true);
+      };
+    }
+  }, [isOpen, dialogRef, initialFocusRef, fallbackRef, getFallbackElement, triggerElementRef]);
+}
+
 export const CollectionDetailPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -28,6 +148,9 @@ export const CollectionDetailPage: React.FC = () => {
 
   const [confirmDialogRefId, setConfirmDialogRefId] = useState<string | null>(null);
   const lastFocusedElementRef = useRef<HTMLElement | null>(null);
+  const confirmDialogRef = useRef<HTMLDivElement | null>(null);
+  const cancelRemoveBtnRef = useRef<HTMLButtonElement | null>(null);
+  const backToSavedRef = useRef<HTMLAnchorElement | null>(null);
 
   // Route Guard: Guest cannot view collection detail
   useEffect(() => {
@@ -37,16 +160,43 @@ export const CollectionDetailPage: React.FC = () => {
     }
   }, [userRole, navigate, openAuthModal]);
 
-  // Handle Escape key to close dialog
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && confirmDialogRefId) {
-        handleCloseConfirmDialog();
+  const getDetailFallbackElement = useCallback(
+    () =>
+      backToSavedRef.current ||
+      document.querySelector<HTMLElement>('[data-testid="back-to-saved-link"]') ||
+      document.querySelector<HTMLElement>('[data-testid="collection-explore-discover-btn"]'),
+    []
+  );
+
+  const restoreFocus = useCallback(() => {
+    requestAnimationFrame(() => {
+      const trigger = lastFocusedElementRef.current;
+      if (trigger && document.body.contains(trigger)) {
+        trigger.focus();
+      } else {
+        const fallback = getDetailFallbackElement();
+        if (fallback && document.body.contains(fallback)) {
+          fallback.focus();
+        }
       }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [confirmDialogRefId]);
+    });
+  }, [getDetailFallbackElement]);
+
+  const handleCloseConfirmDialog = useCallback(() => {
+    setConfirmDialogRefId(null);
+    restoreFocus();
+  }, [restoreFocus]);
+
+  // Accessibility hook before early returns
+  useCollectionDialogFocus({
+    isOpen: Boolean(confirmDialogRefId),
+    dialogRef: confirmDialogRef,
+    initialFocusRef: cancelRemoveBtnRef,
+    fallbackRef: backToSavedRef,
+    getFallbackElement: getDetailFallbackElement,
+    onClose: handleCloseConfirmDialog,
+    triggerElementRef: lastFocusedElementRef,
+  });
 
   const collection = collections.find((c) => c.id === id);
 
@@ -78,24 +228,19 @@ export const CollectionDetailPage: React.FC = () => {
   // Find references inside this collection
   const memberReferences = references.filter((r) => collection.referenceIds.includes(r.id));
 
-  const handleOpenConfirmDialog = (refId: string) => {
-    lastFocusedElementRef.current = document.activeElement as HTMLElement | null;
+  const handleOpenConfirmDialog = (refId: string, triggerEl?: HTMLElement | null) => {
+    lastFocusedElementRef.current = triggerEl || (document.activeElement as HTMLElement | null);
     setConfirmDialogRefId(refId);
   };
 
-  const handleCloseConfirmDialog = () => {
-    setConfirmDialogRefId(null);
-    if (lastFocusedElementRef.current) {
-      lastFocusedElementRef.current.focus();
-    }
-  };
-
-  const handleRemove = (refId: string) => {
+  const handleRemove = (refId: string, triggerEl?: HTMLElement | null) => {
     if (collection.isDefault) {
       // Trigger confirmation dialog for default collection
-      handleOpenConfirmDialog(refId);
+      handleOpenConfirmDialog(refId, triggerEl);
     } else {
+      lastFocusedElementRef.current = triggerEl || (document.activeElement as HTMLElement | null);
       removeReferenceFromCollection(collection.id, refId);
+      restoreFocus();
     }
   };
 
@@ -115,6 +260,7 @@ export const CollectionDetailPage: React.FC = () => {
         
         {/* Back Link */}
         <Link
+          ref={backToSavedRef}
           to="/collections"
           data-testid="back-to-saved-link"
           className="hover-fill-light inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white transition mb-6"
@@ -194,7 +340,7 @@ export const CollectionDetailPage: React.FC = () => {
                 <button
                   type="button"
                   data-testid={`remove-ref-${ref.id}`}
-                  onClick={() => handleRemove(ref.id)}
+                  onClick={(e) => handleRemove(ref.id, e.currentTarget)}
                   aria-label="Remove from this collection"
                   title="Remove from this collection"
                   className="hover-fill-light absolute top-3 left-3 z-20 p-2 rounded-full bg-white/95 dark:bg-neutral-900/95 text-rose-600 hover:text-rose-700 shadow-md backdrop-blur-md opacity-0 group-hover:opacity-100 focus:opacity-100 transition"
@@ -217,6 +363,7 @@ export const CollectionDetailPage: React.FC = () => {
           />
 
           <div 
+            ref={confirmDialogRef}
             role="dialog" 
             aria-modal="true" 
             aria-labelledby="remove-dialog-title"
@@ -268,6 +415,7 @@ export const CollectionDetailPage: React.FC = () => {
               </button>
 
               <button
+                ref={cancelRemoveBtnRef}
                 type="button"
                 data-testid="cancel-remove-btn"
                 onClick={handleCloseConfirmDialog}

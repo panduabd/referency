@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
 import { Collection } from '../types';
@@ -15,6 +15,126 @@ import {
 } from 'pixelarticons/react';
 import iconColor from '../../image/ICONLOGO_COLOR.png';
 import iconWhite from '../../image/ICONLOGO_WHITE.png';
+
+const FOCUSABLE_SELECTOR =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+interface UseCollectionDialogFocusOptions {
+  isOpen: boolean;
+  dialogRef: React.RefObject<HTMLElement | null>;
+  initialFocusRef?: React.RefObject<HTMLElement | null>;
+  fallbackRef?: React.RefObject<HTMLElement | null>;
+  getFallbackElement?: () => HTMLElement | null;
+  onClose: () => void;
+  triggerElementRef?: React.MutableRefObject<HTMLElement | null>;
+}
+
+function useCollectionDialogFocus({
+  isOpen,
+  dialogRef,
+  initialFocusRef,
+  fallbackRef,
+  getFallbackElement,
+  onClose,
+  triggerElementRef,
+}: UseCollectionDialogFocusOptions) {
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  const previousActiveElementRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (!isOpen) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        const timer = setTimeout(() => {
+          const trigger = triggerElementRef?.current || previousActiveElementRef.current;
+          if (trigger && document.body.contains(trigger)) {
+            trigger.focus();
+          } else if (fallbackRef?.current && document.body.contains(fallbackRef.current)) {
+            fallbackRef.current.focus();
+          } else if (getFallbackElement) {
+            const fallbackEl = getFallbackElement();
+            if (fallbackEl && document.body.contains(fallbackEl)) {
+              fallbackEl.focus();
+            }
+          }
+        }, 16);
+        return () => clearTimeout(timer);
+      }
+      return;
+    }
+
+    if (!wasOpenRef.current) {
+      wasOpenRef.current = true;
+      if (!triggerElementRef?.current) {
+        previousActiveElementRef.current = document.activeElement as HTMLElement | null;
+      }
+
+      const focusTimer = setTimeout(() => {
+        if (!dialogRef.current) return;
+        if (initialFocusRef?.current && document.body.contains(initialFocusRef.current)) {
+          initialFocusRef.current.focus();
+          return;
+        }
+        const rawElements = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+        const focusable = rawElements.filter(
+          (el) => !el.hasAttribute('disabled') && (el.offsetParent !== null || el.getClientRects().length > 0)
+        );
+        if (focusable.length > 0) {
+          focusable[0].focus();
+        } else {
+          dialogRef.current.setAttribute('tabindex', '-1');
+          dialogRef.current.focus();
+        }
+      }, 20);
+
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (!dialogRef.current) return;
+
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          onCloseRef.current();
+          return;
+        }
+
+        if (e.key === 'Tab') {
+          const rawElements = Array.from(dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR));
+          const focusable = rawElements.filter(
+            (el) => !el.hasAttribute('disabled') && (el.offsetParent !== null || el.getClientRects().length > 0)
+          );
+          if (focusable.length === 0) {
+            e.preventDefault();
+            return;
+          }
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+
+          if (e.shiftKey) {
+            if (document.activeElement === first || !dialogRef.current.contains(document.activeElement)) {
+              e.preventDefault();
+              last.focus();
+            }
+          } else {
+            if (document.activeElement === last || !dialogRef.current.contains(document.activeElement)) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        }
+      };
+
+      window.addEventListener('keydown', handleKeyDown, true);
+
+      return () => {
+        clearTimeout(focusTimer);
+        window.removeEventListener('keydown', handleKeyDown, true);
+      };
+    }
+  }, [isOpen, dialogRef, initialFocusRef, fallbackRef, getFallbackElement, triggerElementRef]);
+}
 
 export const CollectionsPage: React.FC = () => {
   const { 
@@ -38,22 +158,69 @@ export const CollectionsPage: React.FC = () => {
   const [formError, setFormError] = useState('');
 
   const lastFocusedElementRef = useRef<HTMLElement | null>(null);
+  const headerCreateBtnRef = useRef<HTMLButtonElement | null>(null);
+  const emptyCreateBtnRef = useRef<HTMLButtonElement | null>(null);
+  const formDialogRef = useRef<HTMLDivElement | null>(null);
+  const deleteDialogRef = useRef<HTMLDivElement | null>(null);
+  const titleInputRef = useRef<HTMLInputElement | null>(null);
+  const cancelDeleteBtnRef = useRef<HTMLButtonElement | null>(null);
 
-  // Close modals on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (isCreateModalOpen || editingCollection) {
-          handleCloseFormModal();
-        }
-        if (collectionToDelete) {
-          setCollectionToDelete(null);
+  const getFallbackElement = useCallback(
+    () =>
+      headerCreateBtnRef.current ||
+      emptyCreateBtnRef.current ||
+      document.querySelector<HTMLElement>('[data-testid="header-create-collection-btn"]') ||
+      document.querySelector<HTMLElement>('[data-testid="empty-create-collection-btn"]') ||
+      document.querySelector<HTMLElement>('[data-testid="tab-collections"]'),
+    []
+  );
+
+  const restoreFocus = useCallback(() => {
+    requestAnimationFrame(() => {
+      const trigger = lastFocusedElementRef.current;
+      if (trigger && document.body.contains(trigger)) {
+        trigger.focus();
+      } else {
+        const fallback = getFallbackElement();
+        if (fallback && document.body.contains(fallback)) {
+          fallback.focus();
         }
       }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isCreateModalOpen, editingCollection, collectionToDelete]);
+    });
+  }, [getFallbackElement]);
+
+  const handleCloseFormModal = useCallback(() => {
+    setIsCreateModalOpen(false);
+    setEditingCollection(null);
+    setFormError('');
+    restoreFocus();
+  }, [restoreFocus]);
+
+  const handleCloseDeleteModal = useCallback(() => {
+    setCollectionToDelete(null);
+    restoreFocus();
+  }, [restoreFocus]);
+
+  // Accessibility hooks for both dialogs
+  useCollectionDialogFocus({
+    isOpen: isCreateModalOpen || Boolean(editingCollection),
+    dialogRef: formDialogRef,
+    initialFocusRef: titleInputRef,
+    fallbackRef: headerCreateBtnRef,
+    getFallbackElement,
+    onClose: handleCloseFormModal,
+    triggerElementRef: lastFocusedElementRef,
+  });
+
+  useCollectionDialogFocus({
+    isOpen: Boolean(collectionToDelete),
+    dialogRef: deleteDialogRef,
+    initialFocusRef: cancelDeleteBtnRef,
+    fallbackRef: headerCreateBtnRef,
+    getFallbackElement,
+    onClose: handleCloseDeleteModal,
+    triggerElementRef: lastFocusedElementRef,
+  });
 
   // Determine data visibility based on user role
   const isGuest = userRole === 'Guest';
@@ -71,8 +238,8 @@ export const CollectionsPage: React.FC = () => {
   // Determine if completely empty (guests or user with no custom collections and empty default collection)
   const isCompletelyEmpty = isGuest || (customCollections.length === 0 && defaultCount === 0);
 
-  const handleOpenCreate = () => {
-    lastFocusedElementRef.current = document.activeElement as HTMLElement | null;
+  const handleOpenCreate = (e?: React.MouseEvent) => {
+    lastFocusedElementRef.current = (e?.currentTarget as HTMLElement) || (document.activeElement as HTMLElement | null);
     if (isGuest) {
       openAuthModal('Sign in required to create collections');
       return;
@@ -87,7 +254,7 @@ export const CollectionsPage: React.FC = () => {
   const handleOpenEdit = (col: Collection, e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    lastFocusedElementRef.current = document.activeElement as HTMLElement | null;
+    lastFocusedElementRef.current = e.currentTarget as HTMLElement;
     setEditingCollection(col);
     setTitle(col.title);
     setDescription(col.description || '');
@@ -99,29 +266,14 @@ export const CollectionsPage: React.FC = () => {
     e.preventDefault();
     e.stopPropagation();
     if (col.isDefault) return;
-    lastFocusedElementRef.current = document.activeElement as HTMLElement | null;
+    lastFocusedElementRef.current = e.currentTarget as HTMLElement;
     setCollectionToDelete(col);
-  };
-
-  const handleCloseFormModal = () => {
-    setIsCreateModalOpen(false);
-    setEditingCollection(null);
-    setFormError('');
-    if (lastFocusedElementRef.current) {
-      lastFocusedElementRef.current.focus();
-    }
-  };
-
-  const handleCloseDeleteModal = () => {
-    setCollectionToDelete(null);
-    if (lastFocusedElementRef.current) {
-      lastFocusedElementRef.current.focus();
-    }
   };
 
   const handleConfirmDelete = () => {
     if (!collectionToDelete) return;
-    deleteCollection(collectionToDelete.id);
+    const targetId = collectionToDelete.id;
+    deleteCollection(targetId);
     handleCloseDeleteModal();
   };
 
@@ -159,6 +311,7 @@ export const CollectionsPage: React.FC = () => {
           </div>
 
           <button
+            ref={headerCreateBtnRef}
             type="button"
             data-testid="header-create-collection-btn"
             onClick={handleOpenCreate}
@@ -203,6 +356,7 @@ export const CollectionsPage: React.FC = () => {
                     Log in
                   </button>
                   <button
+                    ref={emptyCreateBtnRef}
                     type="button"
                     data-testid="guest-create-collection-btn"
                     onClick={() => openAuthModal('Sign in required to create collections')}
@@ -214,6 +368,7 @@ export const CollectionsPage: React.FC = () => {
               ) : (
                 <>
                   <button
+                    ref={emptyCreateBtnRef}
                     type="button"
                     data-testid="empty-create-collection-btn"
                     onClick={handleOpenCreate}
@@ -439,6 +594,7 @@ export const CollectionsPage: React.FC = () => {
           />
 
           <div 
+            ref={formDialogRef}
             role="dialog" 
             aria-modal="true" 
             aria-labelledby="collection-dialog-title"
@@ -471,10 +627,15 @@ export const CollectionsPage: React.FC = () => {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1.5">
+                <label 
+                  htmlFor="collection-title-input" 
+                  className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1.5"
+                >
                   Collection title *
                 </label>
                 <input
+                  id="collection-title-input"
+                  ref={titleInputRef}
                   type="text"
                   data-testid="collection-title-input"
                   value={title}
@@ -482,7 +643,6 @@ export const CollectionsPage: React.FC = () => {
                   placeholder="e.g. Modern Brand Identities"
                   maxLength={50}
                   required
-                  autoFocus
                   className="w-full px-3.5 py-2.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-[8px] text-sm focus:outline-none focus:ring-2 focus:ring-neutral-950 dark:focus:ring-white text-neutral-900 dark:text-neutral-100"
                 />
                 <span className="text-[11px] text-neutral-400 mt-1 block text-right">
@@ -491,10 +651,14 @@ export const CollectionsPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1.5">
+                <label 
+                  htmlFor="collection-desc-input" 
+                  className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1.5"
+                >
                   Description (optional)
                 </label>
                 <textarea
+                  id="collection-desc-input"
                   value={description}
                   data-testid="collection-desc-input"
                   onChange={(e) => setDescription(e.target.value)}
@@ -505,17 +669,20 @@ export const CollectionsPage: React.FC = () => {
               </div>
 
               <div className="flex items-center justify-between p-3 rounded-[8px] bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700">
-                <div>
-                  <p className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">
+                <label htmlFor="collection-private-toggle" className="cursor-pointer select-none pr-3 flex-1">
+                  <p id="private-collection-label" className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">
                     Private collection
                   </p>
                   <p className="text-[11px] text-neutral-500">
                     Only you can view this collection.
                   </p>
-                </div>
+                </label>
                 <input
+                  id="collection-private-toggle"
                   type="checkbox"
                   data-testid="collection-private-toggle"
+                  aria-label="Private collection"
+                  aria-labelledby="private-collection-label"
                   checked={isPrivate}
                   onChange={(e) => setIsPrivate(e.target.checked)}
                   className="w-4 h-4 rounded text-neutral-950 focus:ring-neutral-950 cursor-pointer"
@@ -548,7 +715,7 @@ export const CollectionsPage: React.FC = () => {
         </div>
       )}
 
-      {/* Delete Confirmation Dialog (Exactly 10px corners) */}
+      {/* Delete Confirmation Dialog (Exactly 10px corners, mobile viewport-safe scroll) */}
       {collectionToDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div 
@@ -557,10 +724,11 @@ export const CollectionsPage: React.FC = () => {
           />
 
           <div 
+            ref={deleteDialogRef}
             role="dialog" 
             aria-modal="true" 
             aria-labelledby="delete-dialog-title"
-            className="relative w-full max-w-sm bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-[10px] shadow-2xl p-6 animate-in fade-in zoom-in-95 duration-200"
+            className="relative w-full max-w-sm bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-[10px] shadow-2xl p-6 max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200"
           >
             <div className="w-9 h-9 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-600 flex items-center justify-center mb-3">
               <Trash2 className="w-4 h-4" />
@@ -575,6 +743,7 @@ export const CollectionsPage: React.FC = () => {
 
             <div className="flex items-center justify-end gap-2">
               <button
+                ref={cancelDeleteBtnRef}
                 type="button"
                 data-testid="cancel-delete-btn"
                 onClick={handleCloseDeleteModal}

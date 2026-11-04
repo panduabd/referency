@@ -14,8 +14,7 @@ clearState: true
 - tapOn:
     css: '[data-testid="guest-create-collection-btn"]'
 - assertVisible: "Sign in required to create collections"
-- tapOn:
-    css: 'button[aria-label="Close login"]'
+- pressKey: Escape
 - assertNotVisible: "Sign in required to create collections"
 
 # Guest signs in via simulated Google OAuth
@@ -62,8 +61,9 @@ clearState: true
 - assertVisible:
     css: '[data-testid="collection-form-error"]'
 - assertVisible: "A collection with this name already exists"
-- tapOn:
-    css: '[data-testid="cancel-collection-btn"]'
+
+# Test Escape dismiss on create modal
+- pressKey: Escape
 - assertNotVisible:
     css: 'div[role="dialog"]'
 
@@ -81,11 +81,34 @@ clearState: true
 - assertVisible:
     css: 'a[aria-label="Open Minimalist Brand Visuals"]'
 
-# Open the created collection detail page
+# Edit collection: test cancel
 - tapOn:
+    css: 'button[aria-label="Edit Minimalist Brand Visuals"]'
+- assertVisible: "Edit collection"
+- tapOn:
+    css: '[data-testid="cancel-collection-btn"]'
+- assertNotVisible: "Edit collection"
+- assertVisible:
     css: 'a[aria-label="Open Minimalist Brand Visuals"]'
+
+# Edit collection: save updated title
+- tapOn:
+    css: 'button[aria-label="Edit Minimalist Brand Visuals"]'
+- assertVisible: "Edit collection"
+- tapOn:
+    css: '[data-testid="collection-title-input"]'
+- inputText: "Minimalist Visual Identity"
+- tapOn:
+    css: '[data-testid="submit-collection-btn"]'
+- assertVisible:
+    css: 'a[aria-label="Open Minimalist Visual Identity"]'
+
+# Open custom collection detail page
+- tapOn:
+    css: 'a[aria-label="Open Minimalist Visual Identity"]'
 - assertVisible:
     css: '[data-testid="collection-detail-title"]'
+- assertVisible: "Minimalist Visual Identity"
 - assertVisible: "No references in this collection yet"
 - assertVisible:
     css: '[data-testid="back-to-saved-link"]'
@@ -94,16 +117,64 @@ clearState: true
 - tapOn:
     css: '[data-testid="back-to-saved-link"]'
 - assertVisible:
-    css: 'a[aria-label="Open Minimalist Brand Visuals"]'
+    css: 'a[aria-label="Open Minimalist Visual Identity"]'
 
-# Delete the created custom collection with the 10px dialog
+# Open default collection detail page to test removal confirmation dialog
 - tapOn:
-    css: 'button[aria-label="Delete Minimalist Brand Visuals"]'
+    css: 'a[aria-label="Open All Saved References"]'
+- assertVisible:
+    css: '[data-testid="badge-default-collection"]'
+- assertVisible:
+    css: '[data-testid="collection-references-grid"]'
+- tapOn:
+    css: 'button[aria-label="Remove from this collection"]'
+- assertVisible: "Remove saved reference"
+- assertVisible:
+    css: '[data-testid="cancel-remove-btn"]'
+- tapOn:
+    css: '[data-testid="cancel-remove-btn"]'
+- assertNotVisible: "Remove saved reference"
+
+# Test Escape on default removal dialog
+- tapOn:
+    css: 'button[aria-label="Remove from this collection"]'
+- assertVisible: "Remove saved reference"
+- pressKey: Escape
+- assertNotVisible: "Remove saved reference"
+
+# Return to Collections
+- tapOn:
+    css: '[data-testid="back-to-saved-link"]'
+- assertVisible:
+    css: 'a[aria-label="Open Minimalist Visual Identity"]'
+
+# Delete custom collection: test cancel
+- tapOn:
+    css: 'button[aria-label="Delete Minimalist Visual Identity"]'
+- assertVisible: "Delete collection"
+- tapOn:
+    css: '[data-testid="cancel-delete-btn"]'
+- assertNotVisible: "Delete collection"
+- assertVisible:
+    css: 'a[aria-label="Open Minimalist Visual Identity"]'
+
+# Delete custom collection: test Escape
+- tapOn:
+    css: 'button[aria-label="Delete Minimalist Visual Identity"]'
+- assertVisible: "Delete collection"
+- pressKey: Escape
+- assertNotVisible: "Delete collection"
+- assertVisible:
+    css: 'a[aria-label="Open Minimalist Visual Identity"]'
+
+# Delete custom collection: confirm delete
+- tapOn:
+    css: 'button[aria-label="Delete Minimalist Visual Identity"]'
 - assertVisible: "Delete collection"
 - tapOn:
     css: '[data-testid="confirm-delete-btn"]'
 - assertNotVisible:
-    css: 'a[aria-label="Open Minimalist Brand Visuals"]'
+    css: 'a[aria-label="Open Minimalist Visual Identity"]'
 
 # Log out to leave workspace in clean guest state
 - tapOn:
