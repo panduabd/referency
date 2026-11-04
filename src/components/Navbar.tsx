@@ -77,22 +77,16 @@ export const Navbar: React.FC = () => {
         </form>
         <div className="flex shrink-0 items-center gap-2">
           <Link
-            to="/preview"
+            to="/tools"
             aria-label="Tools"
-            title="Tools — Feed Preview"
+            title="Tools"
             className="hover-fill-light flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11"
           >
             <Shapes width={23} height={23} aria-hidden="true" />
           </Link>
           <Link
-            to="/collections"
+            to="/saved"
             aria-label="Saved collections"
-            onClick={(event) => {
-              if (userRole === 'Guest') {
-                event.preventDefault();
-                openAuthModal('Log in to save your inspiration');
-              }
-            }}
             className="hover-fill-light flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11"
           >
             <Bookmark width={23} height={23} aria-hidden="true" />

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, BookmarkSharp, Bookmark } from 'pixelarticons/react';
 import { ReferenceItem } from '../types';
 import { useAppStore } from '../store/useAppStore';
@@ -9,13 +10,14 @@ interface ReferenceCardProps {
 }
 
 export const ReferenceCard: React.FC<ReferenceCardProps> = ({ reference, isGated = false }) => {
-  const { userRole, openAuthModal, openDetailModal, openSaveToCollectionModal, isBookmarked } = useAppStore();
+  const navigate = useNavigate();
+  const { userRole, openAuthModal, openSaveToCollectionModal, isBookmarked } = useAppStore();
   const [slide, setSlide] = useState(0);
   const brandName = reference.brand.name;
   const slides = reference.images.length ? reference.images : [reference.coverImage];
   const open = () => {
     if (isGated) openAuthModal('Log in to explore more brand references');
-    else openDetailModal(reference.id);
+    else navigate(`/references/${reference.id}`);
   };
   const changeSlide = (index: number) => {
     if (isGated) { openAuthModal('Log in to explore more brand references'); return; }
