@@ -1,0 +1,45 @@
+url: ${BASE_URL}
+name: Refined Modals Smoke Test
+clearState: true
+---
+- launchApp
+- assertVisible: "Log in"
+- tapOn: "Log in"
+- assertVisible: "Welcome to Referency"
+- takeScreenshot: modal-auth-welcome
+- tapOn:
+    css: 'button[aria-label="Close login"]'
+- assertNotVisible: "Welcome to Referency"
+- tapOn:
+    css: 'a[aria-label="Saved collections"]'
+- assertVisible: "Log in to save your inspiration"
+- takeScreenshot: modal-auth-contextual
+- tapOn:
+    css: 'input[placeholder="you@company.com"]'
+- inputText: "tester@example.com"
+- tapOn: "Send One-Time Code"
+- assertVisible: "Enter 6-Digit Code"
+- tapOn:
+    css: 'button[aria-label="Confirm demo code"]'
+- assertNotVisible: "Enter 6-Digit Code"
+- assertVisible:
+    css: 'button[aria-label="Your account"]'
+- tapOn:
+    css: 'button[aria-label="Your account"]'
+- assertVisible: "Log out"
+- tapOn: "Log out"
+- assertVisible: "Log in"
+- tapOn: "Log in"
+- assertVisible: "Continue with Google"
+- tapOn: "Continue with Google"
+- assertVisible:
+    css: 'button[aria-label="Your account"]'
+- takeScreenshot: modal-google-login-success
+- tapOn:
+    css: 'a[aria-label="Tools"]'
+- assertVisible: "Instagram Feed Content Preview"
+- takeScreenshot: modal-feed-preview-board
+- tapOn:
+    css: 'button[aria-label="Your account"]'
+- tapOn: "Log out"
+- assertVisible: "Log in"

@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useCallback } from 'react';
 import { useAppStore } from '../store/useAppStore';
 import { saveMediaBlob, deleteMediaBlob } from '../lib/storage';
 import { Upload, Trash as Trash2, Refresh as RefreshCw, Expand as Maximize2, Download, Close as X } from 'pixelarticons/react';
+import { useDialogAccessibility } from '../lib/useDialogAccessibility';
 
 export const FeedPreviewPage: React.FC = () => {
   const {
@@ -17,6 +18,17 @@ export const FeedPreviewPage: React.FC = () => {
 
   const [draggedSlotIndex, setDraggedSlotIndex] = useState<number | null>(null);
   const [inspectSlotIndex, setInspectSlotIndex] = useState<number | null>(null);
+  const inspectDialogRef = useRef<HTMLDivElement>(null);
+
+  const closeInspect = useCallback(() => {
+    setInspectSlotIndex(null);
+  }, []);
+
+  useDialogAccessibility({
+    isOpen: inspectSlotIndex !== null && !!previewSlots[inspectSlotIndex]?.objectUrl,
+    onClose: closeInspect,
+    dialogRef: inspectDialogRef,
+  });
 
   // File Upload Handler
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, targetIndex: number) => {
@@ -354,29 +366,38 @@ export const FeedPreviewPage: React.FC = () => {
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
           <div 
             className="fixed inset-0 bg-neutral-950/70 backdrop-blur-sm"
-            onClick={() => setInspectSlotIndex(null)}
+            onClick={closeInspect}
+            aria-hidden="true"
           />
 
-          <div className="relative w-full max-w-sm bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-2xl p-6 animate-in fade-in zoom-in-95">
+          <div
+            ref={inspectDialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="feed-inspect-title"
+            className="relative w-full max-w-sm bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-[10px] shadow-2xl p-6 animate-in fade-in zoom-in-95 max-h-[90vh] overflow-y-auto"
+          >
             <div className="flex items-center justify-between pb-3 border-b border-neutral-100 dark:border-neutral-800">
-              <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
-                Slot #{inspectedSlot.index + 1} Framing Inspector
+              <h3 id="feed-inspect-title" className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                Slot #{inspectedSlot.index + 1} Inspector
               </h3>
               <button
-                onClick={() => setInspectSlotIndex(null)}
-                className="text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200"
+                type="button"
+                onClick={closeInspect}
+                aria-label="Close framing inspector"
+                className="p-1 rounded-full text-neutral-400 hover:text-neutral-600 dark:hover:text-neutral-200 transition"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             <div className="my-4">
-              <div className={`relative mx-auto rounded-xl overflow-hidden border border-neutral-300 dark:border-neutral-700 ${
+              <div className={`relative mx-auto rounded-[8px] overflow-hidden border border-neutral-300 dark:border-neutral-700 ${
                 previewAspectRatio === '1:1' ? 'aspect-square w-48' : 'aspect-[4/5] w-48'
               }`}>
                 <img
                   src={inspectedSlot.objectUrl}
-                  alt=""
+                  alt={`Slot ${inspectedSlot.index + 1} framing preview`}
                   className="w-full h-full object-cover object-center"
                 />
               </div>
@@ -384,20 +405,21 @@ export const FeedPreviewPage: React.FC = () => {
 
             <div className="space-y-1.5 text-xs text-neutral-500 dark:text-neutral-400 pt-2 border-t border-neutral-100 dark:border-neutral-800">
               <div className="flex justify-between">
-                <span>Active Container Ratio:</span>
+                <span>Ratio:</span>
                 <strong className="text-neutral-900 dark:text-neutral-100">{previewAspectRatio}</strong>
               </div>
               <div className="flex justify-between">
-                <span>Focal Alignment:</span>
-                <strong className="text-neutral-900 dark:text-neutral-100">Center (Cover)</strong>
+                <span>Alignment:</span>
+                <strong className="text-neutral-900 dark:text-neutral-100">Center</strong>
               </div>
             </div>
 
             <button
-              onClick={() => setInspectSlotIndex(null)}
-              className="mt-5 w-full py-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 text-xs font-semibold rounded-xl"
+              type="button"
+              onClick={closeInspect}
+              className="mt-5 w-full py-2 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-xs font-semibold rounded-full shadow-sm transition"
             >
-              Close Inspector
+              Close
             </button>
           </div>
         </div>
