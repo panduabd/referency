@@ -5,22 +5,22 @@ clearState: true
 - launchApp
 - assertVisible: "Log in"
 - tapOn: "Log in"
-- assertVisible: "Welcome to Referency"
+- assertVisible: "Welcome back"
 - takeScreenshot: modal-auth-welcome
 - tapOn:
     css: 'button[aria-label="Close login"]'
-- assertNotVisible: "Welcome to Referency"
+- assertNotVisible: "Welcome back"
 - tapOn:
-    css: 'a[aria-label="Saved collections"]'
+    css: 'a[aria-label="Collections"], a[aria-label="Saved collections"]'
 - assertVisible: "Log in to save your inspiration"
 - takeScreenshot: modal-auth-contextual
 - tapOn:
-    css: 'input[placeholder="you@company.com"]'
+    css: 'input[type="email"]'
 - inputText: "tester@example.com"
-- tapOn: "Send One-Time Code"
+- tapOn: "Continue"
 - assertVisible: "Enter 6-Digit Code"
 - tapOn:
-    css: 'button[aria-label="Confirm demo code"]'
+    css: 'button[aria-label="Confirm code"], button[aria-label="Confirm demo code"]'
 - assertNotVisible: "Enter 6-Digit Code"
 - assertVisible:
     css: 'button[aria-label="Your account"]'

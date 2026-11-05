@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Star, ChevronLeft, ChevronRight } from 'pixelarticons/react';
+import { RiArrowLeftSLine as ChevronLeft, RiArrowRightSLine as ChevronRight } from '@remixicon/react';
+import { PixelStar } from './PixelStar';
 
 export const REFERENCY_CATEGORIES = [
   { id: 'all', name: 'For You' },
@@ -55,19 +56,19 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({ selectedCategory, onSe
             }}
             className={`inline-flex h-10 items-center gap-2 shrink-0 whitespace-nowrap rounded-full px-4 text-xs font-semibold ${selectedCategory === category.id ? 'hover-fill-light bg-white text-black' : 'category-transparent-action text-white'}`}
           >
-            {category.id === 'all' && <Star width={18} height={18} aria-hidden="true" />}
+            {category.id === 'all' && <PixelStar size={18} aria-hidden="true" />}
             {category.name}
           </button>
         ))}
       </div>
       {edges.left && (
         <div className="absolute inset-y-0 left-0 flex items-center pr-5">
-          <button aria-label="Previous categories" onClick={() => scrollRef.current?.scrollBy({ left: -280, behavior: 'smooth' })} className="hover-fill-light relative flex h-9 w-9 items-center justify-center rounded-full bg-white text-black"><ChevronLeft width={20} height={20} aria-hidden="true" /></button>
+          <button aria-label="Previous categories" onClick={() => scrollRef.current?.scrollBy({ left: -280, behavior: 'smooth' })} className="hover-fill-light relative flex h-9 w-9 items-center justify-center rounded-full bg-white text-black"><ChevronLeft size={20} aria-hidden="true" /></button>
         </div>
       )}
       {edges.right && (
         <div className="absolute inset-y-0 right-0 flex items-center pl-5">
-          <button aria-label="More categories" onClick={() => scrollRef.current?.scrollBy({ left: 280, behavior: 'smooth' })} className="hover-fill-light relative flex h-9 w-9 items-center justify-center rounded-full bg-white text-black"><ChevronRight width={20} height={20} aria-hidden="true" /></button>
+          <button aria-label="More categories" onClick={() => scrollRef.current?.scrollBy({ left: 280, behavior: 'smooth' })} className="hover-fill-light relative flex h-9 w-9 items-center justify-center rounded-full bg-white text-black"><ChevronRight size={20} aria-hidden="true" /></button>
         </div>
       )}
     </nav>

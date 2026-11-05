@@ -1,14 +1,24 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
 import whiteLogo from '../../image/LOGO_3_FULL_WHITE.png';
 
 interface DiscoverFooterProps {
-  onBrowse: (sort: 'popular' | 'latest') => void;
+  onBrowse?: (sort: 'popular' | 'latest') => void;
 }
 
 export const DiscoverFooter = ({ onBrowse }: DiscoverFooterProps) => {
+  const navigate = useNavigate();
   const addToast = useAppStore((state) => state.addToast);
   const linkClass = 'rounded-[8px] px-2 py-1.5 text-left text-xs text-white/90 transition-colors duration-200 hover:bg-white/[0.02] sm:text-sm';
+
+  const handleBrowse = (sort: 'popular' | 'latest') => {
+    if (onBrowse) {
+      onBrowse(sort);
+    } else {
+      navigate(`/?sort=${sort}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
     <footer aria-label="Referency footer" className="discover-footer text-white">
@@ -20,9 +30,9 @@ export const DiscoverFooter = ({ onBrowse }: DiscoverFooterProps) => {
           <nav aria-label="Footer navigation" className="grid w-full grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-x-8 md:max-w-[660px] lg:gap-x-12">
             <div className="flex flex-col items-start gap-1">
               <h2 className="mb-3 px-2 text-sm">Explore</h2>
-              <button onClick={() => onBrowse('popular')} className={linkClass}>For You</button>
-              <button onClick={() => onBrowse('popular')} className={linkClass}>Popular</button>
-              <button onClick={() => onBrowse('latest')} className={linkClass}>Latest</button>
+              <button onClick={() => handleBrowse('popular')} className={linkClass}>For You</button>
+              <button onClick={() => handleBrowse('popular')} className={linkClass}>Popular</button>
+              <button onClick={() => handleBrowse('latest')} className={linkClass}>Latest</button>
               <Link to="/tools" className={linkClass}>Tools</Link>
             </div>
             {[
@@ -49,3 +59,5 @@ export const DiscoverFooter = ({ onBrowse }: DiscoverFooterProps) => {
     </footer>
   );
 };
+
+export const Footer = DiscoverFooter;

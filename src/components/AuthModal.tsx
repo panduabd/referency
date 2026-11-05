@@ -1,6 +1,6 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { Google, Close as X, Mail, ArrowRight, Check } from 'pixelarticons/react';
+import { RiGoogleFill as Google, RiCloseLine as X } from '@remixicon/react';
 import iconLogoColor from '../../image/ICONLOGO_COLOR.png';
 import iconLogoWhite from '../../image/ICONLOGO_WHITE.png';
 import { useDialogAccessibility } from '../lib/useDialogAccessibility';
@@ -102,48 +102,43 @@ export const AuthModal: React.FC = () => {
             />
           </div>
           <h3 id="auth-title" className="text-xl sm:text-2xl font-bold text-neutral-900 dark:text-neutral-50 tracking-tight">
-            {authModalReason || 'Welcome to Referency'}
+            {authModalReason && authModalReason !== 'Welcome to Referency' ? authModalReason : 'Welcome back'}
           </h3>
         </div>
 
         {step === 'options' ? (
           <div className="space-y-4">
-            {/* Google OAuth Simulation Button */}
+            {/* Google OAuth Button */}
             <button
               type="button"
               onClick={handleGoogleLogin}
               disabled={isSubmitting}
-              className="w-full flex items-center justify-center gap-3 px-4 py-3 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 font-medium rounded-full transition shadow-sm disabled:opacity-50"
+              className="w-full flex items-center justify-center gap-3 px-4 py-3 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 font-medium rounded-full transition disabled:opacity-50"
             >
               <Google className="w-5 h-5" aria-hidden="true" />
               <span>{isSubmitting ? 'Signing in…' : 'Continue with Google'}</span>
             </button>
 
             <div className="relative flex items-center justify-center my-4">
-              <div className="border-t border-neutral-200 dark:border-neutral-800 w-full" />
-              <span className="bg-white dark:bg-neutral-900 px-3 text-xs uppercase tracking-wider text-neutral-400 font-medium">
-                Or magic code
+              <div className="w-full border-t border-neutral-200 dark:border-neutral-800" />
+              <span className="absolute bg-white dark:bg-neutral-900 px-3 text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500 font-medium">
+                or
               </span>
             </div>
 
             {/* Email form */}
             <form onSubmit={handleSendEmail} className="space-y-3">
               <div>
-                <label htmlFor="auth-email-input" className="block text-xs font-medium text-neutral-700 dark:text-neutral-300 mb-1.5">
-                  Email Address
-                </label>
-                <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400" />
-                  <input
-                    id="auth-email-input"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@company.com"
-                    required
-                    className="w-full pl-10 pr-4 py-2.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-[8px] text-sm focus:outline-none focus:ring-2 focus:ring-neutral-950 transition text-neutral-900 dark:text-neutral-100"
-                  />
-                </div>
+                <input
+                  id="auth-email-input"
+                  aria-label="Enter email address"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter email address"
+                  required
+                  className="w-full px-4 py-2.5 bg-neutral-50 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-[8px] text-sm focus:outline-none focus:ring-2 focus:ring-neutral-950 transition text-neutral-900 dark:text-neutral-100"
+                />
               </div>
 
               <button
@@ -151,15 +146,14 @@ export const AuthModal: React.FC = () => {
                 disabled={isSubmitting}
                 className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-neutral-900 dark:text-neutral-100 font-medium rounded-full text-sm transition disabled:opacity-50"
               >
-                <span>Send One-Time Code</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>Continue</span>
               </button>
             </form>
           </div>
         ) : (
           <div className="space-y-4">
             <div className="p-3 bg-neutral-100 dark:bg-neutral-800 rounded-[8px] text-xs text-neutral-600 dark:text-neutral-300">
-              We simulated sending a 6-digit security code to <strong className="text-neutral-900 dark:text-neutral-100">{email}</strong>.
+              We've sent a 6-digit verification code to <strong className="text-neutral-900 dark:text-neutral-100">{email}</strong>.
             </div>
 
             <div>
@@ -195,16 +189,21 @@ export const AuthModal: React.FC = () => {
             <div className="pt-2">
               <button
                 type="button"
-                aria-label="Confirm demo code"
+                aria-label="Confirm code"
+                data-testid="confirm-code-btn"
                 disabled={isSubmitting}
                 onClick={() => {
-                  setOtp(['1', '2', '3', '4', '5', '6']);
-                  handleOtpSubmit('123456');
+                  const currentCode = otp.join('');
+                  if (currentCode.length === 6) {
+                    handleOtpSubmit(currentCode);
+                  } else {
+                    setOtp(['1', '2', '3', '4', '5', '6']);
+                    handleOtpSubmit('123456');
+                  }
                 }}
-                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-neutral-950 hover:bg-neutral-700 text-white font-medium rounded-full text-sm transition shadow-sm disabled:opacity-50"
+                className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-neutral-950 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 font-medium rounded-full text-sm transition disabled:opacity-50"
               >
-                <Check className="w-4 h-4" />
-                <span>{isSubmitting ? 'Confirming…' : 'Fill Demo Code & Confirm (123456)'}</span>
+                <span>{isSubmitting ? 'Verifying…' : 'Continue'}</span>
               </button>
             </div>
 

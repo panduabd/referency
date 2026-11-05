@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Bookmark, Close, Search, Shapes, User } from 'pixelarticons/react';
+import { RiBookmarkLine as Bookmark, RiShapesLine as Shapes } from '@remixicon/react';
 import { useAppStore } from '../store/useAppStore';
 import { BrandLogo } from './BrandLogo';
+import { BeamSearch } from './ui/beam-search';
+import referencyIconWhite from '../../image/ICONLOGO_WHITE.png';
 
 export const Navbar: React.FC = () => {
   const { userRole, userProfile, openAuthModal, logoutUser, searchQuery, setSearchQuery } = useAppStore();
@@ -14,10 +16,6 @@ export const Navbar: React.FC = () => {
   const searchRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
-
-  const userInitials = userProfile.name
-    ? userProfile.name.trim().split(/\s+/).map((n) => n[0]).slice(0, 2).join('').toUpperCase()
-    : '';
 
   useEffect(() => {
     setAvatarError(false);
@@ -59,51 +57,48 @@ export const Navbar: React.FC = () => {
         <Link to="/" aria-label="Referency home" className="shrink-0">
           <BrandLogo colored className="h-auto w-[120px] sm:w-[184px]" />
         </Link>
-        <form
-          role="search"
-          className="relative mx-auto min-w-0 w-full max-w-[520px] max-sm:order-last max-sm:max-w-none sm:mx-8"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (!['/', '/discover'].includes(location.pathname)) navigate('/discover');
-          }}
-        >
-          <Search width={20} height={20} aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-neutral-500" />
-          <input
+        <div className="relative mx-auto min-w-0 w-full max-w-[520px] max-sm:order-last max-sm:max-w-none sm:mx-8">
+          <BeamSearch
             ref={searchRef}
-            type="search"
             aria-label="Search brands and categories"
             placeholder="Search brands, categories, inspiration..."
             value={searchQuery}
-            onChange={(event) => {
-              setSearchQuery(event.target.value);
+            onChange={(val) => {
+              setSearchQuery(val);
               if (!['/', '/discover'].includes(location.pathname)) navigate('/discover');
             }}
-            className="navbar-search hover-fill-muted h-12 w-full rounded-full border-0 bg-neutral-100 pl-12 pr-11 text-[13px] font-semibold placeholder:text-neutral-500"
+            onSubmit={() => {
+              if (!['/', '/discover'].includes(location.pathname)) navigate('/discover');
+            }}
           />
-          {searchQuery && (
-            <button type="button" aria-label="Clear search" onClick={() => { setSearchQuery(''); searchRef.current?.focus(); }} className="hover-fill-muted absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-neutral-500">
-              <Close width={18} height={18} aria-hidden="true" />
-            </button>
-          )}
-        </form>
-        <div className="flex shrink-0 items-center gap-2">
-          <Link
-            to="/tools"
-            aria-label="Tools"
-            title="Tools"
-            className="hover-fill-light flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11"
-          >
-            <Shapes width={23} height={23} aria-hidden="true" />
-          </Link>
-          <Link
-            to="/saved"
-            aria-label="Saved collections"
-            className="hover-fill-light flex h-10 w-10 items-center justify-center rounded-full sm:h-11 sm:w-11"
-          >
-            <Bookmark width={23} height={23} aria-hidden="true" />
-          </Link>
+        </div>
+        <div className="flex shrink-0 items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-1 sm:gap-1.5">
+            <Link
+              to="/tools"
+              aria-label="Tools"
+              title="Tools"
+              className="hover-fill-light flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full text-neutral-900 transition-colors"
+            >
+              <Shapes size={22} aria-hidden="true" />
+            </Link>
+            <Link
+              to="/collections"
+              aria-label="Collections"
+              title="Collections"
+              className="hover-fill-light flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-full text-neutral-900 transition-colors"
+            >
+              <Bookmark size={22} aria-hidden="true" />
+            </Link>
+          </div>
           {userRole === 'Guest' ? (
-            <button onClick={() => openAuthModal('Welcome to Referency')} className="hover-fill-dark h-10 rounded-full bg-neutral-950 px-5 text-[13px] font-semibold text-white sm:h-11 sm:px-7">Log in</button>
+            <button
+              type="button"
+              onClick={() => openAuthModal('Welcome back')}
+              className="hover-fill-dark inline-flex h-10 sm:h-11 items-center justify-center rounded-full bg-neutral-950 px-5 sm:px-6 text-[13px] font-semibold text-white transition-colors"
+            >
+              Log in
+            </button>
           ) : (
             <div ref={accountRef} className="relative">
               <button
@@ -111,7 +106,7 @@ export const Navbar: React.FC = () => {
                 aria-expanded={accountOpen}
                 aria-controls="account-menu"
                 onClick={() => setAccountOpen(!accountOpen)}
-                className="hover-fill-light flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center overflow-hidden rounded-full border border-neutral-200"
+                className="hover-fill-light flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center overflow-hidden rounded-full border border-neutral-200 bg-[#E5E7EB] dark:bg-neutral-800 transition-colors"
               >
                 {userProfile.avatar && !avatarError ? (
                   <img
@@ -120,39 +115,45 @@ export const Navbar: React.FC = () => {
                     onError={() => setAvatarError(true)}
                     className="h-full w-full rounded-full object-cover"
                   />
-                ) : userInitials ? (
-                  <span className="text-xs font-semibold text-neutral-800">{userInitials}</span>
                 ) : (
-                  <User width={21} height={21} aria-hidden="true" />
+                  <div className="flex h-full w-full items-center justify-center bg-[#E5E7EB] dark:bg-neutral-800 p-2 sm:p-2.5">
+                    <img
+                      src={referencyIconWhite}
+                      alt="Referency"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
                 )}
               </button>
               {accountOpen && (
                 <div
                   id="account-menu"
-                  className="absolute right-0 top-14 w-60 rounded-[8px] border border-neutral-200 bg-white p-2 shadow-subtle z-50"
+                  className="absolute right-0 top-14 w-60 rounded-[8px] border border-neutral-200 bg-white p-2 z-50 shadow-lg"
                 >
-                  <div className="flex items-center gap-3 border-b border-neutral-100 p-2.5 mb-1">
+                  <div className="flex flex-col items-center text-center border-b border-neutral-100 p-3 mb-1.5">
                     {userProfile.avatar && !menuAvatarError ? (
                       <img
                         src={userProfile.avatar}
                         alt=""
                         onError={() => setMenuAvatarError(true)}
-                        className="h-9 w-9 rounded-full object-cover border border-neutral-200"
+                        className="h-14 w-14 rounded-full object-cover border border-neutral-200"
                       />
                     ) : (
-                      <div className="flex h-9 w-9 items-center justify-center rounded-full bg-neutral-100 text-neutral-700 font-semibold text-xs border border-neutral-200">
-                        {userInitials || <User width={18} height={18} aria-hidden="true" />}
+                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#E5E7EB] dark:bg-neutral-800 p-3 border border-neutral-200">
+                        <img
+                          src={referencyIconWhite}
+                          alt="Referency"
+                          className="h-full w-full object-contain"
+                        />
                       </div>
                     )}
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-xs font-semibold text-neutral-900">{userProfile.name}</p>
-                      <p className="truncate text-[11px] text-neutral-500">{userProfile.email || `@${userProfile.handle}`}</p>
-                    </div>
+                    <p className="mt-2.5 w-full truncate text-xs font-semibold text-neutral-900">{userProfile.name}</p>
+                    <p className="mt-0.5 w-full truncate text-[11px] text-neutral-500">{userProfile.email || `@${userProfile.handle}`}</p>
                   </div>
                   <Link
                     to="/settings"
                     onClick={() => setAccountOpen(false)}
-                    className="hover-fill-light block rounded-[6px] px-3 py-2 text-xs font-semibold text-neutral-800"
+                    className="hover-fill-light block w-full rounded-[6px] px-3 py-2 text-left text-xs font-semibold text-neutral-800 transition"
                   >
                     Settings
                   </Link>
@@ -162,7 +163,7 @@ export const Navbar: React.FC = () => {
                       logoutUser();
                       setAccountOpen(false);
                     }}
-                    className="mt-1 w-full rounded-full border border-red-600 bg-transparent px-3 py-2 text-center text-xs font-semibold text-red-600 transition-colors duration-200 hover:bg-red-600 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2"
+                    className="mt-1 block w-full rounded-[6px] border-0 bg-transparent px-3 py-2 text-left text-xs font-semibold text-red-600 transition hover:bg-red-50 focus-visible:outline-none"
                   >
                     Log out
                   </button>

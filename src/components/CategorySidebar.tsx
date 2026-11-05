@@ -1,16 +1,26 @@
 import React from 'react';
-import { Star, Leaf as Flower2, Wallet, Cake, Cpu, Shirt, Home, BookOpen as GraduationCap, Gamepad as Gamepad2 } from 'pixelarticons/react';
+import { 
+  RiLeafLine as Flower2, 
+  RiWalletLine as Wallet, 
+  RiCakeLine as Cake, 
+  RiCpuLine as Cpu, 
+  RiShirtLine as Shirt, 
+  RiHomeLine as Home, 
+  RiGraduationCapLine as GraduationCap, 
+  RiGamepadLine as Gamepad2 
+} from '@remixicon/react';
+import { PixelStar } from './PixelStar';
 import { ReferenceCategory } from '../types';
 
 export interface CategoryItem {
   id: ReferenceCategory | 'all';
   name: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ElementType<{ className?: string; size?: string | number }>;
   isNew?: boolean;
 }
 
 export const CATEGORIES: CategoryItem[] = [
-  { id: 'all', name: 'For You', icon: Star },
+  { id: 'all', name: 'For You', icon: PixelStar },
   { id: 'Skincare & Beauty', name: 'Skincare & Beauty', icon: Flower2, isNew: true },
   { id: 'Finance', name: 'Finance', icon: Wallet },
   { id: 'F&B', name: 'F&B', icon: Cake },
@@ -42,7 +52,7 @@ export const CategorySidebar: React.FC<CategorySidebarProps> = ({
             onClick={() => onSelectCategory(cat.id)}
             className={`w-full group flex items-center gap-3.5 px-3.5 py-2.5 rounded-xl text-sm transition-all duration-150 text-left ${
               isSelected
-                ? 'bg-[#EEF5FF] dark:bg-blue-950/40 text-[#2563EB] dark:text-[#60A5FA] font-semibold shadow-sm'
+                ? 'bg-[#EEF5FF] dark:bg-blue-950/40 text-[#2563EB] dark:text-[#60A5FA] font-semibold'
                 : 'text-slate-700 dark:text-neutral-300 hover:text-slate-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800/60 font-medium'
             }`}
           >

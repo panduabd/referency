@@ -1,18 +1,15 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useAppStore } from '../store/useAppStore';
 import { Collection } from '../types';
 import { ReferenceCard } from '../components/ReferenceCard';
+import { GlassFolder, ArtPreset, FolderFile } from '../components/ui/glass-folder-cards';
 import { 
-  Plus, 
-  Folder, 
-  Lock, 
-  Earth as Globe, 
-  Trash as Trash2, 
-  Pencil as Edit3, 
-  ArrowRight,
-  Close as X
-} from 'pixelarticons/react';
+  RiAddLine as Plus, 
+  RiDeleteBinLine as Trash2, 
+  RiArrowRightLine as ArrowRight, 
+  RiCloseLine as X
+} from '@remixicon/react';
 import iconColor from '../../image/ICONLOGO_COLOR.png';
 import iconWhite from '../../image/ICONLOGO_WHITE.png';
 
@@ -137,6 +134,7 @@ function useCollectionDialogFocus({
 }
 
 export const CollectionsPage: React.FC = () => {
+  const navigate = useNavigate();
   const { 
     userRole, 
     collections, 
@@ -227,16 +225,16 @@ export const CollectionsPage: React.FC = () => {
   
   // For guests, hide mock user collections and saved references
   const visibleCollections = isGuest ? [] : collections;
-  const customCollections = visibleCollections.filter((c) => !c.isDefault);
-  const defaultCollection = visibleCollections.find((c) => c.isDefault);
-  const defaultCount = defaultCollection ? defaultCollection.referenceIds.length : 0;
+  const folderCollections = visibleCollections.filter((c) => c.id !== 'col-default-references');
+  const customCollections = folderCollections.filter((c) => !c.isDefault);
+  const totalDefaultItems = folderCollections.filter((c) => c.isDefault).reduce((sum, c) => sum + c.referenceIds.length, 0);
   
   // All saved reference items across visible collections
   const allSavedRefIds = Array.from(new Set(visibleCollections.flatMap((c) => c.referenceIds)));
   const allSavedReferences = isGuest ? [] : references.filter((r) => allSavedRefIds.includes(r.id));
 
   // Determine if completely empty (guests or user with no custom collections and empty default collection)
-  const isCompletelyEmpty = isGuest || (customCollections.length === 0 && defaultCount === 0);
+  const isCompletelyEmpty = isGuest || (customCollections.length === 0 && totalDefaultItems === 0);
 
   const handleOpenCreate = (e?: React.MouseEvent) => {
     lastFocusedElementRef.current = (e?.currentTarget as HTMLElement) || (document.activeElement as HTMLElement | null);
@@ -251,10 +249,10 @@ export const CollectionsPage: React.FC = () => {
     setIsCreateModalOpen(true);
   };
 
-  const handleOpenEdit = (col: Collection, e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    lastFocusedElementRef.current = e.currentTarget as HTMLElement;
+  const handleOpenEdit = (col: Collection, e?: React.MouseEvent) => {
+    e?.preventDefault?.();
+    e?.stopPropagation?.();
+    lastFocusedElementRef.current = (e?.currentTarget as HTMLElement) || null;
     setEditingCollection(col);
     setTitle(col.title);
     setDescription(col.description || '');
@@ -262,11 +260,11 @@ export const CollectionsPage: React.FC = () => {
     setFormError('');
   };
 
-  const handleOpenDelete = (col: Collection, e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
+  const handleOpenDelete = (col: Collection, e?: React.MouseEvent) => {
+    e?.preventDefault?.();
+    e?.stopPropagation?.();
     if (col.isDefault) return;
-    lastFocusedElementRef.current = e.currentTarget as HTMLElement;
+    lastFocusedElementRef.current = (e?.currentTarget as HTMLElement) || null;
     setCollectionToDelete(col);
   };
 
@@ -302,56 +300,63 @@ export const CollectionsPage: React.FC = () => {
     <div className="min-h-screen bg-white dark:bg-[#0B0C0E] pb-24 text-neutral-900 dark:text-neutral-50">
       <main className="site-container pt-8 sm:pt-10">
         
-        {/* Header Section */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6">
-          <div>
-            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50">
-              Saved
-            </h1>
-          </div>
+        {/* Header Section (Hidden before login / for guests) */}
+        {!isGuest && (
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6">
+            <div>
+              <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50">
+                Collections
+              </h1>
+            </div>
 
-          <button
-            ref={headerCreateBtnRef}
-            type="button"
-            data-testid="header-create-collection-btn"
-            onClick={handleOpenCreate}
-            className="hover-fill-light inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-5 py-2 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100 shadow-sm transition"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Create collection</span>
-          </button>
-        </div>
+            <button
+              ref={headerCreateBtnRef}
+              type="button"
+              data-testid="header-create-collection-btn"
+              onClick={handleOpenCreate}
+              className="hover-fill-light inline-flex items-center gap-1.5 self-start sm:self-auto rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-5 py-2 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100 transition"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Create collection</span>
+            </button>
+          </div>
+        )}
 
         {/* Empty State for Guests or Empty Libraries */}
         {isCompletelyEmpty ? (
-          <div data-testid="saved-empty-state" className="flex flex-col items-center justify-center text-center py-20 sm:py-28 px-4">
-            <div className="relative mb-6 flex items-center justify-center">
-              <div className="relative flex items-center justify-center">
+          <div
+            data-testid="saved-empty-state"
+            className={`flex flex-col items-center justify-center text-center px-4 ${
+              isGuest ? 'min-h-[calc(100vh-180px)] py-12' : 'py-20 sm:py-28'
+            }`}
+          >
+            <div className="relative mb-10 flex items-center justify-center">
+              <div className="relative flex items-center justify-center h-28 w-48">
                 {/* Visual inspiration stacked cards matching reference composition */}
-                <div className="w-14 h-20 sm:w-16 sm:h-24 bg-neutral-100 dark:bg-neutral-800/80 rounded-[8px] -rotate-12 absolute -left-4 shadow-sm" />
-                <div className="w-14 h-20 sm:w-16 sm:h-24 bg-neutral-100 dark:bg-neutral-800/80 rounded-[8px] rotate-12 absolute -right-4 shadow-sm" />
-                <div className="relative z-10 w-16 h-22 sm:w-20 sm:h-26 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-[8px] flex items-center justify-center shadow-md p-3">
-                  <img src={iconColor} alt="Referency" className="w-8 h-8 dark:hidden object-contain" />
-                  <img src={iconWhite} alt="Referency" className="w-8 h-8 hidden dark:block object-contain" />
+                <div className="w-14 h-20 sm:w-16 sm:h-24 bg-neutral-100 dark:bg-neutral-800/80 border border-neutral-200 dark:border-neutral-700 rounded-[8px] -rotate-12 absolute -translate-x-7 sm:-translate-x-8" />
+                <div className="w-14 h-20 sm:w-16 sm:h-24 bg-neutral-100 dark:bg-neutral-800/80 border border-neutral-200 dark:border-neutral-700 rounded-[8px] rotate-12 absolute translate-x-7 sm:translate-x-8" />
+                <div className="relative z-10 w-16 h-24 sm:w-20 sm:h-28 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-[10px] shadow-sm flex items-center justify-center p-3">
+                  <img src={iconColor} alt="Referency" className="w-8 h-8 sm:w-9 sm:h-9 dark:hidden object-contain" />
+                  <img src={iconWhite} alt="Referency" className="w-8 h-8 sm:w-9 sm:h-9 hidden dark:block object-contain" />
                 </div>
               </div>
             </div>
 
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-950 dark:text-neutral-50">
               Gather your inspiration
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 mt-2 max-w-md">
+            <p className="text-sm sm:text-base text-neutral-500 dark:text-neutral-400 mt-4 max-w-md leading-relaxed">
               Start saving anything you find interesting and neatly organize it into collections.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-3">
               {isGuest ? (
                 <>
                   <button
                     type="button"
                     data-testid="guest-login-btn"
                     onClick={() => openAuthModal('Log in to save your inspiration')}
-                    className="hover-fill-dark rounded-full bg-neutral-950 px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition"
+                    className="hover-fill-dark rounded-full bg-neutral-950 px-6 py-2.5 text-xs sm:text-sm font-semibold text-white transition"
                   >
                     Log in
                   </button>
@@ -360,7 +365,7 @@ export const CollectionsPage: React.FC = () => {
                     type="button"
                     data-testid="guest-create-collection-btn"
                     onClick={() => openAuthModal('Sign in required to create collections')}
-                    className="hover-fill-light rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-5 py-2.5 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100 shadow-sm transition"
+                    className="hover-fill-light rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-5 py-2.5 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100 transition"
                   >
                     Create collection
                   </button>
@@ -372,14 +377,14 @@ export const CollectionsPage: React.FC = () => {
                     type="button"
                     data-testid="empty-create-collection-btn"
                     onClick={handleOpenCreate}
-                    className="hover-fill-dark inline-flex items-center gap-2 rounded-full bg-neutral-950 px-6 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition"
+                    className="hover-fill-dark inline-flex items-center gap-2 rounded-full bg-neutral-950 px-6 py-2.5 text-xs sm:text-sm font-semibold text-white transition"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Create collection</span>
                   </button>
                   <Link
                     to="/discover"
-                    className="hover-fill-light inline-flex items-center gap-2 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-5 py-2.5 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100 shadow-sm transition"
+                    className="hover-fill-light inline-flex items-center gap-2 rounded-full border border-neutral-300 dark:border-neutral-700 bg-white dark:bg-neutral-900 px-5 py-2.5 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100 transition"
                   >
                     <span>Explore Discover</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -404,7 +409,7 @@ export const CollectionsPage: React.FC = () => {
               >
                 <span>Collections</span>
                 <span className={`ml-1.5 text-xs ${activeTab === 'collections' ? 'text-neutral-300 dark:text-neutral-600' : 'text-neutral-400'}`}>
-                  {visibleCollections.length}
+                  {folderCollections.length}
                 </span>
               </button>
 
@@ -425,131 +430,63 @@ export const CollectionsPage: React.FC = () => {
               </button>
             </div>
 
-            {/* Tab: Collections Grid */}
+            {/* Tab: Collections Grid (Interactive Glass Folder Cards - 4 Columns on Desktop) */}
             {activeTab === 'collections' && (
-              <div data-testid="collections-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                {visibleCollections.map((col) => {
+              <div data-testid="collections-grid" className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 pt-2">
+                {folderCollections.map((col, index) => {
                   const memberRefs = references.filter((r) => col.referenceIds.includes(r.id));
-                  const thumbs = memberRefs.slice(0, 3).map((r) => r.coverImage);
+                  const ART_CYCLE: ArtPreset[] = ['aurora', 'dusk', 'ember', 'verdant', 'glacier'];
+                  const artPreset = ART_CYCLE[index % ART_CYCLE.length];
+
+                  const folderFiles: FolderFile[] = memberRefs.length > 0
+                    ? memberRefs.slice(0, 4).map((r) => ({
+                        name: r.brand.name || r.title.slice(0, 20),
+                        meta: r.category || 'Reference',
+                        image: r.coverImage,
+                        href: `/references/${r.id}`
+                      }))
+                    : [
+                        { name: 'Empty Collection', meta: '0 references' }
+                      ];
+
+                  const folderMenu = [
+                    {
+                      label: 'Open Board',
+                      onSelect: () => navigate(`/collections/${col.id}`)
+                    },
+                    ...(!col.isDefault ? [
+                      {
+                        label: 'Edit Collection',
+                        onSelect: () => handleOpenEdit(col)
+                      },
+                      {
+                        label: 'Delete Collection',
+                        danger: true,
+                        onSelect: () => handleOpenDelete(col)
+                      }
+                    ] : [])
+                  ];
 
                   return (
                     <div
                       key={col.id}
                       data-testid={`collection-card-${col.id}`}
-                      className="group relative flex flex-col bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-[8px] overflow-hidden shadow-sm hover:shadow-md transition-all duration-200"
+                      className="w-full flex justify-center"
                     >
-                      {/* Clickable Card Link (excluding action buttons) */}
-                      <Link
-                        to={`/collections/${col.id}`}
-                        aria-label={`Open ${col.title}`}
-                        data-testid={`open-collection-${col.id}`}
-                        className="flex flex-col flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-950"
-                      >
-                        {/* Visual Thumbnail Collage (8px corners) */}
-                        <div className="relative h-44 w-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
-                          {thumbs.length > 0 ? (
-                            <div className="grid grid-cols-3 w-full h-full gap-1 p-1">
-                              <div className="col-span-2 h-full rounded-[4px] overflow-hidden">
-                                <img
-                                  src={thumbs[0]}
-                                  alt=""
-                                  className="w-full h-full object-cover transition duration-300 group-hover:scale-105"
-                                />
-                              </div>
-                              <div className="col-span-1 flex flex-col gap-1 h-full">
-                                {thumbs[1] ? (
-                                  <div className="w-full h-1/2 rounded-[4px] overflow-hidden">
-                                    <img
-                                      src={thumbs[1]}
-                                      alt=""
-                                      className="w-full h-full object-cover transition duration-300 group-hover:scale-105"
-                                    />
-                                  </div>
-                                ) : (
-                                  <div className="w-full h-1/2 rounded-[4px] bg-neutral-200 dark:bg-neutral-700" />
-                                )}
-                                {thumbs[2] ? (
-                                  <div className="w-full h-1/2 rounded-[4px] overflow-hidden">
-                                    <img
-                                      src={thumbs[2]}
-                                      alt=""
-                                      className="w-full h-full object-cover transition duration-300 group-hover:scale-105"
-                                    />
-                                  </div>
-                                ) : (
-                                  <div className="w-full h-1/2 rounded-[4px] bg-neutral-200 dark:bg-neutral-700" />
-                                )}
-                              </div>
-                            </div>
-                          ) : (
-                            <div className="flex flex-col items-center justify-center h-full text-neutral-400">
-                              <Folder className="w-8 h-8 mb-1.5 opacity-40" />
-                              <span className="text-xs">No references saved yet</span>
-                            </div>
-                          )}
-
-                          {/* Privacy / Default Badge */}
-                          <div className="absolute top-2.5 left-2.5 flex items-center">
-                            {col.isDefault ? (
-                              <span className="flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-semibold bg-neutral-950/80 backdrop-blur-md text-white rounded-full">
-                                <Lock className="w-3 h-3 text-amber-400" />
-                                <span>Default</span>
-                              </span>
-                            ) : (
-                              <span className="flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-medium bg-neutral-950/80 backdrop-blur-md text-white rounded-full">
-                                {col.isPrivate ? <Lock className="w-3 h-3" /> : <Globe className="w-3 h-3" />}
-                                <span>{col.isPrivate ? 'Private' : 'Public'}</span>
-                              </span>
-                            )}
-                          </div>
-                        </div>
-
-                        {/* Collection Meta */}
-                        <div className="p-4 flex flex-col justify-between flex-1">
-                          <div>
-                            <h3 className="text-sm sm:text-base font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-neutral-600 dark:group-hover:text-neutral-300 transition truncate">
-                              {col.title}
-                            </h3>
-                            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 line-clamp-1">
-                              {col.description || 'Visual inspiration collection.'}
-                            </p>
-                          </div>
-
-                          <div className="mt-3 pt-3 border-t border-neutral-100 dark:border-neutral-800 flex items-center justify-between text-xs text-neutral-500">
-                            <span className="font-medium text-neutral-700 dark:text-neutral-300">
-                              {col.referenceIds.length} {col.referenceIds.length === 1 ? 'item' : 'items'}
-                            </span>
-                            <span className="flex items-center gap-1 text-neutral-600 dark:text-neutral-400 group-hover:text-neutral-950 dark:group-hover:text-neutral-100 transition-colors">
-                              <span>Open</span>
-                              <ArrowRight className="w-3.5 h-3.5" />
-                            </span>
-                          </div>
-                        </div>
-                      </Link>
-
-                      {/* Sibling Action Buttons (Not nested in Link) */}
-                      {!col.isDefault && (
-                        <div className="absolute top-2.5 right-2.5 flex items-center gap-1 opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition z-10">
-                          <button
-                            type="button"
-                            onClick={(e) => handleOpenEdit(col, e)}
-                            aria-label={`Edit ${col.title}`}
-                            title="Edit collection"
-                            className="hover-fill-light p-1.5 rounded-full bg-white/95 dark:bg-neutral-800/95 text-neutral-700 dark:text-neutral-200 shadow-sm backdrop-blur-sm"
-                          >
-                            <Edit3 className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={(e) => handleOpenDelete(col, e)}
-                            aria-label={`Delete ${col.title}`}
-                            title="Delete collection"
-                            className="hover-fill-light p-1.5 rounded-full bg-white/95 dark:bg-neutral-800/95 text-rose-600 hover:text-rose-700 shadow-sm backdrop-blur-sm"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
-                      )}
+                      <GlassFolder
+                        label={col.title}
+                        meta={`${col.referenceIds.length} ${col.referenceIds.length === 1 ? 'reference' : 'references'}`}
+                        art={artPreset}
+                        seed={index * 13 + 5}
+                        files={folderFiles}
+                        action="more"
+                        menu={folderMenu}
+                        appearDelay={index * 60}
+                        onCardClick={() => navigate(`/collections/${col.id}`)}
+                        onFileSelect={(file) => {
+                          if (file.href) navigate(file.href);
+                        }}
+                      />
                     </div>
                   );
                 })}
@@ -610,20 +547,14 @@ export const CollectionsPage: React.FC = () => {
             </button>
 
             {/* Referency Icon Branding */}
-            <div className="flex items-center gap-2 mb-2">
-              <img src={iconColor} alt="" className="w-4 h-4 dark:hidden object-contain" aria-hidden="true" />
-              <img src={iconWhite} alt="" className="w-4 h-4 hidden dark:block object-contain" aria-hidden="true" />
-              <span className="text-[11px] font-semibold tracking-wider uppercase text-neutral-500">
-                Referency Collection
-              </span>
+            <div className="flex items-center gap-2 mb-3">
+              <img src={iconColor} alt="" className="w-5 h-5 dark:hidden object-contain" aria-hidden="true" />
+              <img src={iconWhite} alt="" className="w-5 h-5 hidden dark:block object-contain" aria-hidden="true" />
             </div>
 
-            <h3 id="collection-dialog-title" className="text-lg font-bold text-neutral-950 dark:text-neutral-50">
+            <h3 id="collection-dialog-title" className="text-lg font-bold text-neutral-950 dark:text-neutral-50 mb-4">
               {editingCollection ? 'Edit collection' : 'Create collection'}
             </h3>
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5 mb-4">
-              Organize visual references and moodboards.
-            </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
@@ -665,27 +596,6 @@ export const CollectionsPage: React.FC = () => {
                   placeholder="What is this collection about?"
                   rows={2}
                   className="w-full px-3.5 py-2 bg-neutral-50 dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded-[8px] text-sm focus:outline-none focus:ring-2 focus:ring-neutral-950 dark:focus:ring-white text-neutral-900 dark:text-neutral-100"
-                />
-              </div>
-
-              <div className="flex items-center justify-between p-3 rounded-[8px] bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700">
-                <label htmlFor="collection-private-toggle" className="cursor-pointer select-none pr-3 flex-1">
-                  <p id="private-collection-label" className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">
-                    Private collection
-                  </p>
-                  <p className="text-[11px] text-neutral-500">
-                    Only you can view this collection.
-                  </p>
-                </label>
-                <input
-                  id="collection-private-toggle"
-                  type="checkbox"
-                  data-testid="collection-private-toggle"
-                  aria-label="Private collection"
-                  aria-labelledby="private-collection-label"
-                  checked={isPrivate}
-                  onChange={(e) => setIsPrivate(e.target.checked)}
-                  className="w-4 h-4 rounded text-neutral-950 focus:ring-neutral-950 cursor-pointer"
                 />
               </div>
 
@@ -755,7 +665,7 @@ export const CollectionsPage: React.FC = () => {
                 type="button"
                 data-testid="confirm-delete-btn"
                 onClick={handleConfirmDelete}
-                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-full shadow-sm transition"
+                className="px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold rounded-full transition"
               >
                 Delete collection
               </button>

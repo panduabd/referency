@@ -36,7 +36,7 @@ clearState: true
 - inputText: "Torriden"
 - assertVisible: "Torriden"
 - tapOn:
-    css: 'a[aria-label="Saved collections"]'
+    css: 'a[aria-label="Collections"], a[aria-label="Saved collections"]'
 - assertVisible: "Log in to save your inspiration"
 - takeScreenshot: discover-login
 - tapOn:

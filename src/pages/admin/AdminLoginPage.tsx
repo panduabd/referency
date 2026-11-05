@@ -1,94 +1,108 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
 import { useAppStore } from '../../store/useAppStore';
-import { Shield, Shield as ShieldAlert, ArrowRight, ArrowLeft } from 'pixelarticons/react';
+import { Card, CardHeader, CardContent } from '../../components/ui/card';
+import { Button } from '../../components/ui/button';
+import { Input } from '../../components/ui/input';
+import { Badge } from '../../components/ui/badge';
+import { BrandLogo } from '../../components/BrandLogo';
+import { 
+  RiArrowLeftLine, 
+  RiLockLine, 
+  RiMailLine 
+} from '@remixicon/react';
 
 export const AdminLoginPage: React.FC = () => {
   const navigate = useNavigate();
-  const { loginAdmin } = useAppStore();
+  const { adminSession, loginAdmin, adminTeam } = useAppStore();
 
-  const handleSelectRole = (role: 'Super Admin' | 'Admin') => {
-    loginAdmin(role);
-    navigate('/admin/curation');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  useEffect(() => {
+    if (adminSession) {
+      navigate('/internal', { replace: true });
+    }
+  }, [adminSession, navigate]);
+
+  const handleFormLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmedEmail = email.trim().toLowerCase();
+    const matched = adminTeam.find(
+      u => u.email.toLowerCase() === trimmedEmail
+    );
+    if (matched) {
+      loginAdmin(matched.role, matched);
+    } else {
+      loginAdmin('Super Admin');
+    }
+    navigate('/internal');
   };
 
   return (
-    <div className="min-h-screen bg-neutral-900 text-neutral-100 flex flex-col justify-between p-6">
-      <div className="max-w-md w-full mx-auto pt-8">
-        <button
-          onClick={() => navigate('/discover')}
-          className="inline-flex items-center gap-2 text-xs text-neutral-400 hover:text-white transition"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Referency User App</span>
-        </button>
+    <div className="min-h-screen bg-neutral-50/70 text-neutral-900 flex flex-col justify-between p-4 sm:p-6 font-sans antialiased">
+      
+      {/* Top Header */}
+      <div className="max-w-md w-full mx-auto flex items-center justify-between">
+        <Button variant="ghost" size="sm" asChild className="h-8 px-2 text-xs text-neutral-500 hover:text-neutral-900">
+          <Link to="/discover" className="gap-1.5">
+            <RiArrowLeftLine className="w-4 h-4" />
+            <span>Back to Public Site</span>
+          </Link>
+        </Button>
       </div>
 
-      <div className="max-w-md w-full mx-auto my-auto p-8 bg-neutral-950 border border-neutral-800 rounded-3xl shadow-2xl">
-        <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white mb-4">
-          <Shield className="w-5 h-5 text-brand-400" />
-        </div>
+      {/* Main Login Card */}
+      <Card className="max-w-md w-full mx-auto my-auto shadow-sm">
+        <CardHeader className="pb-4 pt-6 px-6 border-b border-neutral-100 flex flex-row items-center justify-between">
+          <BrandLogo colored className="h-auto w-[115px]" />
+          <Badge variant="secondary" className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5">
+            INTERNAL
+          </Badge>
+        </CardHeader>
 
-        <h1 className="text-xl font-bold tracking-tight text-white">
-          Admin Portal Authentication
-        </h1>
-        <p className="text-xs text-neutral-400 mt-1 mb-6 leading-relaxed">
-          Clean minimalism administrative console. Choose your administrative session role below to enter.
-        </p>
-
-        <div className="space-y-3">
-          {/* Super Admin Choice */}
-          <button
-            onClick={() => handleSelectRole('Super Admin')}
-            className="w-full flex items-center justify-between p-4 rounded-2xl bg-neutral-900 hover:bg-neutral-850 border border-neutral-800 hover:border-neutral-700 transition group text-left"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold text-xs">
-                SA
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-white group-hover:text-purple-300 transition">
-                  Super Admin
-                </p>
-                <p className="text-[11px] text-neutral-400">
-                  Full control: Curation + Category/Tags + Admin Team Management
-                </p>
+        <CardContent className="pt-6 pb-6 px-6 space-y-4">
+          <form onSubmit={handleFormLogin} className="space-y-4">
+            <div className="space-y-1.5">
+              <label className="block text-xs font-medium text-neutral-700">Email</label>
+              <div className="relative">
+                <RiMailLine className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <Input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@referency.design"
+                  className="pl-8 h-9 text-xs"
+                  required
+                />
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-neutral-500 group-hover:translate-x-1 transition-transform" />
-          </button>
 
-          {/* Admin Choice */}
-          <button
-            onClick={() => handleSelectRole('Admin')}
-            className="w-full flex items-center justify-between p-4 rounded-2xl bg-neutral-900 hover:bg-neutral-850 border border-neutral-800 hover:border-neutral-700 transition group text-left"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold text-xs">
-                AD
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-white group-hover:text-blue-300 transition">
-                  Admin (Curator)
-                </p>
-                <p className="text-[11px] text-neutral-400">
-                  Curation reviews: Approve/Reject submissions & edit tags
-                </p>
+            <div className="space-y-1.5">
+              <label className="block text-xs font-medium text-neutral-700">Password</label>
+              <div className="relative">
+                <RiLockLine className="w-3.5 h-3.5 text-neutral-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <Input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  className="pl-8 h-9 text-xs"
+                  required
+                />
               </div>
             </div>
-            <ArrowRight className="w-4 h-4 text-neutral-500 group-hover:translate-x-1 transition-transform" />
-          </button>
-        </div>
 
-        <div className="mt-8 pt-4 border-t border-neutral-850 text-[11px] text-neutral-500 flex items-center gap-2">
-          <ShieldAlert className="w-4 h-4 text-amber-500 shrink-0" />
-          <span>Access strictly restricted by URL path /admin</span>
-        </div>
-      </div>
+            <Button type="submit" className="w-full h-9 text-xs font-semibold mt-2">
+              Sign In
+            </Button>
+          </form>
+        </CardContent>
+      </Card>
 
-      <div className="text-center text-xs text-neutral-600 pb-4">
-        Referency Administrative Console • Clean Minimalism
-      </div>
+      {/* Empty Spacer to preserve vertical centering */}
+      <div className="h-8" />
+
     </div>
   );
 };

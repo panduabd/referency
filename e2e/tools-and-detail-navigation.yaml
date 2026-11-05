@@ -20,7 +20,7 @@ clearState: true
 - assertVisible:
     css: 'section[aria-label="T1 profile"]'
 - assertVisible: "T1"
-- assertVisible: "Posts"
+- assertVisible: "Grid"
 - assertVisible: "Save"
 - tapOn: "Save"
 - assertVisible: "Log in to save your inspiration"
@@ -28,17 +28,17 @@ clearState: true
     css: 'button[aria-label="Close login"]'
 - scrollUntilVisible:
     element:
-      css: 'button[aria-label="View enlarged slide 1 of 4"]'
+      css: 'button[aria-label="View enlarged slide 1"]'
     direction: DOWN
 - tapOn:
-    css: 'button[aria-label="View enlarged slide 1 of 4"]'
-- assertVisible: "Slide 1 of 4"
+    css: 'button[aria-label="View enlarged slide 1"]'
+- assertVisible: "Generate with"
 - tapOn:
     css: 'button[aria-label="Close enlarged view"]'
 - scrollUntilVisible:
-    element: "Back to Discover"
+    element: "Discover"
     direction: UP
-- assertVisible: "Back to Discover"
-- tapOn: "Back to Discover"
+- assertVisible: "Discover"
+- tapOn: "Discover"
 - assertVisible: "T1"
 - takeScreenshot: tools-detail-complete

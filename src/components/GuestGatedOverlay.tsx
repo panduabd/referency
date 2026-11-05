@@ -1,6 +1,13 @@
 import React from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { Sparkles, Shield as ShieldCheck, ArrowRight, Grid2x22 as Layers, ColorsSwatch as Palette, Folder as FolderHeart } from 'pixelarticons/react';
+import { 
+  RiSparklingFill as Sparkles, 
+  RiShieldCheckLine as ShieldCheck, 
+  RiArrowRightLine as ArrowRight, 
+  RiStackLine as Layers, 
+  RiPaletteLine as Palette, 
+  RiFolderLine as FolderHeart 
+} from '@remixicon/react';
 
 export const GuestGatedOverlay: React.FC = () => {
   const { openAuthModal } = useAppStore();
@@ -11,7 +18,7 @@ export const GuestGatedOverlay: React.FC = () => {
       <div className="w-full h-32 bg-gradient-to-b from-transparent via-[#FAFAFA]/80 to-[#FAFAFA] dark:via-[#0B0C0E]/80 dark:to-[#0B0C0E]" />
 
       {/* Floating CTA Card (Mobbin-style banner) */}
-      <div className="pointer-events-auto max-w-xl w-full mx-4 p-6 sm:p-8 bg-white/95 dark:bg-neutral-900/95 border border-neutral-200/90 dark:border-neutral-800/90 rounded-2xl shadow-2xl backdrop-blur-xl text-center animate-in fade-in slide-in-from-bottom-6 duration-300">
+      <div className="pointer-events-auto max-w-xl w-full mx-4 p-6 sm:p-8 bg-white/95 dark:bg-neutral-900/95 border border-neutral-200 dark:border-neutral-800 rounded-2xl backdrop-blur-xl text-center animate-in fade-in slide-in-from-bottom-6 duration-300">
         
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 text-xs font-semibold mb-3">
           <Sparkles className="w-3.5 h-3.5" />
@@ -46,7 +53,7 @@ export const GuestGatedOverlay: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
           <button
             onClick={() => openAuthModal('Unlock all references with a free account')}
-            className="w-full sm:w-auto px-6 py-3 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-sm font-semibold rounded-xl shadow-md transition flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-6 py-3 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-sm font-semibold rounded-xl transition flex items-center justify-center gap-2"
           >
             <span>Create Free Account</span>
             <ArrowRight className="w-4 h-4" />

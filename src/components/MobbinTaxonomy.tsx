@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp, Grid2x22 as Layers } from 'pixelarticons/react';
+import { RiArrowDownSLine as ChevronDown, RiArrowUpSLine as ChevronUp, RiStackLine as Layers } from '@remixicon/react';
 
 export interface TaxonomyGroup {
   title: string;

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { SlidersHorizontal, Check, Close as X } from 'pixelarticons/react';
+import { RiEqualizerLine as SlidersHorizontal, RiCheckLine as Check, RiCloseLine as X } from '@remixicon/react';
 import { ReferenceFormat } from '../types';
 
 interface FilterBarProps {
@@ -83,7 +83,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             onClick={() => setIsFilterPanelOpen(!isFilterPanelOpen)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${
               isFilterPanelOpen || activeFiltersCount > 0
-                ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 border-neutral-900 dark:border-white shadow-xs'
+                ? 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 border-neutral-900 dark:border-white'
                 : 'bg-white dark:bg-neutral-900 text-neutral-800 dark:text-neutral-200 border-neutral-200 dark:border-neutral-800 hover:bg-neutral-50 dark:hover:bg-neutral-800/80'
             }`}
           >
@@ -101,7 +101,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
 
       {/* Expandable Advanced Filter Panel */}
       {isFilterPanelOpen && (
-        <div className="mt-4 p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl shadow-lg animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="mt-4 p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl animate-in fade-in slide-in-from-top-2 duration-150">
           <div className="flex flex-wrap items-center justify-between gap-6">
             
             {/* Formats */}

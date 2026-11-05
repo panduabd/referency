@@ -61,14 +61,48 @@
   filter: grayscale(1) brightness(0);
 }
 
+:root {
+  --in-oklab: ;
+  --in-oklch: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+  }
+}
+
 .public-app {
-  --referency-gradient-colors: #ff2929 0%, #ff3a51 36%, #f04d8b 70%, #f357be 100%;
-  --referency-gradient: linear-gradient(110deg, var(--referency-gradient-colors));
-  --category-gradient: linear-gradient(to right, var(--referency-gradient-colors));
+  --referency-gradient-colors:
+    #ff2929 0%,
+    #ff313d 18%,
+    #ff3a51 36%,
+    #f8436e 53%,
+    #f04d8b 70%,
+    #f252a5 85%,
+    #f357be 100%;
+  --referency-gradient: linear-gradient(110deg var(--in-oklab), var(--referency-gradient-colors));
+  --category-gradient: linear-gradient(to right var(--in-oklab), var(--referency-gradient-colors));
 }
 
 .discover-categories {
-  background: var(--category-gradient);
+  background:
+    /* Ultra-smooth multi-stop eased vertical shading across full 0%-100% height */
+    linear-gradient(to bottom var(--in-oklab),
+      #09070a 0%,
+      rgb(9 7 10 / 95%) 8%,
+      rgb(9 7 10 / 86%) 17%,
+      rgb(9 7 10 / 74%) 27%,
+      rgb(9 7 10 / 60%) 38%,
+      rgb(9 7 10 / 46%) 49%,
+      rgb(9 7 10 / 33%) 60%,
+      rgb(9 7 10 / 21%) 71%,
+      rgb(9 7 10 / 12%) 81%,
+      rgb(9 7 10 / 5%) 91%,
+      rgb(9 7 10 / 0%) 100%
+    ),
+    var(--category-gradient);
   transition: transform 200ms ease-in-out, visibility 200ms;
 }
 
@@ -90,6 +124,30 @@
   background:
     linear-gradient(to bottom, #fff 0%, rgb(255 255 255 / 98%) 5%, rgb(255 255 255 / 90%) 12%, rgb(255 255 255 / 70%) 20%, rgb(255 255 255 / 40%) 29%, rgb(255 255 255 / 14%) 37%, rgb(255 255 255 / 0%) 46%),
     linear-gradient(to bottom, rgb(9 7 10 / 0%) 12%, rgb(9 7 10 / 8%) 28%, rgb(9 7 10 / 30%) 48%, rgb(9 7 10 / 62%) 70%, rgb(9 7 10 / 90%) 90%, #09070a 100%),
+    var(--referency-gradient);
+}
+
+.reference-detail-header {
+  background:
+    /* Layer 1: Eased white fade to bottom matching footer curve inverted */
+    linear-gradient(to top,
+      #ffffff 0%,
+      rgb(255 255 255 / 98%) 5%,
+      rgb(255 255 255 / 90%) 12%,
+      rgb(255 255 255 / 70%) 20%,
+      rgb(255 255 255 / 40%) 29%,
+      rgb(255 255 255 / 14%) 37%,
+      rgb(255 255 255 / 0%) 48%
+    ),
+    /* Layer 2: Eased black/dark layer matching footer curve inverted */
+    linear-gradient(to bottom,
+      #09070a 0%,
+      rgb(9 7 10 / 88%) 12%,
+      rgb(9 7 10 / 60%) 30%,
+      rgb(9 7 10 / 28%) 50%,
+      rgb(9 7 10 / 6%) 70%,
+      rgb(9 7 10 / 0%) 86%
+    ),
     var(--referency-gradient);
 }
 
@@ -115,12 +173,11 @@ button, a, select, input {
 }
 
 .navbar-search {
-  transition: background-color 200ms ease-in-out, box-shadow 200ms ease-in-out;
+  transition: background-color 200ms ease-in-out;
 }
 
 .navbar-search:focus {
   outline: none;
-  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
 }
 
 input[type='search']::-webkit-search-cancel-button {
@@ -167,4 +224,81 @@ input[type='search']::-webkit-search-cancel-button {
   background: rgba(11, 12, 14, 0.75);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+}
+
+/* First-visit mandatory intro loading screen */
+.intro-loading-screen {
+  display: flex;
+  opacity: 1;
+  translate: 0;
+  transition:
+    display 0.6s,
+    opacity 0.6s ease-out,
+    translate 0.6s ease-out;
+  transition-behavior: allow-discrete;
+}
+
+.intro-loading-screen:where([hidden], [data-closing]) {
+  opacity: 0;
+  translate: 0 -8px;
+}
+
+.intro-loading-screen[hidden] {
+  display: none;
+}
+
+.intro-logo-mark {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition:
+    opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@starting-style {
+  .intro-logo-mark {
+    opacity: 0;
+    translate: 0 12px;
+    scale: 0.92;
+  }
+}
+
+@keyframes introCursorBlink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.intro-typing-cursor {
+  animation: introCursorBlink 0.9s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-loading-screen,
+  .intro-logo-mark {
+    translate: none;
+    scale: none;
+    transition-duration: 0.2s;
+  }
+
+  .intro-loading-screen:where([hidden], [data-closing]) {
+    translate: none;
+  }
+
+  @starting-style {
+    .intro-logo-mark {
+      translate: none;
+      scale: none;
+    }
+  }
+
+  .intro-typing-cursor {
+    animation: none;
+    opacity: 0.6;
+  }
 }

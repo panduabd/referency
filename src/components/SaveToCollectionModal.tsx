@@ -1,6 +1,6 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { useAppStore } from '../store/useAppStore';
-import { Close as X, Check, Lock, Plus } from 'pixelarticons/react';
+import { RiCloseLine as X, RiCheckLine as Check, RiLockLine as Lock, RiAddLine as Plus } from '@remixicon/react';
 import iconLogoColor from '../../image/ICONLOGO_COLOR.png';
 import iconLogoWhite from '../../image/ICONLOGO_WHITE.png';
 import { useDialogAccessibility } from '../lib/useDialogAccessibility';
@@ -190,7 +190,7 @@ export const SaveToCollectionModal: React.FC = () => {
               <button
                 type="submit"
                 aria-label="Create collection"
-                className="px-4 py-1.5 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-xs font-semibold rounded-full shadow-sm transition"
+                className="px-4 py-1.5 bg-neutral-900 hover:bg-neutral-800 dark:bg-white dark:hover:bg-neutral-100 text-white dark:text-neutral-900 text-xs font-semibold rounded-full transition"
               >
                 Create & Add
               </button>

@@ -122,6 +122,7 @@ const seedReferences: ReferenceItem[] = [
       logoText: 'MZ',
       logoBg: '#FF4F40',
       logoTextColor: '#FFFFFF',
+      logoUrl: 'https://cdn.simpleicons.org/monzo/ffffff',
       website: 'https://monzo.com'
     },
     creator: {
@@ -270,6 +271,7 @@ const seedReferences: ReferenceItem[] = [
       logoText: 'LN',
       logoBg: '#5E6AD2',
       logoTextColor: '#FFFFFF',
+      logoUrl: 'https://cdn.simpleicons.org/linear/ffffff',
       website: 'https://linear.app'
     },
     creator: {
@@ -305,8 +307,9 @@ const seedReferences: ReferenceItem[] = [
       name: 'Apple',
       category: 'Tech',
       logoText: 'AP',
-      logoBg: '#111827',
+      logoBg: '#000000',
       logoTextColor: '#FFFFFF',
+      logoUrl: 'https://cdn.simpleicons.org/apple/ffffff',
       website: 'https://apple.com'
     },
     creator: {
@@ -381,8 +384,9 @@ const seedReferences: ReferenceItem[] = [
       name: 'Uniqlo',
       category: 'Fashion & Lifestyle',
       logoText: 'UQ',
-      logoBg: '#EF4444',
+      logoBg: '#E60012',
       logoTextColor: '#FFFFFF',
+      logoUrl: 'https://cdn.simpleicons.org/uniqlo/ffffff',
       website: 'https://uniqlo.com'
     },
     creator: {
@@ -420,7 +424,8 @@ const seedReferences: ReferenceItem[] = [
       category: 'Home & Living',
       logoText: 'IK',
       logoBg: '#0058A3',
-      logoTextColor: '#FFCC00',
+      logoTextColor: '#FFDA1A',
+      logoUrl: 'https://cdn.simpleicons.org/ikea/ffda1a',
       website: 'https://ikea.com'
     },
     creator: {
@@ -455,7 +460,7 @@ const seedReferences: ReferenceItem[] = [
     brand: {
       name: 'Muji',
       category: 'Home & Living',
-      logoText: 'MJ',
+      logoText: 'MUJI',
       logoBg: '#7F1D1D',
       logoTextColor: '#FFFFFF',
       website: 'https://muji.com'
@@ -494,6 +499,7 @@ const seedReferences: ReferenceItem[] = [
       logoText: 'DL',
       logoBg: '#58CC02',
       logoTextColor: '#FFFFFF',
+      logoUrl: 'https://cdn.simpleicons.org/duolingo/ffffff',
       website: 'https://duolingo.com'
     },
     creator: {
@@ -565,8 +571,9 @@ const seedReferences: ReferenceItem[] = [
       name: 'T1',
       category: 'Esport',
       logoText: 'T1',
-      logoBg: '#E11D48',
+      logoBg: '#E4002B',
       logoTextColor: '#FFFFFF',
+      logoUrl: 'https://cdn.simpleicons.org/riotgames/ffffff',
       website: 'https://t1.gg'
     },
     creator: {
@@ -699,70 +706,198 @@ const seedReferences: ReferenceItem[] = [
   }
 ];
 
-// Reuse local gray assets while giving every mock post its own stable ID.
-// Keep original IDs for saved collections and the admin curation queue.
-const approvedSeeds = seedReferences.filter((reference) => reference.status === 'approved');
-const additionalBrands: Array<{ name: string; category: ReferenceItem['category']; logoText: string }> = [
-  { name: 'Gojek', category: 'Services', logoText: 'GJ' },
-  { name: 'Grab', category: 'Services', logoText: 'GR' },
-  { name: 'Pentagram', category: 'Creative Agency', logoText: 'PG' },
-  { name: 'Studio Dumbar', category: 'Creative Agency', logoText: 'SD' },
-  { name: 'WWF', category: 'Organisation', logoText: 'WW' },
-  { name: 'UNICEF', category: 'Organisation', logoText: 'UN' },
-  { name: 'Nike', category: 'Sport', logoText: 'NK' },
-  { name: 'Adidas', category: 'Sport', logoText: 'AD' },
-  { name: 'Garuda Indonesia', category: 'Transportation', logoText: 'GA' },
-  { name: 'Traveloka', category: 'Transportation', logoText: 'TV' },
-  { name: 'Perplexity', category: 'Artificial Intelligence', logoText: 'PX' },
-  { name: 'Claude', category: 'Artificial Intelligence', logoText: 'CL' },
-];
-const mockTemplates: ReferenceItem[] = [
-  ...approvedSeeds,
-  ...additionalBrands.map((brand) => ({
-    ...approvedSeeds[0],
-    brand,
-    category: brand.category,
-    industry: brand.category,
-    title: `${brand.name} visual identity`,
-    creator: { name: `${brand.name} Studio`, handle: brand.name.toLowerCase().replace(/\s/g, ''), avatar: '' },
-  })),
+// Real Authentic World & Regional Brands with real official vector logos & brand background colors
+const realBrandsCatalog: Array<{
+  name: string;
+  category: ReferenceItem['category'];
+  logoUrl: string;
+  logoBg: string;
+  logoTextColor: string;
+  title: string;
+  website: string;
+  colors: string[];
+  style: string[];
+}> = [
+  { name: 'T1', category: 'Esport', logoUrl: 'https://cdn.simpleicons.org/riotgames/ffffff', logoBg: '#E4002B', logoTextColor: '#FFFFFF', title: 'Worlds Championship Victory & Esports Team Merchandise Lineup', website: 'https://t1.gg', colors: ['#E4002B', '#000000', '#FFFFFF'], style: ['Dark Mode', 'Bold & Vibrant'] },
+  { name: 'Monzo', category: 'Finance', logoUrl: 'https://cdn.simpleicons.org/monzo/ff4f40', logoBg: '#14233C', logoTextColor: '#FFFFFF', title: 'Save More Together: Shared Tabs & Savings Pots Campaign', website: 'https://monzo.com', colors: ['#FF4F40', '#14233C', '#FFFFFF'], style: ['Bold & Vibrant', 'Clean Typography'] },
+  { name: 'Nike', category: 'Sport', logoUrl: 'https://cdn.simpleicons.org/nike/ffffff', logoBg: '#000000', logoTextColor: '#FFFFFF', title: 'Just Do It: Motion Typography & Seasonal Product Campaign', website: 'https://nike.com', colors: ['#000000', '#F5F5F5', '#E5E5E5'], style: ['Minimalist', 'Clean Typography'] },
+  { name: 'Apple', category: 'Tech', logoUrl: 'https://cdn.simpleicons.org/apple/ffffff', logoBg: '#000000', logoTextColor: '#FFFFFF', title: 'Designed by Apple in California: Keynote Minimalist System', website: 'https://apple.com', colors: ['#000000', '#FBFBFD', '#86868B'], style: ['Minimalist', 'Clean Layout'] },
+  { name: 'Spotify', category: 'Tech', logoUrl: 'https://cdn.simpleicons.org/spotify/ffffff', logoBg: '#1ED760', logoTextColor: '#000000', title: 'Spotify Wrapped & Dynamic Editorial Design Language', website: 'https://spotify.com', colors: ['#1ED760', '#121212', '#FFFFFF'], style: ['Bold & Vibrant', 'Dark Mode'] },
+  { name: 'Starbucks', category: 'F&B', logoUrl: 'https://cdn.simpleicons.org/starbucks/ffffff', logoBg: '#006241', logoTextColor: '#FFFFFF', title: 'Craft & Heritage: Seasonal Roast & Coffee House Visuals', website: 'https://starbucks.com', colors: ['#006241', '#D4E9E2', '#1E3932'], style: ['Clean Layout', 'Minimalist'] },
+  { name: 'IKEA', category: 'Home & Living', logoUrl: 'https://cdn.simpleicons.org/ikea/ffda1a', logoBg: '#0058A3', logoTextColor: '#FFDA1A', title: 'Democratic Design: Flatpack Furniture Catalog & Living Space Ideas', website: 'https://ikea.com', colors: ['#0058A3', '#FFDA1A', '#FFFFFF'], style: ['Clean Typography', 'Minimalist'] },
+  { name: 'Duolingo', category: 'Education', logoUrl: 'https://cdn.simpleicons.org/duolingo/ffffff', logoBg: '#58CC02', logoTextColor: '#FFFFFF', title: 'Gamified Language Learning: Viral Social & Animation Guidelines', website: 'https://duolingo.com', colors: ['#58CC02', '#2B70C9', '#FF4B4B'], style: ['Bold & Vibrant', 'Pastel'] },
+  { name: 'Zara', category: 'Fashion & Lifestyle', logoUrl: 'https://cdn.simpleicons.org/zara/ffffff', logoBg: '#000000', logoTextColor: '#FFFFFF', title: 'Autumn / Winter Runway Editorial & High Fashion Visual Grid', website: 'https://zara.com', colors: ['#000000', '#FFFFFF', '#666666'], style: ['Editorial Typography', 'Minimalist'] },
+  { name: 'Dior', category: 'Skincare & Beauty', logoUrl: 'https://cdn.simpleicons.org/dior/ffffff', logoBg: '#000000', logoTextColor: '#FFFFFF', title: 'Capture Totale & Sauvage: Haute Parfumerie & Skincare Brand Book', website: 'https://dior.com', colors: ['#000000', '#EAE6E1', '#C6A56E'], style: ['Minimalist', 'Editorial Typography'] },
+  { name: 'Stripe', category: 'Finance', logoUrl: 'https://cdn.simpleicons.org/stripe/ffffff', logoBg: '#635BFF', logoTextColor: '#FFFFFF', title: 'Financial Infrastructure for the Internet: Global Payments Flow Design', website: 'https://stripe.com', colors: ['#635BFF', '#0A2540', '#00D4FF'], style: ['Clean Typography', 'Minimalist'] },
+  { name: 'Tesla', category: 'Transportation', logoUrl: 'https://cdn.simpleicons.org/tesla/ffffff', logoBg: '#E82127', logoTextColor: '#FFFFFF', title: 'Accelerating Sustainable Energy: Cybertruck & Autopilot UI Guidelines', website: 'https://tesla.com', colors: ['#E82127', '#000000', '#F4F4F4'], style: ['Dark Mode', 'Minimalist'] },
+  { name: 'Gojek', category: 'Services', logoUrl: 'https://cdn.simpleicons.org/gojek/ffffff', logoBg: '#00AA13', logoTextColor: '#FFFFFF', title: 'Pasti Ada Jalan: Super-App Illustration & Iconography Framework', website: 'https://gojek.com', colors: ['#00AA13', '#FFFFFF', '#101820'], style: ['Bold & Vibrant', 'Clean Layout'] },
+  { name: 'Linear', category: 'Tech', logoUrl: 'https://cdn.simpleicons.org/linear/ffffff', logoBg: '#5E6AD2', logoTextColor: '#FFFFFF', title: 'Issue Tracking Built for High-Performance Teams & Dark Mode Craft', website: 'https://linear.app', colors: ['#5E6AD2', '#0E0F12', '#222326'], style: ['Dark Mode', 'Minimalist'] },
+  { name: 'Anthropic', category: 'Artificial Intelligence', logoUrl: 'https://cdn.simpleicons.org/anthropic/ffffff', logoBg: '#CC785C', logoTextColor: '#FFFFFF', title: 'Claude 3.5 Sonnet: Constitutional AI Research & Product Launch', website: 'https://anthropic.com', colors: ['#CC785C', '#191919', '#FAF7F2'], style: ['Editorial Typography', 'Minimalist'] },
+  { name: 'Airbnb', category: 'Services', logoUrl: 'https://cdn.simpleicons.org/airbnb/ffffff', logoBg: '#FF5A5F', logoTextColor: '#FFFFFF', title: 'Belong Anywhere: Global Stays, Experiences & Host Identity Showcase', website: 'https://airbnb.com', colors: ['#FF5A5F', '#00A699', '#484848'], style: ['Clean Layout', 'Pastel'] },
+  { name: 'Notion', category: 'Tech', logoUrl: 'https://cdn.simpleicons.org/notion/ffffff', logoBg: '#000000', logoTextColor: '#FFFFFF', title: 'Your Connected Workspace: Modular Typography & Iconography System', website: 'https://notion.so', colors: ['#000000', '#FFFFFF', '#F7F6F3'], style: ['Minimalist', 'Clean Typography'] },
+  { name: 'Porsche', category: 'Transportation', logoUrl: 'https://cdn.simpleicons.org/porsche/ffffff', logoBg: '#D5001C', logoTextColor: '#FFFFFF', title: 'Driven by Dreams: 911 GT3 RS Heritage Engineering & Poster Layouts', website: 'https://porsche.com', colors: ['#D5001C', '#000000', '#F2F2F2'], style: ['Dark Mode', 'Bold & Vibrant'] },
+  { name: 'McDonald\'s', category: 'F&B', logoUrl: 'https://cdn.simpleicons.org/mcdonalds/fbc817', logoBg: '#DA291C', logoTextColor: '#FBC817', title: 'I\'m Lovin\' It: Global Visual Identity & Packaging Architecture', website: 'https://mcdonalds.com', colors: ['#FBC817', '#DA291C', '#27251F'], style: ['Bold & Vibrant', 'Clean Layout'] },
+  { name: 'Adidas', category: 'Sport', logoUrl: 'https://cdn.simpleicons.org/adidas/ffffff', logoBg: '#000000', logoTextColor: '#FFFFFF', title: 'Impossible is Nothing: Originals Trefoil Heritage & World Cup Kits', website: 'https://adidas.com', colors: ['#000000', '#FFFFFF', '#0051A5'], style: ['Editorial Typography', 'Clean Layout'] },
+  { name: 'Figma', category: 'Creative Agency', logoUrl: 'https://cdn.simpleicons.org/figma/f24e1e', logoBg: '#1E1E1E', logoTextColor: '#FFFFFF', title: 'Config Annual Conference Identity & Collaborative Canvas Design', website: 'https://figma.com', colors: ['#F24E1E', '#A259FF', '#1ABCFE'], style: ['Bold & Vibrant', 'Clean Typography'] },
+  { name: 'Revolut', category: 'Finance', logoUrl: 'https://cdn.simpleicons.org/revolut/ffffff', logoBg: '#000000', logoTextColor: '#FFFFFF', title: 'One App For All Things Money: Multi-Currency & Ultra Metal Cards', website: 'https://revolut.com', colors: ['#000000', '#FFFFFF', '#1969FF'], style: ['Minimalist', 'Dark Mode'] },
+  { name: 'United Nations', category: 'Organisation', logoUrl: 'https://cdn.simpleicons.org/unitednations/ffffff', logoBg: '#009EDB', logoTextColor: '#FFFFFF', title: 'Sustainable Development Goals: 17 Global Impact Badges', website: 'https://un.org', colors: ['#009EDB', '#FFFFFF', '#1F2937'], style: ['Clean Typography', 'Editorial Typography'] },
+  { name: 'Perplexity', category: 'Artificial Intelligence', logoUrl: 'https://cdn.simpleicons.org/perplexity/ffffff', logoBg: '#20808D', logoTextColor: '#FFFFFF', title: 'Where Knowledge Begins: Clean Citation Card & Realtime Query System', website: 'https://perplexity.ai', colors: ['#20808D', '#0F172A', '#F1F5F9'], style: ['Minimalist', 'Clean Layout'] },
+  { name: 'Steam', category: 'Esport', logoUrl: 'https://cdn.simpleicons.org/steam/ffffff', logoBg: '#171A21', logoTextColor: '#FFFFFF', title: 'The Ultimate Gaming Platform: Steam Deck UI & Store Badging', website: 'https://steampowered.com', colors: ['#171A21', '#66C0F4', '#1B2838'], style: ['Dark Mode', 'Bold & Vibrant'] },
+  { name: 'Uniqlo', category: 'Fashion & Lifestyle', logoUrl: 'https://cdn.simpleicons.org/uniqlo/ffffff', logoBg: '#E60012', logoTextColor: '#FFFFFF', title: 'LifeWear Simple Made Better: UT Graphic Tee Capsule Collection', website: 'https://uniqlo.com', colors: ['#E60012', '#FFFFFF', '#333333'], style: ['Minimalist', 'Clean Typography'] },
+  { name: 'Netflix', category: 'Tech', logoUrl: 'https://cdn.simpleicons.org/netflix/e50914', logoBg: '#000000', logoTextColor: '#E50914', title: 'See What\'s Next: Cinematic Ribbon Key Art & Series Typography', website: 'https://netflix.com', colors: ['#E50914', '#000000', '#E5E5E5'], style: ['Dark Mode', 'Editorial Typography'] },
+  { name: 'Grab', category: 'Services', logoUrl: 'https://cdn.simpleicons.org/grab/ffffff', logoBg: '#00B140', logoTextColor: '#FFFFFF', title: 'Everyday Everything App: Food Delivery & Digital Wallet Design', website: 'https://grab.com', colors: ['#00B140', '#FFFFFF', '#242526'], style: ['Clean Layout', 'Bold & Vibrant'] },
+  { name: 'Coursera', category: 'Education', logoUrl: 'https://cdn.simpleicons.org/coursera/ffffff', logoBg: '#0056D2', logoTextColor: '#FFFFFF', title: 'Learn Without Limits: Professional Certificates & University Curriculum', website: 'https://coursera.org', colors: ['#0056D2', '#FFFFFF', '#1F1F1F'], style: ['Clean Typography', 'Pastel'] },
+  { name: 'Red Bull', category: 'F&B', logoUrl: 'https://cdn.simpleicons.org/redbull/ffffff', logoBg: '#001A4B', logoTextColor: '#FFFFFF', title: 'Gives You Wings: Extreme Sports Sponsorship & Formula 1 Livery Guide', website: 'https://redbull.com', colors: ['#CC0000', '#001A4B', '#FFCC00'], style: ['Bold & Vibrant', 'Dark Mode'] },
+  { name: 'Razer', category: 'Esport', logoUrl: 'https://cdn.simpleicons.org/razer/00ff00', logoBg: '#000000', logoTextColor: '#00FF00', title: 'For Gamers. By Gamers: Chroma RGB Ecosystem & Hardware Packaging', website: 'https://razer.com', colors: ['#00FF00', '#000000', '#222222'], style: ['Dark Mode', 'Bold & Vibrant'] },
+  { name: 'Aesop', category: 'Skincare & Beauty', logoUrl: 'https://upload.wikimedia.org/wikipedia/commons/4/4d/Aesop_logo_2013.svg', logoBg: '#252525', logoTextColor: '#FFFEF2', title: 'Formulations for Skin, Hair & Body: Architectural Store Identity', website: 'https://aesop.com', colors: ['#252525', '#FFFEF2', '#333333'], style: ['Editorial Typography', 'Minimalist'] },
+  { name: 'Hermès', category: 'Fashion & Lifestyle', logoUrl: 'https://cdn.simpleicons.org/hermes/ffffff', logoBg: '#F37021', logoTextColor: '#FFFFFF', title: 'Contemporary Artisans Since 1837: Orange Box Packaging & Silk Scarf Prints', website: 'https://hermes.com', colors: ['#F37021', '#2C2A29', '#E6E1D6'], style: ['Editorial Typography', 'Minimalist'] },
+  { name: 'Target', category: 'Home & Living', logoUrl: 'https://cdn.simpleicons.org/target/ffffff', logoBg: '#CC0000', logoTextColor: '#FFFFFF', title: 'Expect More. Pay Less: Modern Threshold Furniture & Home Decor', website: 'https://target.com', colors: ['#CC0000', '#FFFFFF', '#333333'], style: ['Clean Layout', 'Bold & Vibrant'] },
+  { name: 'Shopee', category: 'Services', logoUrl: 'https://cdn.simpleicons.org/shopee/ffffff', logoBg: '#EE4D2D', logoTextColor: '#FFFFFF', title: '9.9 Super Shopping Day: Mega Sale Banner Design System & Gamification', website: 'https://shopee.com', colors: ['#EE4D2D', '#FFFFFF', '#333333'], style: ['Bold & Vibrant', 'Clean Layout'] },
+  { name: 'Dribbble', category: 'Creative Agency', logoUrl: 'https://cdn.simpleicons.org/dribbble/ffffff', logoBg: '#EA4C89', logoTextColor: '#FFFFFF', title: 'The World\'s Destination for Design: Portfolio Feed & Pro Badging', website: 'https://dribbble.com', colors: ['#EA4C89', '#0D0C22', '#F3F3F4'], style: ['Clean Layout', 'Pastel'] },
+  { name: 'Awwwards', category: 'Creative Agency', logoUrl: 'https://cdn.simpleicons.org/awwwards/ffffff', logoBg: '#111111', logoTextColor: '#FFFFFF', title: 'Site of the Day Annual Book: Experimental Web Layouts & Case Studies', website: 'https://awwwards.com', colors: ['#000000', '#FFFFFF', '#222222'], style: ['Dark Mode', 'Editorial Typography'] },
+  { name: 'Udemy', category: 'Education', logoUrl: 'https://cdn.simpleicons.org/udemy/ffffff', logoBg: '#A435F0', logoTextColor: '#FFFFFF', title: 'Skills for Your Future: Course Thumbnail System & Instructor Branding', website: 'https://udemy.com', colors: ['#A435F0', '#1C1D1F', '#FFFFFF'], style: ['Clean Typography', 'Bold & Vibrant'] },
+  { name: 'Wikipedia', category: 'Organisation', logoUrl: 'https://cdn.simpleicons.org/wikipedia/ffffff', logoBg: '#1A1A1A', logoTextColor: '#FFFFFF', title: 'The Free Encyclopedia: Global Knowledge Graph & Clean Typography', website: 'https://wikipedia.org', colors: ['#000000', '#FFFFFF', '#EAECF0'], style: ['Clean Typography', 'Minimalist'] },
+  { name: 'Ferrari', category: 'Transportation', logoUrl: 'https://cdn.simpleicons.org/ferrari/fff200', logoBg: '#D40000', logoTextColor: '#FFF200', title: 'Scuderia Ferrari: Prancing Horse Heritage & F1 Team Identity', website: 'https://ferrari.com', colors: ['#D40000', '#FFF200', '#000000'], style: ['Bold & Vibrant', 'Dark Mode'] },
+  { name: 'Coca-Cola', category: 'F&B', logoUrl: 'https://cdn.simpleicons.org/cocacola/ffffff', logoBg: '#F40009', logoTextColor: '#FFFFFF', title: 'Real Magic: Dynamic Ribbon Script & Iconic Contour Bottle Graphic System', website: 'https://coca-cola.com', colors: ['#F40009', '#FFFFFF', '#000000'], style: ['Bold & Vibrant', 'Clean Layout'] },
+  { name: 'Hugging Face', category: 'Artificial Intelligence', logoUrl: 'https://cdn.simpleicons.org/huggingface/000000', logoBg: '#FFD21E', logoTextColor: '#000000', title: 'The AI Community Building the Future: Model Hub & Spaces UI Kit', website: 'https://huggingface.co', colors: ['#FFD21E', '#090A0F', '#FFAC33'], style: ['Bold & Vibrant', 'Clean Layout'] },
+  { name: 'G2 Esports', category: 'Esport', logoUrl: 'https://cdn.simpleicons.org/g2/ffffff', logoBg: '#000000', logoTextColor: '#EE3124', title: 'Samurai Mask Crest: Major Esports Tournament Jerseys & Social Media Kits', website: 'https://g2esports.com', colors: ['#000000', '#EE3124', '#FFFFFF'], style: ['Dark Mode', 'Bold & Vibrant'] },
+  { name: 'Puma', category: 'Sport', logoUrl: 'https://cdn.simpleicons.org/puma/ffffff', logoBg: '#000000', logoTextColor: '#FFFFFF', title: 'Forever Faster: Running Shoe Launch & Motorsport Apparel Guidelines', website: 'https://puma.com', colors: ['#000000', '#BA0C2F', '#FFFFFF'], style: ['Minimalist', 'Editorial Typography'] },
+  { name: 'PayPal', category: 'Finance', logoUrl: 'https://cdn.simpleicons.org/paypal/ffffff', logoBg: '#003087', logoTextColor: '#FFFFFF', title: 'The New Way to Checkout: Simplified One-Touch Payment Screen Patterns', website: 'https://paypal.com', colors: ['#003087', '#0079C1', '#FFFFFF'], style: ['Clean Typography', 'Minimalist'] },
+  { name: 'Discord', category: 'Tech', logoUrl: 'https://cdn.simpleicons.org/discord/ffffff', logoBg: '#5865F2', logoTextColor: '#FFFFFF', title: 'Your Place to Talk and Hang Out: Nitro Badges & Channel Header Styles', website: 'https://discord.com', colors: ['#5865F2', '#23272A', '#FFFFFF'], style: ['Dark Mode', 'Bold & Vibrant'] },
+  { name: 'Google', category: 'Tech', logoUrl: 'https://cdn.simpleicons.org/google/4285F4', logoBg: '#FFFFFF', logoTextColor: '#000000', title: 'Material You Design Guidelines & Dynamic Color Palette Tokens', website: 'https://google.com', colors: ['#4285F4', '#34A853', '#FBBC05'], style: ['Minimalist', 'Clean Layout'] },
+  { name: 'TikTok', category: 'Tech', logoUrl: 'https://cdn.simpleicons.org/tiktok/ffffff', logoBg: '#000000', logoTextColor: '#FFFFFF', title: 'Make Your Day: Short-form Vertical Video Design Patterns & Stickers', website: 'https://tiktok.com', colors: ['#000000', '#00F2FE', '#FE2C55'], style: ['Dark Mode', 'Bold & Vibrant'] },
+  { name: 'Uber', category: 'Services', logoUrl: 'https://cdn.simpleicons.org/uber/ffffff', logoBg: '#000000', logoTextColor: '#FFFFFF', title: 'Move the Way You Want: Mobility & Global Fleet Typographic Hierarchy', website: 'https://uber.com', colors: ['#000000', '#FFFFFF', '#666666'], style: ['Minimalist', 'Dark Mode'] }
 ];
 
 export const initialReferences: ReferenceItem[] = [
-  ...seedReferences,
-  ...Array.from({ length: 640 - approvedSeeds.length }, (_, index): ReferenceItem => {
-    const template = mockTemplates[index % mockTemplates.length];
-    const edition = Math.floor(index / mockTemplates.length) + 1;
+  // 1. Diverse real brands catalog so landing page "For You" has a wide mix of brands
+  ...realBrandsCatalog.map((item, idx): ReferenceItem => {
+    const isCarousel = idx % 3 !== 0;
+    const slideCount = isCarousel ? 4 : 1;
+    const existingSeed = seedReferences.find(
+      (s) => s.brand.name.toLowerCase() === item.name.toLowerCase()
+    );
+    const id = existingSeed ? existingSeed.id : `ref-${item.name.toLowerCase().replace(/[^a-z0-9]/g, '')}`;
+
     return {
-      ...template,
-      id: `ref-mock-${index + 1}`,
-      title: `${template.title} — collection ${edition}`,
-      likesCount: Math.max(0, (template.likesCount || 0) - edition * 13),
-      viewsCount: (template.viewsCount || 0) + index * 17,
-      isNew: false,
-      isFeatured: false,
-      createdAt: new Date(Date.UTC(2026, 9, 31) - index * 3_600_000).toISOString(),
+      id,
+      title: item.title,
+      brand: {
+        name: item.name,
+        category: item.category,
+        logoUrl: item.logoUrl,
+        logoText: item.name.slice(0, 2).toUpperCase(),
+        logoBg: item.logoBg,
+        logoTextColor: item.logoTextColor,
+        website: item.website,
+      },
+      creator: {
+        name: `${item.name} Studio`,
+        handle: `${item.name.toLowerCase().replace(/[^a-z0-9]/g, '')}_design`,
+        avatar: `https://images.unsplash.com/photo-${1500000000000 + (idx * 12345) % 100000000}?w=100&auto=format&fit=crop&q=80`,
+      },
+      coverImage: createLightGrayAsset(item.name, 'Cover', 1, slideCount),
+      images: isCarousel
+        ? [
+            createLightGrayAsset(item.name, 'Slide 1', 1, 4),
+            createLightGrayAsset(item.name, 'Slide 2', 2, 4),
+            createLightGrayAsset(item.name, 'Slide 3', 3, 4),
+            createLightGrayAsset(item.name, 'Slide 4', 4, 4),
+          ]
+        : [createLightGrayAsset(item.name, 'Single', 1, 1)],
+      format: isCarousel ? 'Carousel' : 'Single Post',
+      category: item.category,
+      industry: item.category,
+      style: item.style,
+      colors: item.colors,
+      fonts: ['Inter', 'Neue Haas Grotesk'],
+      status: 'approved',
+      isFeatured: idx < 8,
+      isNew: idx < 5,
+      slideCount,
+      viewsCount: 12000 + (idx * 730) % 35000,
+      likesCount: 800 + (idx * 95) % 4500,
+      createdAt: new Date(Date.UTC(2026, 10, 4, 20, 0, 0) - idx * 3600000).toISOString(),
     };
   }),
+  // 2. Continuous varied items for infinite scroll
+  ...Array.from({ length: 240 }, (_, index): ReferenceItem => {
+    const brand = realBrandsCatalog[(index + 7) % realBrandsCatalog.length];
+    const edition = Math.floor(index / realBrandsCatalog.length) + 2;
+    const isCarousel = index % 2 === 0;
+    const slideCount = isCarousel ? 4 : 1;
+    return {
+      id: `ref-mock-${index + 1}`,
+      title: `${brand.title} — Edition ${edition}`,
+      brand: {
+        name: brand.name,
+        category: brand.category,
+        logoUrl: brand.logoUrl,
+        logoText: brand.name.slice(0, 2).toUpperCase(),
+        logoBg: brand.logoBg,
+        logoTextColor: brand.logoTextColor,
+        website: brand.website,
+      },
+      creator: {
+        name: `${brand.name} Creative`,
+        handle: `${brand.name.toLowerCase().replace(/[^a-z0-9]/g, '')}_creative`,
+        avatar: '',
+      },
+      coverImage: createLightGrayAsset(brand.name, `Edition ${edition}`, 1, slideCount),
+      images: isCarousel
+        ? [
+            createLightGrayAsset(brand.name, 'Slide 1', 1, 4),
+            createLightGrayAsset(brand.name, 'Slide 2', 2, 4),
+            createLightGrayAsset(brand.name, 'Slide 3', 3, 4),
+            createLightGrayAsset(brand.name, 'Slide 4', 4, 4),
+          ]
+        : [createLightGrayAsset(brand.name, 'Single', 1, 1)],
+      format: isCarousel ? 'Carousel' : 'Single Post',
+      category: brand.category,
+      industry: brand.category,
+      style: brand.style,
+      colors: brand.colors,
+      fonts: ['Inter'],
+      status: 'approved',
+      isFeatured: false,
+      isNew: false,
+      slideCount,
+      viewsCount: 5000 + (index * 43) % 20000,
+      likesCount: 300 + (index * 29) % 2000,
+      createdAt: new Date(Date.UTC(2026, 9, 30, 0, 0, 0) - index * 7200000).toISOString(),
+    };
+  }),
+  // 3. Keep pending & rejected community submissions for admin curation tests
+  ...seedReferences.filter((s) => s.status !== 'approved'),
 ];
 
 export const initialCollections: Collection[] = [
   {
-    id: 'col-default',
-    title: 'All Saved References',
-    description: 'Default collection containing all your bookmarked brand inspirations.',
+    id: 'col-default-brands',
+    title: 'All Saved Brands',
+    description: 'Default collection containing all your saved and followed brands.',
     isDefault: true,
     isPrivate: true,
-    referenceIds: ['ref-aestura', 'ref-torriden', 'ref-scarlett', 'ref-linear'],
+    referenceIds: ['ref-apple', 'ref-linear', 'ref-aestura', 'ref-bluebottle'],
+    createdAt: '2026-10-01T00:00:00Z',
+    updatedAt: '2026-10-30T10:00:00Z'
+  },
+  {
+    id: 'col-default-references',
+    title: 'All Saved',
+    description: 'All saved design references and individual inspirations.',
+    isDefault: true,
+    isPrivate: true,
+    referenceIds: ['ref-apple', 'ref-linear', 'ref-aestura', 'ref-bluebottle', 'ref-torriden', 'ref-scarlett'],
     createdAt: '2026-10-01T00:00:00Z',
     updatedAt: '2026-10-30T10:00:00Z'
   },
   {
     id: 'col-skincare',
     title: 'Skincare & Derma Aesthetics',
-    description: 'Curated Korean & Indonesian skincare brand carousel designs.',
+    description: 'Curated skincare & luxury brand carousel designs.',
     isDefault: false,
-    isPrivate: false,
+    isPrivate: true,
     referenceIds: ['ref-aestura', 'ref-torriden', 'ref-scarlett'],
     createdAt: '2026-10-15T08:00:00Z',
     updatedAt: '2026-10-30T10:00:00Z'
@@ -773,9 +908,59 @@ export const initialCollections: Collection[] = [
     description: 'Best typography and slide breakdown styles for tech brand marketing.',
     isDefault: false,
     isPrivate: true,
-    referenceIds: ['ref-linear', 'ref-apple'],
+    referenceIds: ['ref-linear', 'ref-apple', 'ref-duolingo'],
     createdAt: '2026-10-18T12:00:00Z',
     updatedAt: '2026-10-27T08:00:00Z'
+  },
+  {
+    id: 'col-fashion',
+    title: 'Minimalist Editorial & Fashion',
+    description: 'Curated fashion editorial layouts and brand lookbooks.',
+    isDefault: false,
+    isPrivate: true,
+    referenceIds: ['ref-gentlemonster', 'ref-uniqlo', 'ref-muji'],
+    createdAt: '2026-10-20T14:30:00Z',
+    updatedAt: '2026-10-28T09:15:00Z'
+  },
+  {
+    id: 'col-coffee',
+    title: 'Coffee & Beverage Culture',
+    description: 'Specialty coffee packaging, cafe identities, and retail promotions.',
+    isDefault: false,
+    isPrivate: true,
+    referenceIds: ['ref-bluebottle', 'ref-kopikenangan'],
+    createdAt: '2026-10-22T10:00:00Z',
+    updatedAt: '2026-10-29T11:00:00Z'
+  },
+  {
+    id: 'col-fintech',
+    title: 'Fintech & Modern Banking',
+    description: 'Neobank product updates, financial education, and savings campaigns.',
+    isDefault: false,
+    isPrivate: true,
+    referenceIds: ['ref-monzo', 'ref-bankjago'],
+    createdAt: '2026-10-24T16:00:00Z',
+    updatedAt: '2026-10-30T14:20:00Z'
+  },
+  {
+    id: 'col-homeliving',
+    title: 'Home Living & Spatial Design',
+    description: 'Interior aesthetic layouts, home decor guides, and spatial lifestyle.',
+    isDefault: false,
+    isPrivate: true,
+    referenceIds: ['ref-ikea', 'ref-muji'],
+    createdAt: '2026-10-26T11:45:00Z',
+    updatedAt: '2026-10-31T08:30:00Z'
+  },
+  {
+    id: 'col-esports',
+    title: 'Esports & High-Energy Campaigns',
+    description: 'Championship celebration posters, dark mode graphics, and esports merchandise.',
+    isDefault: false,
+    isPrivate: true,
+    referenceIds: ['ref-t1', 'ref-fnatic'],
+    createdAt: '2026-10-27T15:00:00Z',
+    updatedAt: '2026-10-31T17:00:00Z'
   }
 ];
 
@@ -783,7 +968,7 @@ export const defaultUserProfile: UserProfile = {
   name: 'Alex Creative',
   handle: 'alexcreates',
   email: 'alex@referency.design',
-  avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop&q=80',
+  avatar: '',
   bio: 'Product Designer & Visual Content Creator. Crafting design systems and social carousels.'
 };
 

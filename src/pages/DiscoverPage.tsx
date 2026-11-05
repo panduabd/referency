@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Search } from 'pixelarticons/react';
+import { RiSearchLine as Search } from '@remixicon/react';
 import { useAppStore } from '../store/useAppStore';
 import { CategoryNav } from '../components/CategoryNav';
 import { ReferenceCard } from '../components/ReferenceCard';
@@ -122,10 +122,10 @@ export const DiscoverPage: React.FC = () => {
 
   return (
     <div className="flex min-h-[calc(100vh-96px)] flex-col bg-white text-neutral-950">
-      <section ref={categoriesRef} aria-label="Browse references" aria-hidden={categoriesHidden || undefined} data-hidden={categoriesHidden} className="discover-categories sticky top-[var(--navbar-height,96px)] z-30">
+      <section ref={categoriesRef} aria-label="Browse references" aria-hidden={categoriesHidden || undefined} data-hidden={categoriesHidden} className="discover-categories sticky top-[var(--navbar-height,96px)] z-30 border-none shadow-none">
         <div className="site-container flex items-center gap-4 py-7 sm:gap-7 sm:py-8">
           <Dropdown label="Sort references" value={sort} options={SORT_OPTIONS} onChange={setSort} />
-          <span aria-hidden="true" className="h-6 w-px shrink-0 bg-neutral-200" />
+          <span aria-hidden="true" className="h-6 w-px shrink-0 bg-white/20" />
           <CategoryNav selectedCategory={selectedCategory} onSelectCategory={setSelectedCategory} />
         </div>
       </section>
@@ -152,7 +152,7 @@ export const DiscoverPage: React.FC = () => {
           </>
         ) : (
           <div className="flex min-h-[45vh] flex-col items-center justify-center text-center">
-            <Search width={28} height={28} className="mb-5 text-neutral-400" aria-hidden="true" />
+            <Search size={28} className="mb-5 text-neutral-400" aria-hidden="true" />
             <h2 className="text-lg font-semibold">No references found</h2>
             <p className="mt-2 text-sm text-neutral-500">Try another brand or business category.</p>
             <button onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }} className="hover-fill-dark mt-6 rounded-full bg-neutral-950 px-6 py-3 text-xs font-semibold text-white">Reset filters</button>

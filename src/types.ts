@@ -1,5 +1,20 @@
 export type UserRole = 'Guest' | 'User';
-export type AdminRole = 'Super Admin' | 'Admin';
+export type AdminRole = 'Super Admin' | 'Contributor' | 'Admin';
+export type BrandStatus = 'Draft' | 'Menunggu Review' | 'Disetujui' | 'Ditolak';
+
+export type ReferenceItemStatus = 
+  | 'Belum Dipilih' 
+  | 'Draft' 
+  | 'Menunggu Review' 
+  | 'Disetujui' 
+  | 'Ditolak' 
+  | 'Diarsipkan' 
+  | 'approved' 
+  | 'pending' 
+  | 'rejected';
+
+export type ReferenceContentType = 'Grid' | 'Vertical';
+export type ReferenceSourceType = 'Sync Instagram' | 'Manual';
 
 export interface Creator {
   name: string;
@@ -32,33 +47,61 @@ export type ReferenceCategory =
 
 export type ReferenceIndustry = ReferenceCategory;
 
+export interface InstagramConnection {
+  username: string;
+  connectedAt: string;
+  autoResyncEnabled: boolean;
+  lastSyncAt?: string;
+  nextSyncAt?: string;
+}
+
 export interface Brand {
+  id?: string;
   name: string;
-  category: ReferenceCategory;
+  description?: string;
+  category: ReferenceCategory | string;
   logoText?: string;
   logoBg?: string;
   logoTextColor?: string;
   logoUrl?: string;
   website?: string;
+  status?: BrandStatus;
+  submittedBy?: string;
+  submittedAt?: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
+  reviewNote?: string;
+  instagramAccount?: InstagramConnection;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface ReferenceItem {
   id: string;
   title: string;
-  screenName?: string; // Mobbin caption action/screen name, e.g. "Feature Info", "Acknowledgement & Success", "Onboarding"
+  screenName?: string; // Mobbin caption action/screen name
   platform?: 'iOS' | 'Web';
-  screenCategory?: string; // 'Categories' | 'Screens' | 'UI Elements' | 'Flows'
+  screenCategory?: string;
+  brandId?: string;
   brand: Brand;
   creator: Creator;
   coverImage: string;
-  images: string[]; // multi-slide carousel images
+  images: string[];
   format: ReferenceFormat;
+  contentType?: ReferenceContentType;
+  source?: ReferenceSourceType;
+  sourceUrl?: string;
   industry: ReferenceCategory;
   category: ReferenceCategory;
-  style: string[]; // e.g. ['Minimalist', 'Clean Typography', 'Dark Mode']
-  colors: string[]; // e.g. ['#0F172A', '#38BDF8', '#F8FAFC']
-  fonts?: string[]; // e.g. ['Inter', 'Neue Haas Grotesk']
-  status: 'approved' | 'pending' | 'rejected';
+  style: string[];
+  colors: string[];
+  fonts?: string[];
+  status: ReferenceItemStatus;
+  submittedBy?: string;
+  submittedAt?: string;
+  reviewedBy?: string;
+  reviewedAt?: string;
+  reviewNote?: string;
   isFeatured?: boolean;
   isNew?: boolean;
   slideCount?: number;
@@ -71,7 +114,7 @@ export interface Collection {
   id: string;
   title: string;
   description?: string;
-  isDefault?: boolean; // true for "All Saved References" (locked against deletion)
+  isDefault?: boolean;
   isPrivate: boolean;
   referenceIds: string[];
   createdAt: string;
@@ -79,9 +122,9 @@ export interface Collection {
 }
 
 export interface FeedSlot {
-  index: number; // 0 to 11
-  mediaId?: string; // pointer to IndexedDB blob
-  objectUrl?: string; // ephemeral Object URL
+  index: number;
+  mediaId?: string;
+  objectUrl?: string;
   caption?: string;
   aspectRatio?: '1:1' | '4:5';
 }
@@ -100,6 +143,34 @@ export interface AdminUser {
   email: string;
   role: AdminRole;
   avatar: string;
+  status?: 'Aktif' | 'Nonaktif';
+  submissionsCount?: number;
+  lastActiveAt?: string;
+  createdAt?: string;
+}
+
+export interface ManagedUser {
+  id: string;
+  name: string;
+  email: string;
+  handle: string;
+  avatar: string;
+  status: 'Aktif' | 'Nonaktif';
+  joinedAt: string;
+  lastActiveAt?: string;
+  collectionsCount: number;
+  bookmarksCount: number;
+}
+
+export interface ActivityLog {
+  id: string;
+  actorName: string;
+  actorRole: AdminRole;
+  action: string;
+  targetTitle: string;
+  targetType: 'Brand' | 'Referensi' | 'Admin' | 'User' | 'Sync';
+  timestamp: string;
+  note?: string;
 }
 
 export interface ToastMessage {
@@ -109,4 +180,5 @@ export interface ToastMessage {
   type?: 'success' | 'info' | 'warning' | 'error';
   actionLabel?: string;
   onAction?: () => void;
+  duration?: number;
 }
