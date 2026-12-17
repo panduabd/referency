@@ -52,6 +52,12 @@ export const PocBencmaPage: React.FC = () => {
     });
   }, [selectedCategory, searchQuery]);
 
+  const totalAllImages = useMemo(
+    () => BENCMA_POC_ITEMS.reduce((sum, item) => sum + item.pocMeta.mediaFiles.length, 0),
+    []
+  );
+  const totalAllAssets = totalAllImages + BENCMA_POC_ITEMS.length;
+
   const totalFilteredImages = useMemo(
     () => filteredItems.reduce((sum, item) => sum + item.pocMeta.mediaFiles.length, 0),
     [filteredItems]
@@ -135,7 +141,7 @@ export const PocBencmaPage: React.FC = () => {
               className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-neutral-200 bg-white hover:bg-neutral-50 text-xs font-medium text-neutral-700 transition"
             >
               <RiDownloadLine className="w-3.5 h-3.5 text-neutral-500" />
-              <span>CSV (140 rows)</span>
+              <span>CSV ({totalAllImages} rows)</span>
             </a>
             <button
               type="button"
@@ -218,7 +224,7 @@ export const PocBencmaPage: React.FC = () => {
             <RiFolderLine className="w-4 h-4 text-neutral-400 shrink-0" />
             <span>
               <strong className="text-neutral-900 font-semibold">Storage Ingestion Ready:</strong>{' '}
-              Upload folder <code className="bg-neutral-100 px-1.5 py-0.5 rounded text-[11px] text-neutral-800">public/poc-bencma/</code> (175 files) ke S3/R2/Supabase Storage, lalu seed DB dari{' '}
+              Upload folder <code className="bg-neutral-100 px-1.5 py-0.5 rounded text-[11px] text-neutral-800">public/poc-bencma/</code> ({totalAllAssets} files) ke S3/R2/Supabase Storage, lalu seed DB dari{' '}
               <a href="/poc-bencma/manifest.json" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 text-neutral-900 font-medium">
                 /poc-bencma/manifest.json
               </a>{' '}
@@ -229,7 +235,7 @@ export const PocBencmaPage: React.FC = () => {
             </span>
           </div>
           <span className="text-[11px] font-mono text-neutral-400 shrink-0">
-            35 brands • 140 refs • 175 .webp
+            {BENCMA_POC_ITEMS.length} brands • {totalAllImages} refs • {totalAllAssets} assets
           </span>
         </div>
 
