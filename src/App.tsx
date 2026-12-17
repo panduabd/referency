@@ -9,6 +9,7 @@ import { FeedPreviewPage } from './pages/FeedPreviewPage';
 import { ToolsPage } from './pages/ToolsPage';
 import { ReferenceDetailPage } from './pages/ReferenceDetailPage';
 import { SettingsPage } from './pages/SettingsPage';
+import { PocBencmaPage } from './pages/PocBencmaPage';
 
 // Admin Pages (PRD Referency Admin Prototype)
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
@@ -39,7 +40,8 @@ export const App: React.FC = () => {
   const location = useLocation();
   const isAdminOrInternalRoute = 
     location.pathname.startsWith('/admin') || 
-    location.pathname.startsWith('/internal');
+    location.pathname.startsWith('/internal') ||
+    location.pathname.startsWith('/poc');
   const isLandingRoute = location.pathname === '/' || location.pathname === '/discover';
 
   const [isIntroBlocking, setIsIntroBlocking] = useState<boolean>(() => {
@@ -75,6 +77,10 @@ export const App: React.FC = () => {
             <Route path="/collections" element={<CollectionsPage />} />
             <Route path="/collections/:id" element={<CollectionDetailPage />} />
             <Route path="/settings" element={<SettingsPage />} />
+
+            {/* Static Data POC Page (Bencma Scrape Dataset) */}
+            <Route path="/poc" element={<Navigate to="/poc/bencma" replace />} />
+            <Route path="/poc/bencma" element={<PocBencmaPage />} />
 
             {/* Admin Authentication */}
             <Route path="/internal/login" element={<AdminLoginPage />} />
